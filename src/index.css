@@ -121,3 +121,27 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
   html.kxpert-docked .kx-ws-grid:not(.kx-ws-full) .kx-ws-files { height: 30vh; }
   html.kxpert-docked .kx-ws-grid:not(.kx-ws-full) .kx-ws-editor { height: 72vh; }
 }
+
+/* Landing hero art (matches kingxtech.name.ng) */
+.lp-hero{background:radial-gradient(120% 90% at 82% 8%,#1c1a5e 0%,#0f1040 38%,#09090B 78%)}
+.lp-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lp-dm{fill:rgba(120,100,255,.08);stroke:rgba(150,140,255,.28);stroke-width:1.2;transform-box:fill-box;transform-origin:center;transform:rotate(45deg)}
+.lp-dm.big{fill:rgba(120,100,255,.1);stroke:rgba(150,140,255,.4)}
+.lp-dt{fill:#a5b4ff;opacity:.7}
+.lp-h1 span{display:block}
+@media(prefers-reduced-motion:no-preference){
+  .lp-dm{animation:lpdmf 9s ease-in-out infinite}
+  .lp-dm.d2{animation-duration:12s;animation-delay:-3s}
+  .lp-dm.d3{animation-duration:10s;animation-delay:-6s}
+  .lp-dm.d4{animation-duration:7s;animation-delay:-2s}
+  .lp-dm.big{animation-duration:14s;animation-delay:-5s}
+  @keyframes lpdmf{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(60deg) translate(0,-18px)}}
+  .lp-dt{animation:lpdtp 4s ease-in-out infinite}
+  @keyframes lpdtp{0%,100%{opacity:.25}50%{opacity:.95}}
+  .lp-track{animation:lpmq 40s linear infinite}
+  .lp-view:hover .lp-track{animation-play-state:paused}
+  @keyframes lpmq{to{transform:translateX(-50%)}}
+}
+.lp-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lp-track{display:flex;gap:12px;width:max-content;list-style:none;margin:0;padding:0}
+@media(prefers-reduced-motion:reduce){.lp-view{overflow-x:auto}}
