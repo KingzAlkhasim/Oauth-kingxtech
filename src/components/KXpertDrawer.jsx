@@ -184,6 +184,12 @@ export default function KXpertDrawer() {
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
+  // Other screens (the workspace bar and phone tab bar) open the chat with this event.
+  useEffect(() => {
+    const openFromOutside = () => setOpen(true);
+    window.addEventListener('kx:open-kxpert', openFromOutside);
+    return () => window.removeEventListener('kx:open-kxpert', openFromOutside);
+  }, []);
   useEffect(() => {
     if (!open || !docked) return undefined;
     document.documentElement.classList.add('kxpert-docked');
@@ -492,7 +498,7 @@ export default function KXpertDrawer() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className={`fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-kx-gradient items-center justify-center shadow-lg hover:scale-105 transition-transform ${open && docked ? 'hidden' : 'flex'}`}
+        className={`kxpert-fab fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-kx-gradient items-center justify-center shadow-lg hover:scale-105 transition-transform ${open && docked ? 'hidden' : 'flex'}`}
         aria-label="Open K-XpertAI"
       >
         <Sparkles size={18} />

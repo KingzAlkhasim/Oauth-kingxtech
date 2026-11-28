@@ -63,6 +63,8 @@ import {
   Server,
   History,
   Sparkles,
+  MoreHorizontal,
+  FolderTree,
   X as CloseIcon,
 } from 'lucide-react';
 import { friendlyError } from '../lib/errors';
@@ -917,6 +919,13 @@ export default function ProjectWorkspace() {
   const [importStatus, setImportStatus] = useState(null); // { label, done, total }
   const [collapsedFolders, setCollapsedFolders] = useState(() => new Set());
   const [mobileView, setMobileView] = useState('workspace'); // 'files' | 'workspace' — mobile only, both shown side-by-side on desktop
+  const [barMenu, setBarMenu] = useState(false);
+  const askAi = () => window.dispatchEvent(new Event('kx:open-kxpert'));
+  // Phone bottom bar: hide the floating chat button while it is showing (it has its own Ask AI tab).
+  useEffect(() => {
+    document.documentElement.classList.add('kx-ws-mobilenav');
+    return () => document.documentElement.classList.remove('kx-ws-mobilenav');
+  }, []);
   const folderInputRef = useRef(null);
   const uploadInputRef = useRef(null);
 
@@ -1378,57 +1387,60 @@ export default function ProjectWorkspace() {
 
   return (
     <DashboardShell fullWidth>
-      {/* Compact header: title + refresh + the shareable link, all in one row */}
-      <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-        <h1 className="font-display text-xl sm:text-2xl font-semibold">Project workspace</h1>
-        <Button onClick={refreshFiles} variant="ghost" className="flex items-center gap-1.5">
-          <RefreshCw size={14} className={isLoadingFiles ? 'animate-spin' : ''} /> Refresh
-        </Button>
+      {/* Workspace bar: where the site stands, and the one action that matters (Publish) */}
+      <div className="kx-ws-bar flex flex-wrap items-center gap-x-2 gap-y-1 mb-3">
+        <h1 className="font-display text-[17px] sm:text-xl font-semibold min-w-0 flex-1">Workspace</h1>
+        <button type="button" onClick={askAi} className="hidden md:flex items-center gap-1.5 min-h-11 px-3 rounded-xl border border-white/12 text-[13px] text-kxmist hover:text-white hover:border-white/25">
+          <Sparkles size={14} className="text-kxpurple" /> Ask K-XpertAI
+        </button>
+        <button
+          type="button"
+          onClick={publish}
+          disabled={isPublishing}
+          className={`flex items-center gap-1.5 min-h-11 px-4 rounded-xl text-[13.5px] font-medium shrink-0 disabled:opacity-60 transition-colors ${
+            publishedUrl && !hasUnpublishedChanges
+              ? 'border border-white/15 text-kxmist hover:text-white'
+              : 'bg-kx-gradient text-white shadow-lg shadow-kxpurple/20 hover:brightness-110'
+          }`}
+        >
+          <Rocket size={15} />
+          {isPublishing
+            ? `Publishing… ${publishSeconds}s`
+            : publishedUrl
+              ? hasUnpublishedChanges ? 'Publish changes' : 'Republish'
+              : 'Publish'}
+        </button>
+        <div className="relative shrink-0">
+          <button type="button" onClick={() => setBarMenu((v) => !v)} aria-label="More workspace actions" aria-expanded={barMenu} aria-haspopup="menu" className="min-h-11 min-w-11 grid place-items-center rounded-xl border border-white/12 text-kxmist hover:text-white">
+            <MoreHorizontal size={18} />
+          </button>
+          {barMenu && (
+            <>
+              <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 cursor-default" onClick={() => setBarMenu(false)} />
+              <div role="menu" className="absolute right-0 top-12 z-50 w-48 rounded-xl border border-white/12 bg-kxsurface p-1.5 shadow-xl shadow-black/40">
+                <button role="menuitem" type="button" onClick={() => { setBarMenu(false); copyLink(); }} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-white hover:bg-white/[0.05]">
+                  <Copy size={14} /> {copied ? 'Copied' : 'Copy link'}
+                </button>
+                {publishedUrl && (
+                  <a role="menuitem" href={publishedUrl} target="_blank" rel="noreferrer" onClick={() => setBarMenu(false)} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-white hover:bg-white/[0.05]">
+                    <ExternalLink size={14} /> Open live site
+                  </a>
+                )}
+                <button role="menuitem" type="button" onClick={() => { setBarMenu(false); refreshFiles(); }} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-white hover:bg-white/[0.05]">
+                  <RefreshCw size={14} className={isLoadingFiles ? 'animate-spin' : ''} /> Refresh files
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+        <div className="basis-full flex items-center gap-2 min-w-0 order-last">
+          {publishedUrl && <span className="text-[10.5px] px-1.5 py-0.5 rounded bg-green-500/15 text-green-400 shrink-0">Live</span>}
+          {hasUnpublishedChanges && <span className="text-[10.5px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0">Unpublished changes</span>}
+          <p className="text-[12px] text-kxmist truncate">
+            {publishedUrl ? publishedUrl.replace(/^https?:\/\//, '') : 'Not published yet. Preview runs in an isolated sandbox.'}
+          </p>
+        </div>
       </div>
-
-      <Card className="p-3 mb-4 rounded-xl flex items-center justify-between gap-3 flex-wrap shadow-lg shadow-black/10">
-        <div className="flex items-center gap-2 min-w-0">
-          <Eye size={14} className="text-kxpurple shrink-0" />
-          <span className="text-[12.5px] text-kxmist">
-            {publishedUrl ? 'Published site' : 'Preview URL'}
-          </span>
-          {publishedUrl && <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-500/15 text-green-400 shrink-0">Live</span>}
-          {hasUnpublishedChanges && <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0">Unpublished changes</span>}
-          <span
-            className="text-kxmist shrink-0 cursor-help"
-            title={publishedUrl
-              ? "Permanent published address for this project."
-              : "Preview runs inside an isolated KingxTech Sandbox."}
-          >
-            <Info size={13} />
-          </span>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={publish}
-            disabled={isPublishing}
-            className={`min-h-11 ${
-              publishedUrl
-                ? hasUnpublishedChanges
-                  ? 'flex items-center gap-1 text-[12.5px] font-medium text-amber-300 hover:text-amber-200 px-2 py-1 rounded-md bg-amber-500/10 border border-amber-400/20'
-                  : 'flex items-center gap-1 text-[12.5px] text-kxmist hover:text-white px-2 py-1 rounded-md'
-                : 'flex items-center gap-1 text-[12.5px] text-kxpurple hover:text-white'
-            }`}
-          >
-            <Rocket size={13} />
-            {isPublishing
-              ? `Publishing… ${publishSeconds}s`
-              : publishedUrl
-                ? hasUnpublishedChanges
-                  ? 'Publish changes'
-                  : 'Republish'
-                : 'Publish'}
-          </button>
-          <button onClick={copyLink} className="flex items-center gap-1 text-[12.5px] text-kxmist hover:text-white">
-            <Copy size={13} /> {copied ? 'Copied!' : 'Copy link'}
-          </button>
-        </div>
-      </Card>
 
       {isPublishing && (
         <Card className="p-3 mb-4 rounded-xl border border-kxpurple/30 bg-kxpurple/10 text-[13px]" role="status">
@@ -1484,10 +1496,10 @@ export default function ProjectWorkspace() {
 
       <div className={isFullscreen
         ? 'kx-ws-grid kx-ws-full fixed inset-0 z-50 bg-kxsurface p-3 md:p-4 flex flex-col md:grid md:grid-cols-[260px_1fr] md:grid-rows-1 gap-3 md:gap-4 overflow-hidden'
-        : 'kx-ws-grid flex flex-col md:grid md:grid-cols-[260px_1fr] gap-3 md:gap-4'
+        : 'kx-ws-grid kx-ws-fill flex flex-col md:grid md:grid-cols-[260px_1fr] md:grid-rows-1 gap-3 md:gap-4'
       }>
         {/* File tree — full panel on mobile (toggled via the Files button), always-visible sidebar on desktop */}
-        <Card className={`kx-ws-files ${mobileView === 'files' ? 'flex' : 'hidden'} md:flex flex-col rounded-[20px] p-3 shadow-lg shadow-black/10 overflow-y-auto ${isFullscreen ? 'flex-1 min-h-0 md:h-full' : 'h-[65vh] md:h-[60vh]'}`} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); handleAssetUploads(e.dataTransfer.files); }}>
+        <Card className={`kx-ws-files ${mobileView === 'files' ? 'flex' : 'hidden'} md:flex flex-col rounded-[20px] p-3 shadow-lg shadow-black/10 overflow-y-auto ${isFullscreen ? 'flex-1 min-h-0 md:h-full' : 'h-full'}`} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); handleAssetUploads(e.dataTransfer.files); }}>
           <div className="flex items-center justify-between mb-2 px-1 shrink-0">
             <span className="text-[11px] font-mono uppercase tracking-wider text-kxmist">Files</span>
             <div className="flex items-center gap-2.5">
@@ -1548,16 +1560,9 @@ export default function ProjectWorkspace() {
         </Card>
 
         {/* Editor / Preview / Terminal / Settings — full panel on mobile, main pane on desktop */}
-        <Card className={`kx-ws-editor ${mobileView === 'workspace' ? 'flex' : 'hidden'} md:flex rounded-[20px] p-3 md:p-4 flex-col min-h-0 min-w-0 shadow-lg shadow-black/10 ${isFullscreen ? 'flex-1 md:h-full' : 'h-[65vh] md:h-[60vh]'}`}>
+        <Card className={`kx-ws-editor ${mobileView === 'workspace' ? 'flex' : 'hidden'} md:flex rounded-[20px] p-3 md:p-4 flex-col min-h-0 min-w-0 shadow-lg shadow-black/10 ${isFullscreen ? 'flex-1 md:h-full' : 'h-full'}`}>
           <div className="flex items-center justify-between mb-3 border-b border-white/8 pb-2 gap-2 shrink-0">
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-              <button
-                onClick={() => setMobileView('files')}
-                title="Show file tree"
-                className="md:hidden flex items-center shrink-0 gap-1 text-[12.5px] px-2 py-1.5 rounded-md text-kxmist hover:text-white"
-              >
-                <PanelLeft size={14} />
-              </button>
               <button
                 onClick={() => setTab('editor')}
                 className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'editor' ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white'}`}
@@ -1571,16 +1576,16 @@ export default function ProjectWorkspace() {
                 <Eye size={13} /> {previewLoading ? 'Starting…' : 'Preview'}
               </button>
               <button
-                onClick={() => setTab('terminal')}
+                onClick={() => setTab('terminal')} aria-label="Terminal"
                 className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'terminal' ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white'}`}
               >
-                <TerminalSquare size={13} /> Terminal
+                <TerminalSquare size={13} /> <span className="hidden sm:inline">Terminal</span>
               </button>
               <button
-                onClick={() => setTab('settings')}
+                onClick={() => setTab('settings')} aria-label="Site settings"
                 className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'settings' ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white'}`}
               >
-                <SlidersHorizontal size={13} /> Settings
+                <SlidersHorizontal size={13} /> <span className="hidden sm:inline">Settings</span>
               </button>
             </div>
             <button
@@ -1659,12 +1664,31 @@ export default function ProjectWorkspace() {
               )}
             </>
           ) : (
-            <div className="flex-1 flex items-center justify-center text-[13px] text-kxmist">
-              Select a file to view or edit it — or ask K-XpertAI (bottom right) to create one for you.
+            <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center px-6">
+              <p className="text-[14px] text-white">Pick a file to edit, or ask K-XpertAI to build something.</p>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button type="button" onClick={() => setMobileView('files')} className="md:hidden flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-white/15 text-[13px] text-kxmist hover:text-white"><FolderTree size={14} /> Open files</button>
+                <button type="button" onClick={askAi} className="flex items-center gap-1.5 min-h-11 px-4 rounded-xl bg-kx-gradient text-[13px] font-medium text-white"><Sparkles size={14} /> Ask K-XpertAI</button>
+              </div>
             </div>
           ))}
         </Card>
       </div>
+
+      {/* Phone: thumb-reach navigation between the four things you do here */}
+      <nav aria-label="Workspace" className="kx-ws-nav md:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-4 border-t border-white/10 bg-kxsurface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
+        {[
+          { id: 'files', label: 'Files', icon: FolderTree, active: mobileView === 'files', run: () => { setTab('editor'); setMobileView('files'); } },
+          { id: 'code', label: 'Code', icon: Code2, active: mobileView === 'workspace' && tab !== 'preview', run: () => { setTab('editor'); setMobileView('workspace'); } },
+          { id: 'preview', label: 'Preview', icon: Eye, active: mobileView === 'workspace' && tab === 'preview', run: () => { setMobileView('workspace'); openProjectPreview(); } },
+          { id: 'ai', label: 'Ask AI', icon: Sparkles, active: false, run: askAi },
+        ].map(({ id, label, icon: Icon, active, run }) => (
+          <button key={id} type="button" onClick={run} aria-current={active ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-0.5 min-h-14 text-[11.5px] ${active ? 'text-white' : 'text-kxmist'}`}>
+            <Icon size={18} className={active ? 'text-kxblue' : id === 'ai' ? 'text-kxpurple' : ''} />
+            {label}
+          </button>
+        ))}
+      </nav>
     </DashboardShell>
   );
 }

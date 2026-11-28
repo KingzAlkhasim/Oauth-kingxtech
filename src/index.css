@@ -121,3 +121,8 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
   html.kxpert-docked .kx-ws-grid:not(.kx-ws-full) .kx-ws-files { height: 30vh; }
   html.kxpert-docked .kx-ws-grid:not(.kx-ws-full) .kx-ws-editor { height: 72vh; }
 }
+
+/* Workspace: fill the screen under the app header instead of a fixed 60-65% of it */
+.kx-ws-fill { height: calc(100dvh - 250px); min-height: 360px; }
+@media (min-width: 768px) { .kx-ws-fill { height: calc(100dvh - 150px); min-height: 440px; } }
+@media (max-width: 767px) { html.kx-ws-mobilenav .kxpert-fab { display: none; } html.kx-ws-mobilenav .kx-page-main { padding-bottom: 5rem; } }
