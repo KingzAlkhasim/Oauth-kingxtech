@@ -145,3 +145,8 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
 .lp-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .lp-track{display:flex;gap:12px;width:max-content;list-style:none;margin:0;padding:0}
 @media(prefers-reduced-motion:reduce){.lp-view{overflow-x:auto}}
+
+/* Workspace: fill the screen under the app header instead of a fixed 60-65% of it */
+.kx-ws-fill { height: calc(100dvh - 250px); min-height: 360px; }
+@media (min-width: 768px) { .kx-ws-fill { height: calc(100dvh - 150px); min-height: 440px; } }
+@media (max-width: 767px) { html.kx-ws-mobilenav .kxpert-fab { display: none; } html.kx-ws-mobilenav .kx-page-main { padding-bottom: 5rem; } }
