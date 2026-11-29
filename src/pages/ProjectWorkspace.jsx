@@ -303,19 +303,16 @@ function TerminalTab({ projectId, publishedUrl }) {
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
-        <div>
-          <p className="text-[11px] text-kxmist font-mono">Sandbox terminal — isolated per project</p>
-          <p className="text-[10px] text-kxmist opacity-70">Node/Vite/React/TypeScript/Express commands run inside the project runtime.</p>
-        </div>
-        <div className="flex flex-wrap gap-2 w-full">
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <p className="text-[12px] text-kxmist font-mono truncate" title="Commands run inside this project's isolated runtime">Terminal</p>
+        <div className="flex items-center gap-1.5 shrink-0">
           {runtime?.url && (
-            <a href={runtime.url} target="_blank" rel="noreferrer" className="flex-1 min-w-[120px] flex items-center justify-center gap-1.5 text-[12px] px-2.5 py-1 rounded-md border border-kxblue/30 text-kxblue hover:bg-kxblue/10">
-              <ExternalLink size={12} /> Open Preview
+            <a href={runtime.url} target="_blank" rel="noreferrer" aria-label="Open preview" className="h-8 w-8 grid place-items-center rounded-lg border border-kxblue/30 text-kxblue hover:bg-kxblue/10">
+              <ExternalLink size={14} />
             </a>
           )}
-          <Button variant="ghost" className="flex-1 min-w-[120px]" onClick={syncRuntime} loading={runtimeLoading}>Sync & Restart</Button>
-          <Button variant="glow" className="flex-1 min-w-[120px]" onClick={startRuntime} loading={runtimeLoading}>Start Runtime</Button>
+          <button type="button" onClick={syncRuntime} disabled={runtimeLoading} className="h-8 px-3 rounded-lg border border-white/12 text-[12.5px] text-white hover:bg-white/[0.05] disabled:opacity-50">{runtimeLoading ? 'Working…' : 'Sync'}</button>
+          <button type="button" onClick={startRuntime} disabled={runtimeLoading} className="h-8 px-3 rounded-lg bg-kx-gradient text-[12.5px] font-medium text-white disabled:opacity-50">Start</button>
         </div>
       </div>
 
@@ -367,21 +364,21 @@ function TerminalTab({ projectId, publishedUrl }) {
         <Button type="submit" disabled={isRunning || runtimeLoading || !input.trim()}>Run</Button>
       </form>
 
-      <p className="text-[10px] text-kxmist mt-2">
-        Allowed: npm · pnpm · yarn · bun · node · npx · git · tsc · vite · ls · pwd · cat
-      </p>
-
-      <div className="flex justify-end mt-2">
+      <div className="flex items-center justify-between gap-3 mt-2 min-h-8">
+        <details className="text-[11px] text-kxmist min-w-0">
+          <summary className="cursor-pointer select-none hover:text-white">Allowed commands</summary>
+          <p className="mt-1 leading-relaxed">npm, pnpm, yarn, bun, node, npx, git, tsc, vite, ls, pwd, cat. Runs inside this project's isolated runtime.</p>
+        </details>
         {githubLink ? (
           <button
             onClick={pushToGithub}
             disabled={isPushing}
-            className="flex items-center gap-1.5 text-[12px] px-2.5 py-1 rounded-md bg-kx-gradient disabled:opacity-50"
+            className="flex items-center gap-1.5 text-[12px] px-2.5 py-1 rounded-md bg-kx-gradient disabled:opacity-50 shrink-0"
           >
-            <Upload size={12} /> {isPushing ? 'Pushing…' : `Push to ${githubLink.repo_full_name}`}
+            <Upload size={12} /> {isPushing ? 'Pushing…' : 'Push to GitHub'}
           </button>
         ) : (
-          <span className="text-[11px] text-kxmist">No GitHub repo linked — link one in Console → Credentials.</span>
+          <span className="text-[11px] text-kxmist text-right">No GitHub repo linked. Link one in Console, then Credentials.</span>
         )}
       </div>
     </div>

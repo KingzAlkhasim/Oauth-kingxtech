@@ -4,7 +4,7 @@ import Logo from './Logo';
 import CommandPalette from './CommandPalette';
 import { supabase } from '../lib/supabase';
 import useCurrentUser, { initials } from '../lib/useCurrentUser';
-import { LayoutDashboard, FolderKanban, Settings, LifeBuoy, LogOut, X, Search, TerminalSquare, Wallet, Globe, ShieldCheck, Gauge } from 'lucide-react';
+import { LayoutDashboard, FolderKanban, Settings, LifeBuoy, LogOut, Menu, X, Search, TerminalSquare, Wallet, Globe, ShieldCheck, Gauge } from 'lucide-react';
 import { useKXpertShell } from './KXpertHost';
 import useIsAdmin from '../lib/admin';
 
@@ -113,9 +113,9 @@ export default function DashboardShell({ children, fullWidth = false }) {
         <button
           onClick={() => setMobileOpen(true)}
           aria-label="Open menu"
-          className="w-10 h-10 rounded-full bg-kx-gradient flex items-center justify-center text-[12px] font-semibold shrink-0"
+          className="w-10 h-10 rounded-xl border border-white/12 flex items-center justify-center text-white hover:bg-white/[0.06] shrink-0"
         >
-          {initials(user)}
+          <Menu size={18} />
         </button>
       </div>
 
