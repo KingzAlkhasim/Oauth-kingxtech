@@ -67,6 +67,7 @@ import { recordSiteView, getSiteViewStats } from './services/siteViews';
 import { shouldCountView } from './services/siteViewsPolicy';
 import { getAccountSuspension, isProjectOwnerSuspended, forgetSuspensionCache } from './services/accountSuspension';
 import { createAccountExport } from './services/accountExport';
+import { deleteAccount, confirmationMatches } from './services/accountDeletion';
 import { scanPromptInBackground, scanPublishedProjectInBackground } from './services/abuseFlags';
 import { DomainError, getProjectIdByCustomDomain, addCustomDomain, verifyCustomDomain, removeCustomDomain } from './services/customDomains';
 import { getProjectRole, assertProjectRole, ProjectRoleError } from './services/projectCollaboration';
@@ -1822,6 +1823,26 @@ app.post('/api/account/export', requireAuth, async (req: AuthedRequest, res) => 
     res.json({ success: true, ...result });
   } catch (error) {
     await reportError(res, 500, 'Failed to prepare your export', error, 'Account export error:');
+  }
+});
+
+// Permanent account deletion. The person must type their own email; the server checks it against the signed-in account.
+const lastDeleteAt = new Map<string, number>();
+app.post('/api/account/delete', requireAuth, async (req: AuthedRequest, res) => {
+  if (!confirmationMatches(req.body?.confirm, req.user!.email)) {
+    res.status(400).json({ success: false, error: 'Type your account email exactly to confirm.' });
+    return;
+  }
+  if (Date.now() - (lastDeleteAt.get(req.user!.id) ?? 0) < 30_000) {
+    res.status(429).json({ success: false, error: 'Please wait a moment and try again.' });
+    return;
+  }
+  lastDeleteAt.set(req.user!.id, Date.now());
+  try {
+    await deleteAccount(req.user!.id);
+    res.json({ success: true });
+  } catch (error) {
+    await reportError(res, 500, 'Could not delete your account. Nothing else was changed; try again or contact support.', error, 'Account delete error:');
   }
 });
 

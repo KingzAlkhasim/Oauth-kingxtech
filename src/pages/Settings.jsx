@@ -9,6 +9,7 @@ import { useEnsureAal2 } from '../lib/ensureAal2';
 import { Card, Button, Input, Badge, Skeleton, SkeletonLines, SkeletonRows } from '../components/ui';
 import { logActivity, listActivity } from '../lib/activity';
 import { User, ShieldCheck, Monitor, Laptop, Activity as ActivityIcon, Plug } from 'lucide-react';
+import { deleteMyAccount } from '../lib/account';
 import { connectorUrl, listConnectedApps, revokeConnectedApp, CONNECTOR_CAN, CONNECTOR_CANNOT } from '../lib/connectedApps';
 import { friendlyError } from '../lib/errors';
 
@@ -237,8 +238,55 @@ function SecurityTab() {
     <>
       <PasswordSection />
       <MfaSection />
-      
+      <DeleteAccountSection />
     </>
+  );
+}
+
+function DeleteAccountSection() {
+  const { user } = useCurrentUser();
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const email = user?.email || '';
+  const ok = !!email && typed.trim().toLowerCase() === email.toLowerCase();
+
+  const remove = async () => {
+    setBusy(true); setError('');
+    try {
+      await deleteMyAccount(typed);
+      await supabase.auth.signOut().catch(() => undefined);
+      window.location.assign('/login?deleted=1');
+    } catch (e) {
+      setError(friendlyError(e));
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Section title="Delete account" desc="Permanently delete your account and everything in it. This cannot be undone.">
+      <div className="rounded-xl border border-red-400/25 bg-red-400/[0.04] p-4">
+        <p className="text-[13px] text-kxmist leading-relaxed">
+          This removes your projects and files, stops any running servers, releases your custom domains and deletes your sign-in. Published sites go offline. Payment records are kept for accounting, with your name detached. Download a copy first from Account, then Profile, if you want one.
+        </p>
+        {!open ? (
+          <Button variant="ghost" className="mt-4" onClick={() => setOpen(true)}>Delete my account</Button>
+        ) : (
+          <div className="mt-4">
+            <label className="block text-[12.5px] text-kxmist mb-1.5" htmlFor="del-confirm">Type <b className="text-white">{email}</b> to confirm</label>
+            <Input id="del-confirm" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="none" />
+            {error && <p className="text-[12.5px] text-red-400 mt-2 break-words">{error}</p>}
+            <div className="flex flex-wrap gap-2 mt-3">
+              <Button variant="ghost" onClick={() => { setOpen(false); setTyped(''); setError(''); }} disabled={busy}>Keep my account</Button>
+              <button type="button" onClick={remove} disabled={!ok || busy} className="min-h-11 px-4 rounded-xl text-[13.5px] font-medium bg-red-500/90 hover:bg-red-500 text-white disabled:opacity-40 disabled:cursor-not-allowed">
+                {busy ? 'Deleting…' : 'Delete everything'}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </Section>
   );
 }
 

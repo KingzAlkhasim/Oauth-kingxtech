@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 import CommandPalette from './CommandPalette';
 import { supabase } from '../lib/supabase';
 import useCurrentUser, { initials } from '../lib/useCurrentUser';
-import { LayoutDashboard, FolderKanban, Settings, LifeBuoy, LogOut, Menu, X, Search, TerminalSquare, Wallet, Globe, ShieldCheck, Gauge } from 'lucide-react';
+import { LayoutDashboard, FolderKanban, Settings, LifeBuoy, LogOut, X, Search, TerminalSquare, Wallet, Globe, ShieldCheck, Gauge } from 'lucide-react';
 import { useKXpertShell } from './KXpertHost';
 import useIsAdmin from '../lib/admin';
 
@@ -25,6 +25,16 @@ export default function DashboardShell({ children, fullWidth = false }) {
   const { user } = useCurrentUser();
   const isAdmin = useIsAdmin();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 6);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const here = NAV.find((n) => location.pathname === n.to || (n.to === '/account/profile' && location.pathname.startsWith('/account/')))
+    || (location.pathname.startsWith('/projects') ? NAV[1] : null)
+    || (location.pathname.startsWith('/admin') ? { label: 'Admin' } : null);
   useKXpertShell();
 
   const signOut = async () => {
@@ -33,7 +43,7 @@ export default function DashboardShell({ children, fullWidth = false }) {
   };
 
   const SidebarContent = (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full min-h-0">
       <Link to="/welcome" className="px-5 pt-5 pb-4">
         <Logo size={28} />
       </Link>
@@ -46,7 +56,7 @@ export default function DashboardShell({ children, fullWidth = false }) {
         <kbd className="ml-auto text-[10px] font-mono border border-white/10 rounded px-1.5 py-0.5">⌘K</kbd>
       </button>
 
-      <nav className="flex-1 flex flex-col gap-1 px-3">
+      <nav className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-1 px-3">
         {[...NAV, ...(isAdmin ? [{ to: '/admin', label: 'Admin', icon: ShieldCheck }] : [])].map(({ to, label, icon: Icon }) => {
           const active = location.pathname === to || (to === '/account/profile' && location.pathname.startsWith('/account/'));
           return (
@@ -55,7 +65,7 @@ export default function DashboardShell({ children, fullWidth = false }) {
               to={to}
               onClick={() => setMobileOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] transition-colors ${
-                active ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white hover:bg-white/[0.03]'
+                active ? 'bg-white/10 text-white' : 'text-kxmist hover:text-white hover:bg-white/[0.03]'
               }`}
             >
               <Icon size={16} className={active ? 'text-kxblue' : ''} />
@@ -65,7 +75,7 @@ export default function DashboardShell({ children, fullWidth = false }) {
         })}
       </nav>
 
-      <div className="px-3 pb-4 pt-3 border-t border-white/8 mt-3">
+      <div className="px-3 pb-4 pt-3 border-t border-white/10 mt-3 shrink-0">
         <div className="flex items-center gap-3 px-2 py-2">
           <span className="w-8 h-8 rounded-full bg-kx-gradient flex items-center justify-center text-[11px] font-semibold shrink-0">
             {initials(user)}
@@ -89,11 +99,23 @@ export default function DashboardShell({ children, fullWidth = false }) {
     <div className="min-h-screen bg-kxbg text-white lg:flex">
       <CommandPalette />
 
-      {/* Mobile top bar */}
-      <div className="lg:hidden flex items-center justify-between px-4 h-14 border-b border-white/8 sticky top-0 z-20 bg-kxbg/90 backdrop-blur-xl">
-        <Link to="/welcome"><Logo size={26} /></Link>
-        <button onClick={() => setMobileOpen(true)} className="w-9 h-9 flex items-center justify-center rounded-lg border border-white/12">
-          <Menu size={16} />
+      {/* Mobile top bar: no permanent rule, the divider only appears once the page scrolls under it */}
+      <div className={`lg:hidden flex items-center gap-3 px-4 h-14 sticky top-0 z-20 backdrop-blur-xl transition-[background-color,box-shadow] duration-200 ${scrolled ? 'bg-kxbg/85 shadow-[0_1px_0_rgba(255,255,255,0.08)]' : 'bg-transparent shadow-[0_1px_0_transparent]'}`}>
+        <Link to="/welcome" aria-label="KingxTech home" className="shrink-0"><Logo size={26} withWordmark={false} /></Link>
+        <span className="font-display text-[15px] font-medium truncate flex-1">{here?.label || ''}</span>
+        <button
+          onClick={() => window.dispatchEvent(new Event('kx:open-command-palette'))}
+          aria-label="Quick jump"
+          className="w-10 h-10 flex items-center justify-center rounded-full text-kxmist hover:text-white hover:bg-white/[0.06]"
+        >
+          <Search size={17} />
+        </button>
+        <button
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open menu"
+          className="w-10 h-10 rounded-full bg-kx-gradient flex items-center justify-center text-[12px] font-semibold shrink-0"
+        >
+          {initials(user)}
         </button>
       </div>
 
@@ -101,7 +123,7 @@ export default function DashboardShell({ children, fullWidth = false }) {
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-30 flex">
           <div className="absolute inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
-          <div className="relative w-72 bg-kxsurface border-r border-white/10 h-full">
+          <div className="relative w-72 max-w-[85vw] bg-kxsurface border-r border-white/10 h-[100dvh]">
             <button onClick={() => setMobileOpen(false)} className="absolute top-4 right-4 text-kxmist hover:text-white">
               <X size={18} />
             </button>

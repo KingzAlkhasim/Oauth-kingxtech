@@ -24,4 +24,4 @@ export const getAuthorizationDetails = (id) => supabase.auth.oauth.getAuthorizat
 export const approveAuthorization = (id) => supabase.auth.oauth.approveAuthorization(id);
 export const denyAuthorization = (id) => supabase.auth.oauth.denyAuthorization(id);
 export const listConnectedApps = () => supabase.auth.oauth.listGrants();
-export const revokeConnectedApp = (clientId) => supabase.auth.oauth.revokeGrant(clientId);
+export const revokeConnectedApp = (clientId) => supabase.auth.oauth.revokeGrant({ clientId });
