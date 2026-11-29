@@ -233,6 +233,8 @@ export default function Billing() {
             </span>
           </div>
 
+          <p className="text-[12px] text-kxmist mt-4 leading-relaxed">Project servers on Pro run on 1 vCPU with 2 GB of memory each. Your server hours and usage are on the Usage page.</p>
+
           <div className="flex flex-col sm:flex-row gap-2 mt-5">
             <Button variant="glow" className="min-h-[44px]" onClick={payWithPaystack} loading={proLoading}>
               {planInfo.active ? 'Renew (card)' : 'Pay $20 with card'} <ExternalLink size={13} />

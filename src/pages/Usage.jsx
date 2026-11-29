@@ -103,6 +103,7 @@ function ServerUsageCard({ data }) {
                   : `You have used ${Math.floor(o.worstPercent)}% of an allowance. At 100% your servers pause until ${resets}.`}
               </div>
             )}
+            <p className="text-[12.5px] text-kxmist">Each project server runs on <span className="text-white">1 vCPU and 2 GB of memory</span>.</p>
             <Meter label="Server hours (all projects)" percent={o.meters.hours.percent} detail={o.meters.hours.limit ? `${hours(o.meters.hours.used)} of ${hours(o.meters.hours.limit)}` : hours(o.meters.hours.used)} />
             <Meter label="Processing time" percent={o.meters.cpu.percent} detail={o.meters.cpu.limit ? `${hours(o.meters.cpu.used)} of ${hours(o.meters.cpu.limit)}` : hours(o.meters.cpu.used)} />
             <Meter label="Data sent" percent={o.meters.egress.percent} detail={o.meters.egress.limit ? `${formatBytes(o.meters.egress.used)} of ${formatBytes(o.meters.egress.limit)}` : formatBytes(o.meters.egress.used)} />
