@@ -28,6 +28,20 @@ export async function requestDataExport() {
   return data;
 }
 
+// Permanently deletes the signed-in account. `confirm` is the typed email.
+export async function deleteMyAccount(confirm) {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('You must be signed in.');
+  const res = await fetch(apiUrl('/api/account/delete'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+    body: JSON.stringify({ confirm }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.success) throw new Error(data.error || 'Could not delete your account.');
+  return data;
+}
+
 export const adminListAccounts = () => supabase.rpc('admin_list_accounts');
 
 export const adminSetSuspension = (userId, suspended, reason) =>

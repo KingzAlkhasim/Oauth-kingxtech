@@ -5,6 +5,23 @@ import { supabaseAdmin } from '../lib/supabaseAdmin';
 
 const PAYSTACK_API = 'https://api.paystack.co';
 
+/**
+ * Where Paystack sends the buyer after paying. It must be a page in the app,
+ * never the billing-webhook function (that only accepts Paystack's POST, so a
+ * browser redirect there shows "Method not allowed"). An env override is only
+ * honoured when it is on the app's own origin.
+ */
+export function paystackReturnUrl(): string {
+  const fallback = `${env.APP_ORIGIN}/billing?payment=return`;
+  const custom = env.PAYSTACK_CALLBACK_URL;
+  if (!custom) return fallback;
+  try {
+    return new URL(custom).origin === new URL(env.APP_ORIGIN).origin ? custom : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export interface PaystackInit {
   authorization_url: string;
   reference: string;
@@ -54,7 +71,7 @@ export async function initializePaystackTransaction(
       // Matches exactly what supabase/functions/billing-webhook/index.ts
       // reads: payload.data?.metadata?.user_id / .purpose — keep in sync.
       metadata: { user_id: userId, purpose },
-      callback_url: env.PAYSTACK_CALLBACK_URL,
+      callback_url: paystackReturnUrl(),
     }),
   });
 

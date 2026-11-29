@@ -50,6 +50,17 @@ export default function Billing() {
   const [topupLoading, setTopupLoading] = useState(false);
   const [topupError, setTopupError] = useState('');
 
+  const returned = typeof window !== 'undefined' && /[?&](reference|trxref|payment)=/.test(window.location.search);
+  const [returnNote, setReturnNote] = useState(returned);
+  useEffect(() => {
+    if (!returned) return undefined;
+    // Paystack confirms to our server in the background; check a few times for the new balance or plan.
+    const timers = [2000, 6000, 15000].map((ms) => setTimeout(() => { refresh(); }, ms));
+    try { window.history.replaceState(null, '', window.location.pathname); } catch { /* keep the query */ }
+    return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const refresh = async () => {
     const { data, error: fetchError } = await getBillingProfile();
     if (fetchError) {
@@ -170,6 +181,13 @@ export default function Billing() {
     <DashboardShell>
       <h1 className="font-display text-2xl font-semibold mb-1">Billing &amp; Store</h1>
       <p className="text-kxmist text-sm mb-8">Manage your wallet, plan, and payment history.</p>
+
+      {returnNote && (
+        <p className="text-[12.5px] text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 rounded-lg px-3 py-2 mb-5 flex items-start justify-between gap-3">
+          <span>Thanks, your payment went through. Your balance or plan updates within a minute. A receipt is in your email.</span>
+          <button type="button" onClick={() => setReturnNote(false)} className="text-emerald-200/80 hover:text-white shrink-0" aria-label="Dismiss">Dismiss</button>
+        </p>
+      )}
 
       {error && error !== 'SETUP' && (
         <p className="text-[12.5px] text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg px-3 py-2 mb-5 break-words">{error}</p>
