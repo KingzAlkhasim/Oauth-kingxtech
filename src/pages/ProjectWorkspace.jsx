@@ -311,7 +311,7 @@ function TerminalTab({ projectId, publishedUrl }) {
               <ExternalLink size={14} />
             </a>
           )}
-          <button type="button" onClick={syncRuntime} disabled={runtimeLoading} className="h-8 px-3 rounded-lg border border-white/12 text-[12.5px] text-white hover:bg-white/[0.05] disabled:opacity-50">{runtimeLoading ? 'Working…' : 'Sync'}</button>
+          <button type="button" onClick={syncRuntime} disabled={runtimeLoading} className="h-8 px-3 rounded-lg border border-white/10 text-[12.5px] text-white hover:bg-white/[0.05] disabled:opacity-50">{runtimeLoading ? 'Working…' : 'Sync'}</button>
           <button type="button" onClick={startRuntime} disabled={runtimeLoading} className="h-8 px-3 rounded-lg bg-kx-gradient text-[12.5px] font-medium text-white disabled:opacity-50">Start</button>
         </div>
       </div>
@@ -414,7 +414,7 @@ function SettingsSheet({ title, onClose, children }) {
     <div className="fixed inset-0 z-[60] flex items-end" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
       <div className="relative w-full max-h-[92dvh] flex flex-col rounded-t-2xl border-t border-white/10 bg-kxsurface shadow-2xl">
-        <div className="flex items-center justify-between gap-3 px-4 h-14 border-b border-white/8 shrink-0">
+        <div className="flex items-center justify-between gap-3 px-4 h-14 border-b border-white/10 shrink-0">
           <h2 className="text-[15px] font-semibold truncate">{title}</h2>
           <button ref={closeRef} type="button" onClick={onClose} aria-label={`Close ${title}`} className="min-w-11 min-h-11 -mr-2 flex items-center justify-center rounded-lg text-kxmist hover:text-white">
             <CloseIcon size={18} />
@@ -548,7 +548,7 @@ function RestorePointsCard({ projectId }) {
             A copy of your files is saved every time you publish. Go back to an earlier version if an edit or an AI change goes wrong.
           </p>
         </div>
-        <button type="button" onClick={saveNow} disabled={busy !== ''} className="shrink-0 min-h-11 px-3 text-[12px] rounded-lg border border-white/12 text-kxmist hover:text-white disabled:opacity-50">{busy === 'save' ? 'Saving…' : 'Save now'}</button>
+        <button type="button" onClick={saveNow} disabled={busy !== ''} className="shrink-0 min-h-11 px-3 text-[12px] rounded-lg border border-white/10 text-kxmist hover:text-white disabled:opacity-50">{busy === 'save' ? 'Saving…' : 'Save now'}</button>
       </div>
       {error && <p className="text-[12.5px] text-red-400 mt-2">{error}</p>}
       {notice && <p className="text-[12.5px] text-emerald-300 mt-2">{notice}</p>}
@@ -562,7 +562,7 @@ function RestorePointsCard({ projectId }) {
             <p className="text-[13px] font-medium break-words">{snap.label}</p>
             <p className="text-[11.5px] text-kxmist">{new Date(snap.created_at).toLocaleString()} · {snap.file_count} file{snap.file_count === 1 ? '' : 's'} · {formatBytes(snap.bytes)}</p>
             <div className="flex gap-2 mt-2">
-              <button type="button" onClick={() => restore(snap)} disabled={busy !== ''} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-white/12 hover:border-white/30 disabled:opacity-50">{busy === `restore-${snap.id}` ? 'Restoring…' : 'Restore'}</button>
+              <button type="button" onClick={() => restore(snap)} disabled={busy !== ''} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-white/10 hover:border-white/30 disabled:opacity-50">{busy === `restore-${snap.id}` ? 'Restoring…' : 'Restore'}</button>
               <button type="button" onClick={() => remove(snap)} disabled={busy !== ''} className="min-h-11 px-3 text-[12.5px] rounded-lg text-kxmist hover:text-red-300 disabled:opacity-50">Delete</button>
             </div>
           </div>
@@ -1387,7 +1387,7 @@ export default function ProjectWorkspace() {
       {/* Workspace bar: where the site stands, and the one action that matters (Publish) */}
       <div className="kx-ws-bar flex flex-wrap items-center gap-x-2 gap-y-1 mb-3">
         <h1 className="font-display text-[17px] sm:text-xl font-semibold min-w-0 flex-1">Workspace</h1>
-        <button type="button" onClick={askAi} className="hidden md:flex items-center gap-1.5 min-h-11 px-3 rounded-xl border border-white/12 text-[13px] text-kxmist hover:text-white hover:border-white/25">
+        <button type="button" onClick={askAi} className="hidden md:flex items-center gap-1.5 min-h-11 px-3 rounded-xl border border-white/10 text-[13px] text-kxmist hover:text-white hover:border-white/25">
           <Sparkles size={14} className="text-kxpurple" /> Ask K-XpertAI
         </button>
         <button
@@ -1408,13 +1408,13 @@ export default function ProjectWorkspace() {
               : 'Publish'}
         </button>
         <div className="relative shrink-0">
-          <button type="button" onClick={() => setBarMenu((v) => !v)} aria-label="More workspace actions" aria-expanded={barMenu} aria-haspopup="menu" className="min-h-11 min-w-11 grid place-items-center rounded-xl border border-white/12 text-kxmist hover:text-white">
+          <button type="button" onClick={() => setBarMenu((v) => !v)} aria-label="More workspace actions" aria-expanded={barMenu} aria-haspopup="menu" className="min-h-11 min-w-11 grid place-items-center rounded-xl border border-white/10 text-kxmist hover:text-white">
             <MoreHorizontal size={18} />
           </button>
           {barMenu && (
             <>
               <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 cursor-default" onClick={() => setBarMenu(false)} />
-              <div role="menu" className="absolute right-0 top-12 z-50 w-48 rounded-xl border border-white/12 bg-kxsurface p-1.5 shadow-xl shadow-black/40">
+              <div role="menu" className="absolute right-0 top-12 z-50 w-48 rounded-xl border border-white/10 bg-kxsurface p-1.5 shadow-xl shadow-black/40">
                 <button role="menuitem" type="button" onClick={() => { setBarMenu(false); copyLink(); }} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-white hover:bg-white/[0.05]">
                   <Copy size={14} /> {copied ? 'Copied' : 'Copy link'}
                 </button>
@@ -1558,7 +1558,7 @@ export default function ProjectWorkspace() {
 
         {/* Editor / Preview / Terminal / Settings — full panel on mobile, main pane on desktop */}
         <Card className={`kx-ws-editor ${mobileView === 'workspace' ? 'flex' : 'hidden'} md:flex rounded-[20px] p-3 md:p-4 flex-col min-h-0 min-w-0 shadow-lg shadow-black/10 ${isFullscreen ? 'flex-1 md:h-full' : 'h-full'}`}>
-          <div className="flex items-center justify-between mb-3 border-b border-white/8 pb-2 gap-2 shrink-0">
+          <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2 gap-2 shrink-0">
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
               <button
                 onClick={() => setTab('editor')}
@@ -1622,7 +1622,7 @@ export default function ProjectWorkspace() {
                       onClick={toggleFollowAi}
                       aria-pressed={followAi}
                       title="When on, the editor opens each file K-XpertAI writes and shows the code as it is typed"
-                      className={`min-h-9 px-2.5 rounded-lg border text-[12px] ${followAi ? 'border-kxpurple/40 text-kxpurple bg-kxpurple/10' : 'border-white/12 text-kxmist'}`}
+                      className={`min-h-9 px-2.5 rounded-lg border text-[12px] ${followAi ? 'border-kxpurple/40 text-kxpurple bg-kxpurple/10' : 'border-white/10 text-kxmist'}`}
                     >
                       Follow AI: {followAi ? 'on' : 'off'}
                     </button>
