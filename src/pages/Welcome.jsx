@@ -6,7 +6,7 @@ import useRequireAuth from '../lib/useRequireAuth';
 import { listProjects } from '../lib/projects';
 import { supabase } from '../lib/supabase';
 import { Card, Badge, Button } from '../components/ui';
-import { ArrowUpRight, User, Settings as SettingsIcon, FolderKanban, Plus, ShieldAlert, X } from 'lucide-react';
+import { ArrowUpRight, ArrowUp, Sparkles, User, Settings as SettingsIcon, FolderKanban, Plus, ShieldAlert, X } from 'lucide-react';
 import { redirectWithSession } from '../lib/ssoHandoff';
 import { safeInternalPath, safeSsoTarget } from '../lib/safeRedirect';
 
@@ -75,7 +75,24 @@ export default function Welcome() {
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-5 mt-10">
+      <button
+        type="button"
+        onClick={() => redirectWithSession('kxpertai.kingxtech.name.ng')}
+        aria-label="Open K-XpertAI chat"
+        className="group mt-8 w-full text-left rounded-[22px] border border-white/10 bg-white/[0.03] hover:border-kxblue/50 hover:bg-white/[0.05] transition-colors p-4 sm:p-5"
+      >
+        <span className="flex items-center gap-2 text-[13px] text-kxmist mb-3">
+          <Sparkles size={15} className="text-kxpurple" /> K-XpertAI
+        </span>
+        <span className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/30 pl-4 pr-2 py-2">
+          <span className="flex-1 min-w-0 text-[15px] text-kxmist truncate">What do you want to build today?</span>
+          <span className="w-10 h-10 rounded-xl bg-kx-gradient grid place-items-center shrink-0 group-hover:scale-105 transition-transform">
+            <ArrowUp size={18} />
+          </span>
+        </span>
+      </button>
+
+      <div className="grid sm:grid-cols-2 gap-5 mt-5">
         <Card className="p-6 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h3 className="font-display text-lg">K-XpertAI</h3>

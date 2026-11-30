@@ -17,7 +17,7 @@ export default function AuthLayout({ children, side }) {
         <p className="relative z-10 text-[12px] font-mono text-white/25">© {new Date().getFullYear()} KingxTech, Inc.</p>
       </div>
 
-      <div className="hidden lg:flex relative overflow-hidden border-l border-white/8 bg-kxsurface items-center justify-center p-14">
+      <div className="hidden lg:flex relative overflow-hidden border-l border-white/10 bg-kxsurface items-center justify-center p-14">
         <div className="absolute inset-0 kx-bg-grid opacity-60 pointer-events-none" />
         <div className="absolute w-[460px] h-[460px] rounded-full bg-kxblue/20 blur-[120px] top-10 right-0 pointer-events-none" />
         <div className="relative z-10 max-w-md">

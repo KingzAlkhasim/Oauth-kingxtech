@@ -82,7 +82,7 @@ export default function SiteDataCard({ projectId }) {
           <div className="flex flex-wrap gap-2">
             {collections.map((c) => (
               <button key={c.name} type="button" onClick={() => setSelected(c.name)} aria-pressed={selected === c.name}
-                className={`min-h-9 px-3 rounded-lg border text-[12px] ${selected === c.name ? 'border-kxblue/50 text-kxblue bg-kxblue/10' : 'border-white/12 text-kxmist hover:text-white'}`}>
+                className={`min-h-9 px-3 rounded-lg border text-[12px] ${selected === c.name ? 'border-kxblue/50 text-kxblue bg-kxblue/10' : 'border-white/10 text-kxmist hover:text-white'}`}>
                 {c.name} <span className="text-kxmistdim">({c.rows})</span>
               </button>
             ))}
@@ -90,7 +90,7 @@ export default function SiteDataCard({ projectId }) {
           </div>
           <div className="flex gap-2">
             <input value={newName} onChange={(e) => setNewName(e.target.value.toLowerCase())} placeholder="new collection, e.g. messages" maxLength={40}
-              className="flex-1 min-w-0 min-h-11 rounded-lg border border-white/12 bg-kxsurface2 px-3 text-[13px] text-white" />
+              className="flex-1 min-w-0 min-h-11 rounded-lg border border-white/10 bg-kxsurface2 px-3 text-[13px] text-white" />
             <Button variant="subtle" onClick={addCollection} loading={busy} disabled={!newName.trim()}><Plus size={14} /> Add</Button>
           </div>
 
@@ -123,7 +123,7 @@ export default function SiteDataCard({ projectId }) {
                 {rows?.length === 0 && <p className="text-[12px] text-kxmist">No records yet.</p>}
                 <div className="flex flex-col gap-2">
                   {rows?.map((r) => (
-                    <div key={r.id} className="flex items-start gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2">
+                    <div key={r.id} className="flex items-start gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2">
                       <div className="flex-1 min-w-0">
                         <p className="text-[11px] text-kxmistdim mb-1">{new Date(r.created_at).toLocaleString()}</p>
                         <pre className="text-[12px] text-white whitespace-pre-wrap break-words font-mono">{JSON.stringify(r.data, null, 1)}</pre>

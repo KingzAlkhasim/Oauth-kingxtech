@@ -36,7 +36,7 @@ export function ExpandableList({ items, renderItem, preview = 3, emptyLabel = 'N
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
           <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
           <div className="relative w-full sm:max-w-lg max-h-[85vh] bg-kxsurface border border-white/10 rounded-t-2xl sm:rounded-2xl flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/8 shrink-0">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0">
               <h3 className="font-display text-[15px] font-medium">{title}</h3>
               <button onClick={() => setOpen(false)} className="text-kxmist hover:text-white"><X size={16} /></button>
             </div>
@@ -89,7 +89,7 @@ export function Input({ label, type = 'text', hint, error, className = '', conta
   return (
     <label className={`block ${containerClassName}`}>
       {label && <span className="block text-[13px] font-medium text-white/85 mb-1.5">{label}</span>}
-      <div className={`flex items-center rounded-lg border bg-white/[0.02] transition-colors ${error ? 'border-red-400/60' : 'border-white/12 focus-within:border-kxblue focus-within:ring-2 focus-within:ring-kxblue/15'}`}>
+      <div className={`flex items-center rounded-lg border bg-white/[0.02] transition-colors ${error ? 'border-red-400/60' : 'border-white/10 focus-within:border-kxblue focus-within:ring-2 focus-within:ring-kxblue/15'}`}>
         <input
           type={isPassword && show ? 'text' : type}
           className={`w-full bg-transparent px-3.5 py-2.5 text-sm outline-none placeholder:text-white/30 ${className}`}
@@ -162,7 +162,7 @@ export function SocialButtons({ onSelect }) {
           key={id}
           type="button"
           onClick={() => onSelect?.(id)}
-          className="flex items-center justify-center gap-2 rounded-lg border border-white/12 bg-white/[0.02] py-2.5 text-[13px] font-medium hover:border-white/30 hover:bg-white/5 transition-colors"
+          className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] py-2.5 text-[13px] font-medium hover:border-white/30 hover:bg-white/5 transition-colors"
         >
           <Icon size={15} />
           {name}
@@ -224,7 +224,7 @@ export function OTPInput({ length = 6, onChange }) {
           onKeyDown={(e) => handleKeyDown(i, e)}
           inputMode="numeric"
           maxLength={1}
-          className="w-11 h-[52px] text-center text-lg font-mono rounded-lg border border-white/12 bg-white/[0.02] outline-none focus:border-kxblue focus:ring-2 focus:ring-kxblue/15"
+          className="w-11 h-[52px] text-center text-lg font-mono rounded-lg border border-white/10 bg-white/[0.02] outline-none focus:border-kxblue focus:ring-2 focus:ring-kxblue/15"
         />
       ))}
     </div>

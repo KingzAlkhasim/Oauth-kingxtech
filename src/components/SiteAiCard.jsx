@@ -73,7 +73,7 @@ export default function SiteAiCard({ projectId }) {
             <select
               value={form.modelCode}
               onChange={(e) => set({ modelCode: e.target.value })}
-              className="min-h-11 rounded-lg border border-white/12 bg-kxsurface2 px-3 text-[13px] text-white"
+              className="min-h-11 rounded-lg border border-white/10 bg-kxsurface2 px-3 text-[13px] text-white"
             >
               {!models.some((m) => m.code === form.modelCode) && <option value={form.modelCode}>{form.modelCode}</option>}
               {models.map((m) => <option key={m.code} value={m.code}>{m.label} (${m.costUsd.toFixed(2)} per message)</option>)}
@@ -88,7 +88,7 @@ export default function SiteAiCard({ projectId }) {
               maxLength={2000}
               rows={4}
               placeholder="You are the helpful assistant for Mama Put Bakery in Kaduna. Answer questions about our cakes, prices and opening hours."
-              className="rounded-lg border border-white/12 bg-kxsurface2 px-3 py-2 text-[13px] text-white"
+              className="rounded-lg border border-white/10 bg-kxsurface2 px-3 py-2 text-[13px] text-white"
             />
           </label>
 
@@ -100,7 +100,7 @@ export default function SiteAiCard({ projectId }) {
               max={5000}
               value={form.dailyLimit}
               onChange={(e) => set({ dailyLimit: e.target.value })}
-              className="min-h-11 rounded-lg border border-white/12 bg-kxsurface2 px-3 text-[13px] text-white"
+              className="min-h-11 rounded-lg border border-white/10 bg-kxsurface2 px-3 text-[13px] text-white"
             />
           </label>
 

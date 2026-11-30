@@ -101,7 +101,7 @@ export default function Docs() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search the docs"
             aria-label="Search the docs"
-            className="w-full min-h-11 rounded-xl border border-white/12 bg-white/[0.02] pl-10 pr-3.5 text-sm outline-none focus:border-kxblue"
+            className="w-full min-h-11 rounded-xl border border-white/10 bg-white/[0.02] pl-10 pr-3.5 text-sm outline-none focus:border-kxblue"
           />
         </div>
 

@@ -59,7 +59,7 @@ function TicketThread({ ticket, onChanged }) {
         rows={3}
         maxLength={5000}
         placeholder="Write a reply…"
-        className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none"
+        className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none"
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="glow" onClick={send} loading={busy} disabled={busy || !body.trim()}>Send reply</Button>
@@ -147,7 +147,7 @@ function ServerAllowance({ userId }) {
         ? <p className="text-kxmist">This month: {hrs} h{cap ? ` of ${cap} h` : ''} used. The multiplier scales every server limit on their plan (1 = normal).</p>
         : <p className="text-kxmist">This account is not on a plan with project servers.</p>}
       <div className="flex items-center gap-2">
-        <input value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" aria-label="Allowance multiplier" className="w-24 rounded-lg border border-white/12 bg-white/[0.02] px-3 py-2 text-sm outline-none focus:border-kxblue" />
+        <input value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" aria-label="Allowance multiplier" className="w-24 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 text-sm outline-none focus:border-kxblue" />
         <Button variant="subtle" onClick={save} loading={busy} disabled={busy}>Save</Button>
         {[1, 2, 3].map((n) => <button key={n} type="button" onClick={() => setValue(String(n))} className="min-h-11 px-3 rounded-full text-[12px] border border-white/10 text-kxmist">{n}x</button>)}
       </div>
@@ -192,7 +192,7 @@ function AccountRow({ account, onChanged }) {
             </>
           ) : (
             <>
-              <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} placeholder="Reason for suspension (shown to the user)" className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
+              <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} placeholder="Reason for suspension (shown to the user)" className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
               <Button variant="glow" className="self-start" onClick={() => change(true)} loading={busy} disabled={busy}>Suspend account</Button>
             </>
           )}
@@ -218,7 +218,7 @@ function Accounts() {
 
   return (
     <div className="flex flex-col gap-3">
-      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or email" className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue" />
+      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or email" className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue" />
       {error && <p className="text-[12.5px] text-red-400">{error}</p>}
       {rows === null && !error && <SkeletonRows rows={5} avatar label="Loading accounts" />}
       {rows && visible.length === 0 && <p className="text-[13px] text-kxmist">No accounts match.</p>}
@@ -300,13 +300,13 @@ function FlagCard({ flag, onChanged }) {
           {warning && (
             <>
               <p className="text-[12px] text-kxmist">Sends a standard warning to {flag.user_email}. It never quotes their prompt. Add a note if you want.</p>
-              <textarea value={warnNote} onChange={(e) => setWarnNote(e.target.value)} rows={2} maxLength={500} placeholder="Optional note to include" className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
+              <textarea value={warnNote} onChange={(e) => setWarnNote(e.target.value)} rows={2} maxLength={500} placeholder="Optional note to include" className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
               <Button variant="glow" className="self-start" onClick={warn} loading={busy} disabled={busy}>Send warning</Button>
             </>
           )}
           {suspending && (
             <>
-              <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} placeholder="Reason (shown to the user)" className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
+              <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} placeholder="Reason (shown to the user)" className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
               <Button variant="glow" className="self-start" onClick={suspend} loading={busy} disabled={busy}>Suspend and confirm flag</Button>
             </>
           )}

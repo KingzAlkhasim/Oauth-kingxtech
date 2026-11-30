@@ -113,7 +113,7 @@ export default function DashboardShell({ children, fullWidth = false }) {
         <button
           onClick={() => setMobileOpen(true)}
           aria-label="Open menu"
-          className="w-10 h-10 rounded-xl border border-white/12 flex items-center justify-center text-white hover:bg-white/[0.06] shrink-0"
+          className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white hover:bg-white/[0.06] shrink-0"
         >
           <Menu size={18} />
         </button>

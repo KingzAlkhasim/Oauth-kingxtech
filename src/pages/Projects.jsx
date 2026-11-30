@@ -147,7 +147,7 @@ export default function Projects() {
             key={p}
             onClick={() => setFilter(p)}
             className={`min-h-11 text-[12.5px] font-mono px-3 py-1.5 rounded-full border whitespace-nowrap transition-colors ${
-              filter === p ? 'border-kxblue bg-kxblue/10 text-white' : 'border-white/12 text-kxmist hover:border-white/25'
+              filter === p ? 'border-kxblue bg-kxblue/10 text-white' : 'border-white/10 text-kxmist hover:border-white/25'
             }`}
           >
             {p}
@@ -293,7 +293,7 @@ function ProjectFormModal({ initial, onClose, onSaved }) {
                 <legend className="block text-[13px] font-medium text-white/85 mb-1.5">Start from</legend>
                 <div className="grid grid-cols-2 gap-2">
                   {TEMPLATE_LIST.map((t) => (
-                    <label key={t.id} className={`cursor-pointer rounded-xl border p-3 min-h-11 transition-colors ${template === t.id ? 'border-kxblue bg-kxblue/10' : 'border-white/12 hover:border-white/25'}`}>
+                    <label key={t.id} className={`cursor-pointer rounded-xl border p-3 min-h-11 transition-colors ${template === t.id ? 'border-kxblue bg-kxblue/10' : 'border-white/10 hover:border-white/25'}`}>
                       <input type="radio" name="template" value={t.id} checked={template === t.id} onChange={() => setTemplate(t.id)} className="sr-only" />
                       <span className="block text-[13px] font-medium">{t.name}</span>
                       <span className="block text-[11.5px] text-kxmist leading-snug mt-0.5">{t.description}</span>
@@ -304,20 +304,20 @@ function ProjectFormModal({ initial, onClose, onSaved }) {
             )}
             <label className="block">
               <span className="block text-[13px] font-medium text-white/85 mb-1.5">Product</span>
-              <select value={form.product} onChange={(e) => set('product', e.target.value)} className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
+              <select value={form.product} onChange={(e) => set('product', e.target.value)} className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
                 {PRODUCTS.map((p) => <option key={p} value={p} className="bg-kxsurface">{p}</option>)}
               </select>
             </label>
             <label className="block">
               <span className="block text-[13px] font-medium text-white/85 mb-1.5">Status</span>
-              <select value={form.status} onChange={(e) => set('status', e.target.value)} className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
+              <select value={form.status} onChange={(e) => set('status', e.target.value)} className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
                 {STATUSES.map((s) => <option key={s} value={s} className="bg-kxsurface">{s}</option>)}
               </select>
             </label>
             <Input label="Link (optional)" value={form.external_url || ''} onChange={(e) => set('external_url', e.target.value)} placeholder="https://…" />
             <label className="block">
               <span className="block text-[13px] font-medium text-white/85 mb-1.5">Description</span>
-              <textarea value={form.description || ''} onChange={(e) => set('description', e.target.value)} rows={3} className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
+              <textarea value={form.description || ''} onChange={(e) => set('description', e.target.value)} rows={3} className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
             </label>
             <Button type="submit" variant="glow" className="w-full mt-1" loading={saving}>{initial ? 'Save changes' : template === 'blank' ? 'Create project' : 'Create from template'}</Button>
           </form>
