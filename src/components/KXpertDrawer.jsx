@@ -508,7 +508,7 @@ export default function KXpertDrawer() {
         <div className={`kxpert-overlay fixed z-40 flex justify-end ${docked ? 'top-0 right-0 bottom-0' : 'inset-0'}`}>
           {!docked && <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />}
           <section className="kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-white/10 flex flex-col min-w-0" aria-label="K-XpertAI chat">
-            <header className="kxpert-header flex items-center justify-between gap-2 px-3 border-b border-white/10 shrink-0">
+            <header className="kxpert-header flex items-center justify-between gap-2 px-3 border-b border-white/8 shrink-0">
               <div className="flex items-center gap-1.5 min-w-0">
                 <Sparkles size={16} className="text-kxpurple shrink-0" />
                 <span className="font-display font-medium text-[14px] whitespace-nowrap">K-XpertAI</span>
@@ -716,7 +716,7 @@ export default function KXpertDrawer() {
                 }}
                 placeholder={isLoading ? 'Working...' : mode === 'plan' ? 'Describe what you want to plan…' : 'Ask K-XpertAI to build…'}
                 disabled={isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100))}
-                className="kxpert-message-input flex-1 min-w-0 resize-none max-h-40 bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2.5 text-[13px] outline-none focus:border-kxblue"
+                className="kxpert-message-input flex-1 min-w-0 resize-none max-h-40 bg-white/[0.02] border border-white/12 rounded-lg px-3 py-2.5 text-[13px] outline-none focus:border-kxblue"
               />
               <button type="submit" disabled={isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100))} className="w-11 h-11 rounded-lg bg-kx-gradient flex items-center justify-center shrink-0 disabled:opacity-40" aria-label="Send message">
                 <Send size={15} />

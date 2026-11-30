@@ -47,7 +47,7 @@ function TicketRow({ ticket }) {
           ))}
           {ticket.status !== 'closed' && (
             <>
-              <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={2} maxLength={5000} placeholder="Add a follow-up…" className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
+              <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={2} maxLength={5000} placeholder="Add a follow-up…" className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
               <Button variant="subtle" className="self-start" onClick={send} loading={busy} disabled={busy || !body.trim()}>Send follow-up</Button>
             </>
           )}
@@ -112,16 +112,16 @@ export default function Help() {
             <div><p className="font-medium mb-1">How do I protect my account?</p><p className="text-kxmist leading-relaxed">Open Account → Security to change your password or manage two-factor authentication.</p></div>
             <div><p className="font-medium mb-1">Where can I get help with a project or payment?</p><p className="text-kxmist leading-relaxed">Submit a ticket below with the relevant category and details. Avoid including passwords or API secrets.</p></div>
           </div>
-          <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2 text-[13px]"><Mail size={15} className="text-kxmist" /><span className="text-kxmist">Contact:</span><a className="text-kxblue hover:underline break-all" href="mailto:hello@kingxtech.name.ng">hello@kingxtech.name.ng</a></div>
+          <div className="mt-5 pt-4 border-t border-white/8 flex flex-wrap items-center gap-2 text-[13px]"><Mail size={15} className="text-kxmist" /><span className="text-kxmist">Contact:</span><a className="text-kxblue hover:underline break-all" href="mailto:hello@kingxtech.name.ng">hello@kingxtech.name.ng</a></div>
         </Card>
         <Card className="p-5 sm:p-6 rounded-[20px] mb-5">
           <h2 className="font-display text-[16px] font-medium mb-4">Submit a support ticket</h2>
           {error && <p role="alert" className="text-[12.5px] text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg px-3 py-2 mb-4 break-words">{error}</p>}
           {notice && <p role="status" className="text-[12.5px] text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 rounded-lg px-3 py-2 mb-4">{notice}</p>}
           <form onSubmit={submit} className="flex flex-col gap-4">
-            <label className="block"><span className="block text-[13px] font-medium text-white/85 mb-1.5">Category</span><select value={category} onChange={(event) => setCategory(event.target.value)} className="w-full min-w-0 rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">{TICKET_CATEGORIES.map((item) => <option key={item} value={item} className="bg-kxsurface">{item}</option>)}</select></label>
+            <label className="block"><span className="block text-[13px] font-medium text-white/85 mb-1.5">Category</span><select value={category} onChange={(event) => setCategory(event.target.value)} className="w-full min-w-0 rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">{TICKET_CATEGORIES.map((item) => <option key={item} value={item} className="bg-kxsurface">{item}</option>)}</select></label>
             <Input label="Subject" value={subject} onChange={(event) => setSubject(event.target.value)} required />
-            <label className="block"><span className="block text-[13px] font-medium text-white/85 mb-1.5">Message</span><textarea value={message} onChange={(event) => setMessage(event.target.value)} rows={4} required className="w-full min-w-0 rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-y" /></label>
+            <label className="block"><span className="block text-[13px] font-medium text-white/85 mb-1.5">Message</span><textarea value={message} onChange={(event) => setMessage(event.target.value)} rows={4} required className="w-full min-w-0 rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-y" /></label>
             <Button type="submit" variant="glow" className="self-start" loading={saving} disabled={saving}>Submit ticket</Button>
           </form>
         </Card>

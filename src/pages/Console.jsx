@@ -49,7 +49,7 @@ export default function Console() {
       <h1 className="font-display text-2xl font-semibold mb-1">Console</h1>
       <p className="text-kxmist text-sm mb-8">AI configuration, integrations, community, and cloud resources.</p>
 
-      <div className="grid grid-cols-4 sm:flex sm:gap-2 gap-1 mb-8 rounded-[20px] border border-white/10 bg-white/[0.015] p-1.5 sm:p-2">
+      <div className="grid grid-cols-4 sm:flex sm:gap-2 gap-1 mb-8 rounded-[20px] border border-white/8 bg-white/[0.015] p-1.5 sm:p-2">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -225,7 +225,7 @@ function GithubPushTab() {
               <div key={p.id} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3 flex-wrap">
                 <span className="text-[13px] font-medium">{p.name}</span>
                 <select
-                  className="min-h-[44px] max-w-full bg-black/30 border border-white/10 rounded-lg px-2.5 py-1.5 text-[12.5px] text-kxmist"
+                  className="min-h-[44px] max-w-full bg-black/30 border border-white/12 rounded-lg px-2.5 py-1.5 text-[12.5px] text-kxmist"
                   value={links[p.id]?.repo_full_name || ''}
                   onChange={(e) => e.target.value && setLink(p.id, e.target.value, repos.find((r) => r.full_name === e.target.value)?.default_branch || 'main')}
                 >
@@ -662,7 +662,7 @@ function WebhookManager() {
                   type="button"
                   onClick={() => toggleEvent(e)}
                   className={`text-[12.5px] font-mono px-3 py-1.5 rounded-full border ${
-                    events.includes(e) ? 'border-kxpurple bg-kxpurple/15 text-white' : 'border-white/10 text-kxmist'
+                    events.includes(e) ? 'border-kxpurple bg-kxpurple/15 text-white' : 'border-white/12 text-kxmist'
                   }`}
                 >
                   {e}
@@ -731,7 +731,7 @@ function CommunityTab() {
       <Section title="Badges">
         <div className="grid sm:grid-cols-3 gap-3">
           {stats.badges.map((b) => (
-            <div key={b.id} className={`rounded-lg border px-4 py-3.5 ${b.earned ? 'border-kxblue/40 bg-kxblue/8' : 'border-white/10 bg-white/[0.015] opacity-50'}`}>
+            <div key={b.id} className={`rounded-lg border px-4 py-3.5 ${b.earned ? 'border-kxblue/40 bg-kxblue/8' : 'border-white/8 bg-white/[0.015] opacity-50'}`}>
               <p className="text-[13.5px] font-medium flex items-center gap-2">
                 {b.earned ? <Check size={14} className="text-kxblue" /> : <Lock size={13} className="text-kxmistdim" />}
                 {b.label}
@@ -773,7 +773,7 @@ function CloudConsoleTab() {
       <div className="flex flex-wrap gap-2 mb-5">
         {SUBS.map(({ id, label, icon: Icon }) => (
           <button key={id} onClick={() => setSub(id)} className={`flex items-center gap-2 px-3 py-2 rounded-full text-[12.5px] whitespace-nowrap border transition-colors ${
-            sub === id ? 'border-kxblue bg-kxblue/10 text-white' : 'border-white/10 text-kxmist hover:border-white/25'
+            sub === id ? 'border-kxblue bg-kxblue/10 text-white' : 'border-white/12 text-kxmist hover:border-white/25'
           }`}>
             <Icon size={13} /> {label}
           </button>
@@ -904,7 +904,7 @@ function DatabaseSubTab() {
                 <button
                   key={t}
                   onClick={() => browse(t)}
-                  className="flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 rounded-full border border-white/10 text-kxmist hover:border-white/25 hover:text-white"
+                  className="flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 rounded-full border border-white/12 text-kxmist hover:border-white/25 hover:text-white"
                 >
                   <Table2 size={12} /> {t}
                 </button>
@@ -915,7 +915,7 @@ function DatabaseSubTab() {
               onChange={(e) => setQuery(e.target.value)}
               rows={4}
               spellCheck={false}
-              className="w-full rounded-lg border border-white/10 bg-black/30 px-3.5 py-2.5 text-[13px] font-mono outline-none focus:border-kxblue resize-y mb-3"
+              className="w-full rounded-lg border border-white/12 bg-black/30 px-3.5 py-2.5 text-[13px] font-mono outline-none focus:border-kxblue resize-y mb-3"
             />
             <Button variant="glow" onClick={run} loading={running} disabled={!query.trim()}>
               <Play size={13} /> Run query

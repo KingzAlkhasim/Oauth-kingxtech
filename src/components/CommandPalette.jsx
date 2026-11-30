@@ -59,9 +59,9 @@ export default function CommandPalette() {
     <div className="fixed inset-0 z-40 flex items-start justify-center pt-[15vh] bg-black/60" onClick={() => setOpen(false)}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-[20px] border border-white/10 bg-kxsurface shadow-2xl overflow-hidden"
+        className="w-full max-w-md rounded-[20px] border border-white/12 bg-kxsurface shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-white/8">
           <Search size={16} className="text-kxmist" />
           <input
             autoFocus

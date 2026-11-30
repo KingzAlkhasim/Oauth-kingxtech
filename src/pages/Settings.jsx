@@ -32,7 +32,7 @@ export default function Settings() {
       <h1 className="font-display text-2xl font-semibold mb-2">Account</h1>
       <p className="text-kxmist text-sm mb-6">Manage your profile, sign-in security, sessions, and account activity.</p>
       <div className="grid md:grid-cols-[220px_minmax(0,1fr)] gap-5 sm:gap-8 min-w-0">
-        <nav className="grid grid-cols-5 md:flex md:flex-col gap-1 rounded-[20px] border border-white/10 bg-white/[0.015] p-2 h-fit min-w-0">
+        <nav className="grid grid-cols-5 md:flex md:flex-col gap-1 rounded-[20px] border border-white/8 bg-white/[0.015] p-2 h-fit min-w-0">
           {TABS.map(({ id, label, icon: Icon }) => (
             <Link key={id} to={`/account/${id}`} className={`flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-2.5 min-h-12 px-1 md:px-3.5 py-2 md:py-2.5 rounded-2xl text-[11px] md:text-[13.5px] md:whitespace-nowrap text-center md:text-left transition-colors ${
               tab === id ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white hover:bg-white/[0.03]'
@@ -578,7 +578,7 @@ function AccountActivityTab() {
       {entries?.length === 0 && <p className="text-[13px] text-kxmist">No account activity has been recorded yet.</p>}
       {entries?.length > 0 && <div className="flex flex-col min-w-0">
         {entries.map((entry, index) => (
-          <div key={entry.id} className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5 min-w-0 ${index !== entries.length - 1 ? 'border-b border-white/10' : ''}`}>
+          <div key={entry.id} className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5 min-w-0 ${index !== entries.length - 1 ? 'border-b border-white/8' : ''}`}>
             <div className="min-w-0"><p className="text-sm font-medium">{entry.action}</p>{entry.detail && <p className="text-[12.5px] text-kxmist break-words">{entry.detail}</p>}</div>
             <span className="text-[11.5px] font-mono text-kxmistdim sm:text-right break-words">{new Date(entry.created_at).toLocaleString()}</span>
           </div>

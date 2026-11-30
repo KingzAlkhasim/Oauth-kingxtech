@@ -81,7 +81,7 @@ export default function Domains() {
           <Input label="Domain" value={newDomain} onChange={(e) => setNewDomain(e.target.value)} placeholder="app.yourdomain.com" />
           <label className="block">
             <span className="block text-[13px] font-medium text-white/85 mb-1.5">Project</span>
-            <select value={projectId} onChange={(e) => setProjectId(e.target.value)} className="w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
+            <select value={projectId} onChange={(e) => setProjectId(e.target.value)} className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
               <option value="">Select project</option>
               {projects.map((p) => <option key={p.id} value={p.id} className="bg-kxsurface">{p.name}</option>)}
             </select>
