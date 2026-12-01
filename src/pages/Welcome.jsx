@@ -6,7 +6,6 @@ import useRequireAuth from '../lib/useRequireAuth';
 import { listProjects } from '../lib/projects';
 import { supabase } from '../lib/supabase';
 import { Card, Badge, Button } from '../components/ui';
-import { siteUrl } from '../lib/apiBase';
 import { ArrowUpRight, ArrowUp, Sparkles, User, Settings as SettingsIcon, FolderKanban, Plus, ShieldAlert, X } from 'lucide-react';
 import { redirectWithSession } from '../lib/ssoHandoff';
 import { safeInternalPath, safeSsoTarget } from '../lib/safeRedirect';
@@ -188,7 +187,7 @@ export default function Welcome() {
       {explore !== null && explore.length > 0 && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {explore.map((p) => (
-            <a key={p.id} href={siteUrl(`/${p.slug}/`)} target="_blank" rel="noreferrer">
+            <Link key={p.id} to={`/explore/${p.id}`}>
               <Card className="p-5 h-full flex flex-col gap-2 hover:border-white/25 transition-colors">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] text-kxmist truncate">{p.product}</span>
@@ -196,9 +195,9 @@ export default function Welcome() {
                 </div>
                 <p className="text-[15px] font-medium truncate">{p.name}</p>
                 {p.description && <p className="text-[12.5px] text-kxmist leading-relaxed line-clamp-2">{p.description}</p>}
-                <span className="inline-flex items-center gap-1 text-[12.5px] text-kxblue mt-auto pt-1">Visit site <ArrowUpRight size={12} /></span>
+                <span className="inline-flex items-center gap-1 text-[12.5px] text-kxblue mt-auto pt-1">{p.code_public ? 'View project and code' : 'View project'} <ArrowUpRight size={12} /></span>
               </Card>
-            </a>
+            </Link>
           ))}
         </div>
       )}
