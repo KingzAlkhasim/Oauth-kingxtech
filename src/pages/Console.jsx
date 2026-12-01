@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import DashboardShell from '../components/DashboardShell';
-import KXpertDrawer from '../components/KXpertDrawer';
-import { useHideGlobalKXpert } from '../components/KXpertHost';
 import useSeo from '../lib/useSeo';
 import useRequireAuth from '../lib/useRequireAuth';
 import useCurrentUser from '../lib/useCurrentUser';
@@ -26,7 +23,6 @@ import {
   FlaskConical, Plug, Trophy, Cloud,
   Plus, Copy, Trash2, Check, X, Lock, Database,
   TerminalSquare, Table2, Play, KeyRound,
-  Sparkles,
 } from 'lucide-react';
 import { friendlyError } from '../lib/errors';
 
@@ -37,7 +33,6 @@ function GithubIcon({ size = 16 }) {
 }
 
 const TABS = [
-  { id: 'kxpert', label: 'K-XpertAI', icon: Sparkles },
   { id: 'ailab', label: 'AI Lab', icon: FlaskConical },
   { id: 'integrations', label: 'Credentials', icon: Plug },
   { id: 'community', label: 'Community', icon: Trophy },
@@ -47,16 +42,14 @@ const TABS = [
 export default function Console() {
   useSeo({ title: 'Console — KingxTech', noindex: true });
   useRequireAuth();
-  const [params] = useSearchParams();
-  const [tab, setTab] = useState(() => (TABS.some((t) => t.id === params.get('tab')) ? params.get('tab') : 'kxpert'));
-  useHideGlobalKXpert(tab === 'kxpert');
+  const [tab, setTab] = useState('ailab');
 
   return (
     <DashboardShell>
       <h1 className="font-display text-2xl font-semibold mb-1">Console</h1>
       <p className="text-kxmist text-sm mb-8">AI configuration, integrations, community, and cloud resources.</p>
 
-      <div className="grid grid-cols-5 sm:flex sm:gap-2 gap-1 mb-8 rounded-[20px] border border-white/8 bg-white/[0.015] p-1.5 sm:p-2">
+      <div className="grid grid-cols-4 sm:flex sm:gap-2 gap-1 mb-8 rounded-[20px] border border-white/8 bg-white/[0.015] p-1.5 sm:p-2">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -71,7 +64,6 @@ export default function Console() {
       </div>
 
       <div className="animate-fade-up">
-        {tab === 'kxpert' && <KXpertDrawer embedded />}
         {tab === 'ailab' && <AiLabTab />}
         {tab === 'integrations' && <IntegrationsTab />}
         {tab === 'community' && <CommunityTab />}

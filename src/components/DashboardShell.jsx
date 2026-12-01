@@ -4,12 +4,13 @@ import Logo from './Logo';
 import CommandPalette from './CommandPalette';
 import { supabase } from '../lib/supabase';
 import useCurrentUser, { initials } from '../lib/useCurrentUser';
-import { LayoutDashboard, FolderKanban, Settings, LifeBuoy, LogOut, Menu, X, Search, TerminalSquare, Wallet, Globe, ShieldCheck, Gauge } from 'lucide-react';
+import { LayoutDashboard, FolderKanban, Settings, LifeBuoy, LogOut, Menu, X, Search, TerminalSquare, Wallet, Globe, ShieldCheck, Gauge, Sparkles } from 'lucide-react';
 import { useKXpertShell } from './KXpertHost';
 import useIsAdmin from '../lib/admin';
 
 const NAV = [
   { to: '/welcome', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/kxpert', label: 'K-XpertAI', icon: Sparkles },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
   { to: '/domains', label: 'Domains', icon: Globe },
   { to: '/console', label: 'Console', icon: TerminalSquare },

@@ -17,6 +17,7 @@ const VIEW_LABELS = {
   '/welcome': 'Dashboard',
   '/projects': 'Projects',
   '/console': 'Console',
+  '/kxpert': 'K-XpertAI',
   '/activity': 'Activity',
   '/settings': 'Settings',
   '/sessions': 'Sessions',
@@ -535,7 +536,7 @@ export default function KXpertDrawer({ embedded = false }) {
       {open && (
         <div className={embedded ? 'kxpert-embedded' : `kxpert-overlay fixed z-40 flex justify-end ${docked ? 'top-0 right-0 bottom-0' : 'inset-0'}`}>
           {!docked && !embedded && <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />}
-          <section className={embedded ? 'kxpert-drawer relative w-full h-[calc(100dvh-300px)] min-h-[420px] md:h-[calc(100dvh-340px)] md:min-h-[460px] bg-kxsurface border border-white/10 rounded-2xl overflow-hidden flex flex-col min-w-0' : 'kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-white/10 flex flex-col min-w-0'} aria-label="K-XpertAI chat">
+          <section className={embedded ? 'kxpert-drawer relative w-full h-[calc(100dvh-250px)] min-h-[420px] md:h-[calc(100dvh-230px)] md:min-h-[460px] bg-kxsurface border border-white/10 rounded-2xl overflow-hidden flex flex-col min-w-0' : 'kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-white/10 flex flex-col min-w-0'} aria-label="K-XpertAI chat">
             <header className="kxpert-header flex items-center justify-between gap-2 px-3 border-b border-white/8 shrink-0">
               <div className="flex items-center gap-1.5 min-w-0">
                 <Sparkles size={16} className="text-kxpurple shrink-0" />

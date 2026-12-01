@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 
 /**
- * Dashboard shortcut to K-XpertAI. Type a question and it opens the K-XpertAI tab in the
- * Console and sends it there. The orbs drift on their own and the rings ripple faster while
+ * Dashboard shortcut to K-XpertAI. Type a question and it opens the K-XpertAI page
+ * and sends it there. The orbs drift on their own and the rings ripple faster while
  * you are typing.
  */
 export default function XpertOrbCard({ className = '' }) {
@@ -17,7 +17,7 @@ export default function XpertOrbCard({ className = '' }) {
     e.preventDefault();
     const q = text.trim();
     try { if (q) sessionStorage.setItem('kxpert_pending_prompt', q.slice(0, 4000)); } catch { /* storage blocked: the chat still opens */ }
-    navigate('/console?tab=kxpert');
+    navigate('/kxpert');
   };
 
   return (
