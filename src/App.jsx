@@ -8,6 +8,7 @@ import VerifyEmail from './pages/VerifyEmail';
 import TwoFactor from './pages/TwoFactor';
 import Welcome from './pages/Welcome';
 import KXpertPage from './pages/KXpertPage';
+import ExploreProject from './pages/ExploreProject';
 import Settings from './pages/Settings';
 import OAuthConsent from './pages/OAuthConsent';
 import Projects from './pages/Projects';
@@ -51,6 +52,7 @@ export default function App() {
         <Route path="/2fa" element={<TwoFactor />} />
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/kxpert" element={<KXpertPage />} />
+        <Route path="/explore/:id" element={<ExploreProject />} />
         <Route path="/settings" element={<Navigate to="/account/profile" replace />} />
         <Route path="/settings/*" element={<LegacySettingsRedirect />} />
         <Route path="/account" element={<Navigate to="/account/profile" replace />} />
