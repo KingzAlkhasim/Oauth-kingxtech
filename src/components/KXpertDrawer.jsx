@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
+import { Plus as PlusIcon, ArrowUp as ArrowUpIcon, FolderOpen as FolderIcon, FileText as FileIcon } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -215,6 +216,12 @@ export default function KXpertDrawer({ embedded = false }) {
   const [upgradePrompt, setUpgradePrompt] = useState('');
   const [mode, setMode] = useState('build');
   const [selectedTag, setSelectedTag] = useState('');
+  const [attachments, setAttachments] = useState([]);
+  const [attachError, setAttachError] = useState('');
+  const [projects, setProjects] = useState([]);
+  const [showProjectSheet, setShowProjectSheet] = useState(false);
+  const [pickedProjectId, setPickedProjectId] = useState(() => { try { return sessionStorage.getItem('kxpert_picked_project') || ''; } catch { return ''; } });
+  const fileInputRef = useRef(null);
   const [sessionId, setSessionId] = useState(
     () => sessionStorage.getItem(SESSION_KEY) || newSessionId()
   );
@@ -236,7 +243,39 @@ export default function KXpertDrawer({ embedded = false }) {
   const tip = VIEW_TIPS[location.pathname];
 
   const workspaceMatch = location.pathname.match(/^\/projects\/([^/]+)\/workspace/);
-  const activeProjectId = workspaceMatch ? workspaceMatch[1] : null;
+  const activeProjectId = workspaceMatch ? workspaceMatch[1] : (embedded && pickedProjectId ? pickedProjectId : null);
+  const pickedProject = projects.find((p) => p.id === pickedProjectId);
+
+  useEffect(() => {
+    if (!embedded) return;
+    supabase.from('projects').select('id, name').order('updated_at', { ascending: false }).limit(50)
+      .then(({ data }) => {
+        const list = data || [];
+        setProjects(list);
+        setPickedProjectId((cur) => (cur && !list.some((p) => p.id === cur) ? '' : cur));
+      }, () => {});
+  }, [embedded]);
+
+  const chooseProject = (id) => {
+    setPickedProjectId(id);
+    try { id ? sessionStorage.setItem('kxpert_picked_project', id) : sessionStorage.removeItem('kxpert_picked_project'); } catch { /* ignore */ }
+    setShowProjectSheet(false);
+  };
+
+  const addFiles = async (fileList) => {
+    setAttachError('');
+    const next = [];
+    for (const f of Array.from(fileList || [])) {
+      if (attachments.length + next.length >= 3) { setAttachError('You can attach up to 3 files.'); break; }
+      if (f.type.startsWith('image/')) { setAttachError('Image reading is not available yet. Attach code or text files for now.'); continue; }
+      if (f.size > 100 * 1024) { setAttachError(`${f.name} is over 100 KB.`); continue; }
+      const text = await f.text().catch(() => '');
+      if (!text || text.includes('\u0000')) { setAttachError(`${f.name} is not a text file.`); continue; }
+      next.push({ name: f.name, text });
+    }
+    if (next.length) setAttachments((a) => [...a, ...next]);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
 
   const getAuthHeaders = useCallback(async () => {
     const {
@@ -325,6 +364,7 @@ export default function KXpertDrawer({ embedded = false }) {
     const typed = typeof override === 'string' ? override : message;
     if (!typed.trim() || isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100))) return;
     const userText = typed;
+    const filesBlock = attachments.length ? '\n\n' + attachments.map((a) => `Attached file: ${a.name}\n\`\`\`\n${a.text}\n\`\`\``).join('\n\n') : '';
     setHasSentFirstMessage(true);
     sessionStorage.setItem('kxpert_tip_seen', '1');
     const explicitTag = userText.match(/^:([A-Za-z]+)-([^/]+)\/\s*/);
@@ -332,9 +372,10 @@ export default function KXpertDrawer({ embedded = false }) {
     const modePrefix = mode === 'plan'
       ? 'PLANNING MODE: Analyze the request and inspect only what is available read-only. Do NOT create, edit, delete, or modify any project file. Return a concrete implementation plan with goals, evidence, files to change, ordered steps, risks, and validation. End with "Ready to build when approved."\\n\\n'
       : '';
-    const promptToSend = `${tagToUse} ${modePrefix}${userText}`.trim();
-    setHistory((h) => [...h, { role: 'user', text: userText }]);
+    const promptToSend = `${tagToUse} ${modePrefix}${userText}${filesBlock}`.trim();
+    setHistory((h) => [...h, { role: 'user', text: attachments.length ? `${userText}\n\n📎 ${attachments.map((a) => a.name).join(', ')}` : userText }]);
     setMessage('');
+    setAttachments([]);
     setIsLoading(true);
     setLiveSteps([]);
 
@@ -523,6 +564,66 @@ export default function KXpertDrawer({ embedded = false }) {
     setShowModelSheet(false);
   };
 
+  const heroMode = embedded && !isHistoryLoading && history.length === 0 && !isLoading;
+  const inputBlocked = isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100));
+  const composerEl = (
+    <form onSubmit={send} className={heroMode
+      ? 'kxpert-hero-composer'
+      : `kxpert-composer shrink-0 flex flex-col gap-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] ${embedded ? 'px-4 sm:px-6 lg:px-[max(1.5rem,calc((100%-56rem)/2))]' : 'px-3'}`}>
+      {embedded && (attachments.length > 0 || attachError) && (
+        <div className="flex flex-wrap items-center gap-2">
+          {attachments.map((a, i) => (
+            <span key={a.name + i} className="kxpert-file-chip"><FileIcon size={12} /> {a.name}<button type="button" aria-label={`Remove ${a.name}`} onClick={() => setAttachments((l) => l.filter((_, x) => x !== i))}><X size={12} /></button></span>
+          ))}
+          {attachError && <span className="text-[11px] text-amber-400">{attachError}</span>}
+        </div>
+      )}
+      <div className={embedded ? 'kxpert-pill' : 'flex items-end gap-2 w-full'}>
+        {embedded && (
+          <>
+            <input ref={fileInputRef} type="file" multiple hidden accept=".txt,.md,.json,.js,.jsx,.ts,.tsx,.css,.html,.py,.sql,.yml,.yaml,.toml,.csv,.env.example,text/*" onChange={(e) => addFiles(e.target.files)} />
+            <button type="button" className="kxpert-pill-btn" aria-label="Attach files" onClick={() => fileInputRef.current?.click()}><PlusIcon size={18} /></button>
+          </>
+        )}
+        {activeTag && <span className="kxpert-active-tag" title="Model selected for this conversation">{models.find((m) => m.tag === activeTag)?.label || activeTag}</span>}
+        <textarea
+          value={message}
+          rows={1}
+          style={message ? undefined : { height: 'auto' }}
+          onChange={(e) => setMessage(e.target.value)}
+          onInput={(e) => { e.currentTarget.style.height = 'auto'; e.currentTarget.style.height = `${Math.min(e.currentTarget.scrollHeight, 160)}px`; }}
+          onPaste={(e) => {
+            const pasted = e.clipboardData?.getData('text') || '';
+            if (!looksLikeCode(pasted)) return;
+            e.preventDefault();
+            const box = e.currentTarget;
+            const start = box.selectionStart ?? message.length;
+            const end = box.selectionEnd ?? message.length;
+            const before = message.slice(0, start);
+            const lead = before && !before.endsWith('\n') ? '\n' : '';
+            setMessage(before + lead + fencePastedCode(pasted) + message.slice(end));
+          }}
+          onKeyDown={(e) => {
+            const phone = window.matchMedia?.('(pointer: coarse)').matches;
+            if (e.key === 'Enter' && !e.shiftKey && !phone) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); }
+          }}
+          placeholder={isLoading ? 'Working...' : mode === 'plan' ? 'Describe what you want to plan…' : (embedded && pickedProject) ? `Ask K-XpertAI to build in ${pickedProject.name}…` : 'Ask K-XpertAI to build…'}
+          disabled={inputBlocked}
+          className={embedded ? 'kxpert-pill-input' : 'kxpert-message-input flex-1 min-w-0 resize-none max-h-40 bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2.5 text-[13px] outline-none focus:border-kxblue'}
+        />
+        <button type="submit" disabled={inputBlocked} className={embedded ? 'kxpert-pill-send' : 'w-11 h-11 rounded-lg bg-kx-gradient flex items-center justify-center shrink-0 disabled:opacity-40'} aria-label="Send message">
+          {embedded ? <ArrowUpIcon size={17} /> : <Send size={15} />}
+        </button>
+      </div>
+    </form>
+  );
+
+  const projectButton = embedded && (
+    <button type="button" className="kxpert-project-btn" onClick={() => setShowProjectSheet(true)}>
+      <FolderIcon size={13} /> {pickedProject ? pickedProject.name : 'Work on a project'} <ChevronDown size={12} />
+    </button>
+  );
+
   return (
     <>
       {!embedded && <button
@@ -601,6 +702,20 @@ export default function KXpertDrawer({ embedded = false }) {
               </div>
             )}
 
+            {showProjectSheet && (
+              <div className="kxpert-sheet-backdrop" onClick={() => setShowProjectSheet(false)}>
+                <section className="kxpert-sheet" role="dialog" aria-modal="true" aria-label="Choose a project" onClick={(e) => e.stopPropagation()}>
+                  <div className="kxpert-sheet-handle" />
+                  <div className="flex items-center justify-between mb-3"><h2 className="text-[14px] font-semibold">Work on a project</h2><button type="button" className="kxpert-icon-btn" aria-label="Close" onClick={() => setShowProjectSheet(false)}><X size={18}/></button></div>
+                  <div className="kxpert-sheet-list">
+                    <button type="button" className={"kxpert-model-option " + (!pickedProjectId ? 'is-selected' : '')} onClick={() => chooseProject('')}><span><strong>No project</strong><small>General chat</small></span></button>
+                    {projects.map((pr) => <button key={pr.id} type="button" className={"kxpert-model-option " + (pr.id === pickedProjectId ? 'is-selected' : '')} onClick={() => chooseProject(pr.id)}><span><strong>{pr.name}</strong><small>K-XpertAI can read and edit its files</small></span></button>)}
+                    {projects.length === 0 && <p className="text-[12px] text-kxmist px-2 py-3">You have no projects yet. Create one in Projects.</p>}
+                  </div>
+                </section>
+              </div>
+            )}
+
             {showUsageSheet && (
               <div className="kxpert-sheet-backdrop" onClick={() => setShowUsageSheet(false)}>
                 <section className="kxpert-sheet" role="dialog" aria-modal="true" aria-label="Usage details" onClick={(e) => e.stopPropagation()}>
@@ -615,9 +730,9 @@ export default function KXpertDrawer({ embedded = false }) {
               <div className="sr-only">Model tags are available in the model list.</div>
             )}
 
-            {activeProjectId && (
+            {activeProjectId && !heroMode && (
               <div className={"kxpert-project-context shrink-0 " + (mode === 'plan' ? 'is-plan' : 'is-build')}>
-                {mode === 'plan' ? 'Planning mode — project files will not be changed.' : 'Workspace active'}
+                {mode === 'plan' ? 'Planning mode — project files will not be changed.' : (pickedProject && !workspaceMatch ? `Working on ${pickedProject.name}` : 'Workspace active')}
               </div>
             )}
 
@@ -630,7 +745,17 @@ export default function KXpertDrawer({ embedded = false }) {
                   <Skeleton className="h-10 w-1/2 self-end rounded-2xl" />
                 </div>
               )}
-              {!isHistoryLoading && history.length === 0 && (
+              {heroMode && (
+                <div className="kxpert-hero">
+                  <h1 className="kxpert-hero-title">What are we building today?</h1>
+                  {composerEl}
+                  <div className="kxpert-hero-meta">{projectButton}</div>
+                  <div className="kxpert-suggestions">
+                    {(activeProjectId ? ['Review my project structure','Find and fix bugs','Add a new page'] : ['Build a landing page','Help me plan a project','Explain how this platform works']).map((t) => <button key={t} type="button" onClick={() => setMessage(t)}>{t}</button>)}
+                  </div>
+                </div>
+              )}
+              {!heroMode && !isHistoryLoading && history.length === 0 && (
                 <div className="kxpert-empty-state">
                   <div className="kxpert-empty-icon"><Sparkles size={21}/></div>
                   <p className="text-[14px] font-medium text-white">Hey! What are we working on?</p>
@@ -718,39 +843,8 @@ export default function KXpertDrawer({ embedded = false }) {
               )}
             </div>
 
-            <form onSubmit={send} className={`kxpert-composer shrink-0 flex items-end gap-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] ${embedded ? "px-4 sm:px-6 lg:px-[max(1.5rem,calc((100%-56rem)/2))]" : "px-3"}`}>
-              {activeTag && <span className="kxpert-active-tag" title="Model selected for this conversation">{models.find((m) => m.tag === activeTag)?.label || activeTag}</span>}
-              <textarea
-                value={message}
-                rows={1}
-                style={message ? undefined : { height: 'auto' }}
-                onChange={(e) => setMessage(e.target.value)}
-                onInput={(e) => { e.currentTarget.style.height = 'auto'; e.currentTarget.style.height = `${Math.min(e.currentTarget.scrollHeight, 160)}px`; }}
-                onPaste={(e) => {
-                  // Pasted code keeps its lines and goes into a code block.
-                  const pasted = e.clipboardData?.getData('text') || '';
-                  if (!looksLikeCode(pasted)) return;
-                  e.preventDefault();
-                  const box = e.currentTarget;
-                  const start = box.selectionStart ?? message.length;
-                  const end = box.selectionEnd ?? message.length;
-                  const before = message.slice(0, start);
-                  const lead = before && !before.endsWith('\n') ? '\n' : '';
-                  setMessage(before + lead + fencePastedCode(pasted) + message.slice(end));
-                }}
-                onKeyDown={(e) => {
-                  // Computer: Enter sends, Shift+Enter adds a line. Phone: Enter adds a line, the arrow sends.
-                  const phone = window.matchMedia?.('(pointer: coarse)').matches;
-                  if (e.key === 'Enter' && !e.shiftKey && !phone) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); }
-                }}
-                placeholder={isLoading ? 'Working...' : mode === 'plan' ? 'Describe what you want to plan…' : 'Ask K-XpertAI to build…'}
-                disabled={isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100))}
-                className="kxpert-message-input flex-1 min-w-0 resize-none max-h-40 bg-white/[0.02] border border-white/12 rounded-lg px-3 py-2.5 text-[13px] outline-none focus:border-kxblue"
-              />
-              <button type="submit" disabled={isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100))} className="w-11 h-11 rounded-lg bg-kx-gradient flex items-center justify-center shrink-0 disabled:opacity-40" aria-label="Send message">
-                <Send size={15} />
-              </button>
-            </form>
+            {!heroMode && embedded && <div className="px-4 sm:px-6 lg:px-[max(1.5rem,calc((100%-56rem)/2))] pt-1">{projectButton}</div>}
+            {!heroMode && composerEl}
           </section>
         </div>
       )}
