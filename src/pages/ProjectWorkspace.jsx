@@ -21,6 +21,7 @@ import { siteUrl } from '../lib/apiBase';
 import { supabase } from '../lib/supabase';
 import { getProjectPwa, setProjectPwa, uploadProjectPwaIcon, removeProjectPwaIcon } from '../lib/projectPwa';
 import ShareSettingsCard from '../components/ShareSettingsCard';
+import ExploreSettingsCard from '../components/ExploreSettingsCard';
 import CodeMirror from '@uiw/react-codemirror';
 import { html } from '@codemirror/lang-html';
 import { css } from '@codemirror/lang-css';
@@ -708,6 +709,7 @@ function SiteSettingsTab({ projectId }) {
         <SiteViewsCard projectId={projectId} />
       </SettingsSection>
       <ShareSettingsCard projectId={projectId} />
+      <ExploreSettingsCard projectId={projectId} published={!!publishedAt} />
 
       <SettingsGroupLabel>App &amp; install</SettingsGroupLabel>
       <SettingsSection icon={Smartphone} title="Install as App" summary="Let visitors add your site to their home screen">

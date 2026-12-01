@@ -22,6 +22,7 @@ export default function Welcome() {
   const [mfaEnabled, setMfaEnabled] = useState(null); // null = still checking
   const [dismissed, setDismissed] = useState(false);
   const [user, setUser] = useState(null);
+  const [explore, setExplore] = useState(null);
 
   useEffect(() => {
     if (safeInternal) {
@@ -37,6 +38,7 @@ export default function Welcome() {
       setMfaEnabled(!!data?.totp?.find((f) => f.status === 'verified'));
     });
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
+    supabase.rpc('list_explore_projects', { p_limit: 6 }).then(({ data, error }) => setExplore(error ? [] : data || []));
   }, [navigate, safeInternal, safeSso]);
 
   const displayName = user?.user_metadata?.full_name || user?.user_metadata?.user_name || user?.email?.split('@')[0];
@@ -169,6 +171,31 @@ export default function Welcome() {
                   <Badge tone={p.status === 'active' ? 'live' : p.status === 'paused' ? 'beta' : 'default'}>{p.status}</Badge>
                 </div>
                 <p className="text-sm font-medium">{p.name}</p>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      )}
+      <div className="flex items-center justify-between mt-12 mb-4">
+        <h2 className="font-display text-lg font-medium">Explore</h2>
+      </div>
+      {explore !== null && explore.length === 0 && (
+        <Card className="p-5">
+          <p className="text-[13.5px] text-kxmist leading-relaxed">No shared projects yet. Publish one of yours and turn on <span className="text-white">Show in Explore</span> in its settings to be the first.</p>
+        </Card>
+      )}
+      {explore !== null && explore.length > 0 && (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {explore.map((p) => (
+            <Link key={p.id} to={`/explore/${p.id}`}>
+              <Card className="p-5 h-full flex flex-col gap-2 hover:border-white/25 transition-colors">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-kxmist truncate">{p.product}</span>
+                  <Badge tone="live">Live</Badge>
+                </div>
+                <p className="text-[15px] font-medium truncate">{p.name}</p>
+                {p.description && <p className="text-[12.5px] text-kxmist leading-relaxed line-clamp-2">{p.description}</p>}
+                <span className="inline-flex items-center gap-1 text-[12.5px] text-kxblue mt-auto pt-1">{p.code_public ? 'View project and code' : 'View project'} <ArrowUpRight size={12} /></span>
               </Card>
             </Link>
           ))}
