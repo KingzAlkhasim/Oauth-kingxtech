@@ -4,12 +4,13 @@ import Logo from './Logo';
 import CommandPalette from './CommandPalette';
 import { supabase } from '../lib/supabase';
 import useCurrentUser, { initials } from '../lib/useCurrentUser';
-import { LayoutDashboard, FolderKanban, Settings, LifeBuoy, LogOut, Menu, X, Search, TerminalSquare, Wallet, Globe, ShieldCheck, Gauge } from 'lucide-react';
+import { LayoutDashboard, FolderKanban, Settings, LifeBuoy, LogOut, Menu, X, Search, TerminalSquare, Wallet, Globe, ShieldCheck, Gauge, Sparkles } from 'lucide-react';
 import { useKXpertShell } from './KXpertHost';
 import useIsAdmin from '../lib/admin';
 
 const NAV = [
   { to: '/welcome', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/kxpert', label: 'K-XpertAI', icon: Sparkles },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
   { to: '/domains', label: 'Domains', icon: Globe },
   { to: '/console', label: 'Console', icon: TerminalSquare },
@@ -19,7 +20,7 @@ const NAV = [
   { to: '/help', label: 'Help', icon: LifeBuoy },
 ];
 
-export default function DashboardShell({ children, fullWidth = false }) {
+export default function DashboardShell({ children, fullWidth = false, bare = false }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useCurrentUser();
@@ -139,7 +140,7 @@ export default function DashboardShell({ children, fullWidth = false }) {
         </div>
       </aside>
 
-      <main className={`kx-page-main flex-1 px-4 sm:px-6 py-6 sm:py-10 lg:px-12 lg:py-12 min-w-0 ${fullWidth ? 'max-w-none' : 'max-w-4xl'}`}>{children}</main>
+      <main className={`kx-page-main flex-1 min-w-0 ${bare ? 'max-w-none' : `px-4 sm:px-6 py-6 sm:py-10 lg:px-12 lg:py-12 ${fullWidth ? 'max-w-none' : 'max-w-4xl'}`}`}>{children}</main>
     </div>
   );
 }

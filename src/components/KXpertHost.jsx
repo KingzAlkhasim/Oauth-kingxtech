@@ -8,6 +8,7 @@ import KXpertDrawer from './KXpertDrawer';
  * say "show the drawer on this page"; other pages (login, landing) don't.
  */
 let shells = 0;
+let embeddedCount = 0;
 let visible = false;
 const listeners = new Set();
 
@@ -15,7 +16,7 @@ function publish() {
   // Microtask: when navigating, the old page unmounts and the new one mounts in the
   // same commit; waiting a tick means we never flash "no shell" in between.
   queueMicrotask(() => {
-    const next = shells > 0;
+    const next = shells > 0 && embeddedCount === 0;
     if (next === visible) return;
     visible = next;
     listeners.forEach((l) => l());
@@ -28,6 +29,16 @@ export function useKXpertShell() {
     publish();
     return () => { shells -= 1; publish(); };
   }, []);
+}
+
+/** An inline chat (the Console K-XpertAI tab) is on screen, so the floating one steps aside. */
+export function useHideGlobalKXpert(active) {
+  useEffect(() => {
+    if (!active) return undefined;
+    embeddedCount += 1;
+    publish();
+    return () => { embeddedCount -= 1; publish(); };
+  }, [active]);
 }
 
 const subscribe = (l) => { listeners.add(l); return () => listeners.delete(l); };
