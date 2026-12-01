@@ -90,6 +90,7 @@ input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #0F172A inset; -webkit
 .kxpert-model-tier { flex-shrink:0; border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:4px 8px; color:#c4b5fd; font-size:10px; }
 @media (min-width: 640px) {
   .kxpert-drawer { width:min(440px,100vw); }
+  .kxpert-embedded .kxpert-drawer { width:100%; }
   .kxpert-sheet-backdrop { align-items:center; }
   .kxpert-sheet { border-bottom:1px solid rgba(255,255,255,.1); border-radius:18px; }
 }
@@ -150,3 +151,23 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
 .kx-ws-fill { height: calc(100dvh - 250px); min-height: 360px; }
 @media (min-width: 768px) { .kx-ws-fill { height: calc(100dvh - 150px); min-height: 440px; } }
 @media (max-width: 767px) { html.kx-ws-mobilenav .kxpert-fab { display: none; } html.kx-ws-mobilenav .kx-page-main { padding-bottom: 5rem; } }
+
+/* Dashboard K-XpertAI card: drifting orbs and ripple rings */
+.xo-card{background:linear-gradient(135deg,rgba(60,50,150,.28),rgba(15,16,40,.6) 60%)}
+.xo-orb{position:absolute;border-radius:9999px;filter:blur(22px);pointer-events:none;opacity:.55;transition:opacity .4s}
+.xo-orb-a{width:110px;height:110px;right:-24px;top:-34px;background:radial-gradient(circle,#8b5cf6,transparent 70%)}
+.xo-orb-b{width:90px;height:90px;left:26%;bottom:-48px;background:radial-gradient(circle,#4f6bff,transparent 70%)}
+.xo-orb-c{width:60px;height:60px;left:-14px;top:6px;background:radial-gradient(circle,#22d3ee,transparent 70%);opacity:.35}
+.xo-card[data-talking='true'] .xo-orb{opacity:.85}
+.xo-ring{position:absolute;inset:0;border-radius:14px;border:1.5px solid rgba(150,140,255,.55);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .xo-orb-a{animation:xofloat 9s ease-in-out infinite}
+  .xo-orb-b{animation:xofloat 12s ease-in-out -4s infinite reverse}
+  .xo-orb-c{animation:xofloat 10s ease-in-out -2s infinite}
+  @keyframes xofloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(14px,-10px) scale(1.15)}}
+  .xo-ring{animation:xoripple 3.6s ease-out infinite}
+  .xo-ring-2{animation-delay:-1.8s}
+  .xo-card[data-talking='true'] .xo-ring{animation-duration:1.5s}
+  .xo-card[data-talking='true'] .xo-ring-2{animation-delay:-.75s}
+  @keyframes xoripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.1);opacity:0}}
+}

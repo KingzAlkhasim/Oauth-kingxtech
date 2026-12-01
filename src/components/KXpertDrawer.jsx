@@ -172,20 +172,22 @@ function UsageBar({label,percent,resetsAt}){const value=Math.max(0,Math.min(100,
 
 const DOCK_QUERY = '(min-width: 1024px)';
 
-export default function KXpertDrawer() {
-  const [open, setOpen] = useState(false);
+export default function KXpertDrawer({ embedded = false }) {
+  const [open, setOpenState] = useState(embedded);
+  const setOpen = (v) => { if (!embedded) setOpenState(v); };
   // On wide screens the drawer docks beside the page (the page shrinks and stays
   // clickable). On small screens there is no room, so it overlays like before.
-  const [docked, setDocked] = useState(() => typeof window !== 'undefined' && window.matchMedia(DOCK_QUERY).matches);
+  const [docked, setDocked] = useState(() => !embedded && typeof window !== 'undefined' && window.matchMedia(DOCK_QUERY).matches);
   useEffect(() => {
     const mq = window.matchMedia(DOCK_QUERY);
-    const onChange = () => setDocked(mq.matches);
+    const onChange = () => setDocked(!embedded && mq.matches);
     onChange();
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
   // Other screens (the workspace bar and phone tab bar) open the chat with this event.
   useEffect(() => {
+    if (embedded) return undefined;
     const openFromOutside = () => setOpen(true);
     window.addEventListener('kx:open-kxpert', openFromOutside);
     return () => window.removeEventListener('kx:open-kxpert', openFromOutside);
@@ -226,6 +228,8 @@ export default function KXpertDrawer() {
   // (e.g. pending Accept/Reject buttons, which only exist client-side —
   // the DB only stores plain text, not turn/changes metadata).
   const hydratedSessionRef = useRef(null);
+  const sendRef = useRef(null);
+  const historyDoneRef = useRef(false);
 
   const viewLabel = VIEW_LABELS[location.pathname] || 'KingxTech';
   const tip = VIEW_TIPS[location.pathname];
@@ -288,16 +292,38 @@ export default function KXpertDrawer() {
         // Silently ignore — history hydration failing shouldn't block chat.
       } finally {
         setIsHistoryLoading(false);
+        historyDoneRef.current = true;
       }
       })();
     }
     return () => window.clearInterval(usagePoll);
   }, [open, sessionId, getAuthHeaders, refreshUsage]);
 
-  const send = async (e) => {
-    e.preventDefault();
-    if (!message.trim() || isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100))) return;
-    const userText = message;
+  // The dashboard card hands a question over through sessionStorage; send it once the chat is ready.
+  const pendingSentRef = useRef(false);
+  useEffect(() => {
+    if (!embedded || pendingSentRef.current) return;
+    let q = '';
+    try { q = sessionStorage.getItem('kxpert_pending_prompt') || ''; sessionStorage.removeItem('kxpert_pending_prompt'); } catch { /* storage blocked */ }
+    pendingSentRef.current = true;
+    if (!q.trim()) return;
+    // Wait for the saved history to load first, or it would replace the message we are about to send.
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      tries += 1;
+      if (historyDoneRef.current || tries > 50) {
+        window.clearInterval(timer);
+        sendRef.current?.(null, q.trim().slice(0, 4000));
+      }
+    }, 100);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const send = async (e, override) => {
+    e?.preventDefault?.();
+    const typed = typeof override === 'string' ? override : message;
+    if (!typed.trim() || isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100))) return;
+    const userText = typed;
     setHasSentFirstMessage(true);
     sessionStorage.setItem('kxpert_tip_seen', '1');
     const explicitTag = userText.match(/^:([A-Za-z]+)-([^/]+)\/\s*/);
@@ -441,6 +467,8 @@ export default function KXpertDrawer() {
     setHistory((h) => h.map((m, i) => (i === index ? { ...m, reviewState: 'accepted' } : m)));
   };
 
+  sendRef.current = send;
+
   const startNewChat = () => {
     if (isLoading) return;
     const newId = newSessionId();
@@ -496,18 +524,18 @@ export default function KXpertDrawer() {
 
   return (
     <>
-      <button
+      {!embedded && <button
         onClick={() => setOpen(true)}
         className={`kxpert-fab fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-kx-gradient items-center justify-center shadow-lg hover:scale-105 transition-transform ${open && docked ? 'hidden' : 'flex'}`}
         aria-label="Open K-XpertAI"
       >
         <Sparkles size={18} />
-      </button>
+      </button>}
 
       {open && (
-        <div className={`kxpert-overlay fixed z-40 flex justify-end ${docked ? 'top-0 right-0 bottom-0' : 'inset-0'}`}>
-          {!docked && <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />}
-          <section className="kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-white/10 flex flex-col min-w-0" aria-label="K-XpertAI chat">
+        <div className={embedded ? 'kxpert-embedded' : `kxpert-overlay fixed z-40 flex justify-end ${docked ? 'top-0 right-0 bottom-0' : 'inset-0'}`}>
+          {!docked && !embedded && <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />}
+          <section className={embedded ? 'kxpert-drawer relative w-full h-[calc(100dvh-300px)] min-h-[420px] md:h-[calc(100dvh-340px)] md:min-h-[460px] bg-kxsurface border border-white/10 rounded-2xl overflow-hidden flex flex-col min-w-0' : 'kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-white/10 flex flex-col min-w-0'} aria-label="K-XpertAI chat">
             <header className="kxpert-header flex items-center justify-between gap-2 px-3 border-b border-white/8 shrink-0">
               <div className="flex items-center gap-1.5 min-w-0">
                 <Sparkles size={16} className="text-kxpurple shrink-0" />
@@ -519,7 +547,7 @@ export default function KXpertDrawer() {
                   <button type="button" onClick={() => setMode('build')} className={"kxpert-mode-btn " + (mode === 'build' ? 'is-build' : '')}>Build</button>
                 </div>
                 <button type="button" onClick={() => setShowOverflow((s) => !s)} className="kxpert-icon-btn" aria-label="More chat options" aria-expanded={showOverflow}><MoreHorizontal size={19} /></button>
-                <button type="button" onClick={() => setOpen(false)} className="kxpert-icon-btn" aria-label="Close K-XpertAI"><X size={18} /></button>
+                {!embedded && <button type="button" onClick={() => setOpen(false)} className="kxpert-icon-btn" aria-label="Close K-XpertAI"><X size={18} /></button>}
               </div>
               {showOverflow && (
                 <div className="kxpert-overflow absolute right-3 top-12 z-50 rounded-xl border border-white/10 bg-kxsurface2 shadow-xl p-1.5 min-w-[210px]">
