@@ -10,9 +10,7 @@ export default function KXpertPage() {
   useRequireAuth();
   useHideGlobalKXpert(true);
   return (
-    <DashboardShell>
-      <h1 className="font-display text-2xl font-semibold mb-1">K-XpertAI</h1>
-      <p className="text-kxmist text-sm mb-6">Describe what you want to build and K-XpertAI writes it for you.</p>
+    <DashboardShell bare>
       <KXpertDrawer embedded />
     </DashboardShell>
   );

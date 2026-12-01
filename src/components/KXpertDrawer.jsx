@@ -536,8 +536,8 @@ export default function KXpertDrawer({ embedded = false }) {
       {open && (
         <div className={embedded ? 'kxpert-embedded' : `kxpert-overlay fixed z-40 flex justify-end ${docked ? 'top-0 right-0 bottom-0' : 'inset-0'}`}>
           {!docked && !embedded && <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />}
-          <section className={embedded ? 'kxpert-drawer relative w-full h-[calc(100dvh-250px)] min-h-[420px] md:h-[calc(100dvh-230px)] md:min-h-[460px] bg-kxsurface border border-white/10 rounded-2xl overflow-hidden flex flex-col min-w-0' : 'kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-white/10 flex flex-col min-w-0'} aria-label="K-XpertAI chat">
-            <header className="kxpert-header flex items-center justify-between gap-2 px-3 border-b border-white/8 shrink-0">
+          <section className={embedded ? 'kxpert-drawer relative w-full h-[calc(100dvh-3.5rem)] lg:h-[100dvh] overflow-hidden flex flex-col min-w-0' : 'kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-white/10 flex flex-col min-w-0'} aria-label="K-XpertAI chat">
+            <header className={`kxpert-header flex items-center justify-between gap-2 border-b border-white/10 shrink-0 ${embedded ? "px-4 sm:px-6" : "px-3"}`}>
               <div className="flex items-center gap-1.5 min-w-0">
                 <Sparkles size={16} className="text-kxpurple shrink-0" />
                 <span className="font-display font-medium text-[14px] whitespace-nowrap">K-XpertAI</span>
@@ -562,7 +562,7 @@ export default function KXpertDrawer({ embedded = false }) {
               )}
             </header>
 
-            <div className="kxpert-context-row flex items-center justify-between gap-2 px-3 shrink-0">
+            <div className={`kxpert-context-row flex items-center justify-between gap-2 shrink-0 ${embedded ? "px-4 sm:px-6" : "px-3"}`}>
               <button type="button" onClick={() => setShowModelSheet(true)} className="kxpert-chip min-w-0" aria-label="Choose AI model">
                 <span className="truncate">{models.find((m) => m.tag === selectedTag)?.label || (activeTag ? models.find((m) => m.tag === activeTag)?.label || activeTag : 'Auto')}</span>
                 <ChevronDown size={13} className="shrink-0 opacity-70" />
@@ -621,7 +621,7 @@ export default function KXpertDrawer({ embedded = false }) {
               </div>
             )}
 
-            <div className="kxpert-messages flex-1 min-h-0 overflow-y-auto px-3 py-3 flex flex-col gap-3" aria-live="polite">
+            <div className={`kxpert-messages flex-1 min-h-0 overflow-y-auto py-3 flex flex-col gap-3 ${embedded ? "px-4 sm:px-6 lg:px-[max(1.5rem,calc((100%-56rem)/2))]" : "px-3"}`} aria-live="polite">
               {isHistoryLoading && (
                 <div role="status" aria-busy="true" className="flex flex-col gap-3">
                   <span className="sr-only">Loading conversation</span>
@@ -718,7 +718,7 @@ export default function KXpertDrawer({ embedded = false }) {
               )}
             </div>
 
-            <form onSubmit={send} className="kxpert-composer shrink-0 flex items-end gap-2 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+            <form onSubmit={send} className={`kxpert-composer shrink-0 flex items-end gap-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] ${embedded ? "px-4 sm:px-6 lg:px-[max(1.5rem,calc((100%-56rem)/2))]" : "px-3"}`}>
               {activeTag && <span className="kxpert-active-tag" title="Model selected for this conversation">{models.find((m) => m.tag === activeTag)?.label || activeTag}</span>}
               <textarea
                 value={message}
