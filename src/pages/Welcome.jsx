@@ -64,7 +64,6 @@ export default function Welcome() {
           <button onClick={() => setDismissed(true)} className="text-kxmist hover:text-white shrink-0"><X size={15} /></button>
         </div>
       )}
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10 lg:items-center">
       <div className="animate-fade-up">
         <span className="font-mono text-[11px] uppercase tracking-widest text-kxmist">
           {isReturning ? 'Welcome back' : 'Account created'}
@@ -78,10 +77,10 @@ export default function Welcome() {
             : 'Your account is ready. Jump into a product, or finish setting up your developer profile.'}
         </p>
       </div>
-      <XpertOrbCard className="hidden lg:block" />
-      </div>
 
-      <div className="grid sm:grid-cols-2 gap-5 mt-10">
+      <XpertOrbCard className="lg:hidden mt-7" />
+
+      <div className="grid sm:grid-cols-2 gap-5 mt-7 lg:mt-10">
         <Card className="p-6 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h3 className="font-display text-lg">K-XpertAI</h3>
@@ -110,7 +109,7 @@ export default function Welcome() {
         </Card>
       </div>
 
-      <XpertOrbCard className="lg:hidden mt-5" />
+      <XpertOrbCard className="hidden lg:block mt-5" />
 
       <div className="grid sm:grid-cols-2 gap-5 mt-5">
         <Link to="/settings">
