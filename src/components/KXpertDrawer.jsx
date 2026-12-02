@@ -585,7 +585,7 @@ export default function KXpertDrawer({ embedded = false }) {
             <button type="button" className="kxpert-pill-btn" aria-label="Attach files" onClick={() => fileInputRef.current?.click()}><PlusIcon size={18} /></button>
           </>
         )}
-        {activeTag && <span className="kxpert-active-tag" title="Model selected for this conversation">{models.find((m) => m.tag === activeTag)?.label || activeTag}</span>}
+        {!embedded && activeTag && <span className="kxpert-active-tag" title="Model selected for this conversation">{models.find((m) => m.tag === activeTag)?.label || activeTag}</span>}
         <textarea
           value={message}
           rows={1}
@@ -622,6 +622,13 @@ export default function KXpertDrawer({ embedded = false }) {
     <button type="button" className="kxpert-project-btn" onClick={() => setShowProjectSheet(true)}>
       <FolderIcon size={13} /> {pickedProject ? pickedProject.name : 'Work on a project'} <ChevronDown size={12} />
     </button>
+  );
+  const activeModelLabel = activeTag ? (models.find((m) => m.tag === activeTag)?.label || activeTag) : '';
+  const metaRow = embedded && (
+    <div className="flex flex-wrap items-center justify-start gap-2">
+      {projectButton}
+      {activeModelLabel && <span className="kxpert-model-chip" title="Model selected for this conversation">{activeModelLabel}</span>}
+    </div>
   );
 
   return (
@@ -749,7 +756,7 @@ export default function KXpertDrawer({ embedded = false }) {
                 <div className="kxpert-hero">
                   <h1 className="kxpert-hero-title">What are we building today?</h1>
                   {composerEl}
-                  <div className="kxpert-hero-meta">{projectButton}</div>
+                  <div className="kxpert-hero-meta">{metaRow}</div>
                   <div className="kxpert-suggestions">
                     {(activeProjectId ? ['Review my project structure','Find and fix bugs','Add a new page'] : ['Build a landing page','Help me plan a project','Explain how this platform works']).map((t) => <button key={t} type="button" onClick={() => setMessage(t)}>{t}</button>)}
                   </div>
@@ -783,7 +790,9 @@ export default function KXpertDrawer({ embedded = false }) {
                       ? 'self-end bg-kxsurface2'
                       : m.type === 'tool'
                         ? 'self-start bg-black border border-kxpurple/30 font-mono text-green-400'
-                        : 'self-start border border-white/10 bg-white/[0.02] text-kxmist'
+                        : embedded
+                          ? 'self-start max-w-full !px-0 text-kxmist'
+                          : 'self-start border border-white/10 bg-white/[0.02] text-kxmist'
                   }`}
                 >
                   {m.type === 'tool' && <div className="text-[10px] opacity-50 mb-1">TERMINAL OUTPUT</div>}
@@ -836,14 +845,14 @@ export default function KXpertDrawer({ embedded = false }) {
               ))}
 
               {isLoading && (
-                <div className="self-start max-w-[90%] rounded-xl px-3.5 py-2.5 text-[13px] border border-white/10 bg-white/[0.02] text-kxmist">
+                <div className={`self-start max-w-[90%] rounded-xl py-2.5 text-[13px] text-kxmist ${embedded ? 'px-0' : 'px-3.5 border border-white/10 bg-white/[0.02]'}`}>
                   <p className="text-[11px] font-mono uppercase tracking-wider mb-1.5 bg-gradient-to-r from-kxpurple via-white to-kxpurple bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer">{currentPhase}</p>
                   {liveSteps.length > 0 && <div className="space-y-1">{liveSteps.map((s, i) => <StepLine key={i} step={s} />)}</div>}
                 </div>
               )}
             </div>
 
-            {!heroMode && embedded && <div className="px-4 sm:px-6 lg:px-[max(1.5rem,calc((100%-56rem)/2))] pt-1">{projectButton}</div>}
+            {!heroMode && embedded && <div className="px-4 sm:px-6 lg:px-[max(1.5rem,calc((100%-56rem)/2))] pt-1">{metaRow}</div>}
             {!heroMode && composerEl}
           </section>
         </div>
