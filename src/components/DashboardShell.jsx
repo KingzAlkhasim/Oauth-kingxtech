@@ -10,8 +10,8 @@ import useIsAdmin from '../lib/admin';
 
 const NAV = [
   { to: '/welcome', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/kxpert', label: 'K-XpertAI', icon: Sparkles },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
+  { to: '/kxpert', label: 'K-XpertAI', icon: Sparkles },
   { to: '/domains', label: 'Domains', icon: Globe },
   { to: '/console', label: 'Console', icon: TerminalSquare },
   { to: '/usage', label: 'Usage', icon: Gauge },
