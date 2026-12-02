@@ -29,6 +29,7 @@ import { clampPercent } from './config/usageWindows';
 import { modelTierAllowed, shouldEnforcePaidUsage, usageLimitResponse, usageBudgetReached } from './services/usagePolicy';
 import { getTurnChanges, revertTurn, revertFileToPreviousVersion } from './services/versioning';
 import { initializePaystackTransaction } from './services/paystackCheckout';
+import { confirmPaystackPayment, confirmRecentPayments, isValidReference } from './services/paystackConfirm';
 import { runSecurityCheck, SECURITY_CHECK_CREDIT_COST } from './services/securityCheck';
 import { buildPublicEnvScript } from './services/publicEnv';
 import { listProjectEnvVars, upsertProjectEnvVar, deleteProjectEnvVar } from './services/projectEnvVars';
@@ -954,6 +955,27 @@ app.post('/api/billing/paystack/initialize', requireAuth, async (req: AuthedRequ
     res.json({ success: true, authorization_url });
   } catch (error: any) {
     await reportError(res, 502, error.message || 'Failed to start checkout', error, 'Paystack initialize error:');
+  }
+});
+
+// Safety net for the Paystack webhook: when the buyer returns from checkout, confirm their own
+// payment(s) directly with Paystack so the plan or balance does not depend on webhook delivery.
+app.post('/api/billing/paystack/confirm', requireAuth, async (req: AuthedRequest, res) => {
+  try {
+    const reference = req.body?.reference;
+    if (reference !== undefined && reference !== null && reference !== '') {
+      if (!isValidReference(reference)) {
+        res.status(400).json({ success: false, error: 'Invalid payment reference.' });
+        return;
+      }
+      const status = await confirmPaystackPayment(req.user!.id, reference);
+      res.json({ success: true, status });
+      return;
+    }
+    const result = await confirmRecentPayments(req.user!.id);
+    res.json({ success: true, ...result });
+  } catch (error: any) {
+    await reportError(res, 502, 'Could not confirm the payment yet. It will update shortly.', error, 'Paystack confirm error:');
   }
 });
 

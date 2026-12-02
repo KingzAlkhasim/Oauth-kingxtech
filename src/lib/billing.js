@@ -76,3 +76,23 @@ export async function chargeUser(cost) {
 export const CHECKOUT_LINKS = {
   paystack: import.meta.env.VITE_PAYSTACK_CHECKOUT_URL || null,
 };
+
+/**
+ * Asks the server to confirm the user's recent Paystack payments directly with Paystack.
+ * Safety net for a slow or rejected webhook. Never throws; returns { paid, pending }.
+ */
+export async function confirmRecentPayments() {
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return { paid: 0, pending: 0 };
+    const res = await fetch(apiUrl('/api/billing/paystack/confirm'), {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
+      body: '{}',
+    });
+    const data = await res.json().catch(() => ({}));
+    return data?.success ? { paid: data.paid || 0, pending: data.pending || 0 } : { paid: 0, pending: 0 };
+  } catch {
+    return { paid: 0, pending: 0 };
+  }
+}
