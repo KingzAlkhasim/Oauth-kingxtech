@@ -12,7 +12,7 @@ import { Skeleton } from './ui';
 import { looksLikeCode, fencePastedCode } from '../lib/codePaste';
 import {
   Sparkles, X, Send, Wallet, RotateCcw, Trash2, Terminal, FilePlus,
-  FileEdit, FolderPlus, FileX, Check, Undo2, Info, MoreHorizontal, ChevronDown, Globe, Copy } from 'lucide-react';
+  FileEdit, FolderPlus, FileX, Check, Undo2, Info, MoreHorizontal, ChevronDown, ChevronRight, Globe, Copy } from 'lucide-react';
 
 const VIEW_LABELS = {
   '/welcome': 'Dashboard',
@@ -62,13 +62,25 @@ function newSessionId() {
   return id;
 }
 
-function StepLine({ step }) {
+function StepLine({ step, wrap = false }) {
   const Icon = STEP_ICONS[step.tool] || Terminal;
   return (
-    <div className={`flex items-center gap-1.5 text-[11.5px] ${step.status === 'error' ? 'text-red-400' : 'text-kxmist'}`}>
-      <Icon size={11} className="shrink-0" />
-      <span className="truncate">{step.summary}</span>
+    <div className={`flex ${wrap ? 'items-start' : 'items-center'} gap-1.5 text-[11.5px] ${step.status === 'error' ? 'text-red-400' : 'text-kxmist'}`}>
+      <Icon size={11} className={`shrink-0 ${wrap ? 'mt-0.5' : ''}`} />
+      <span className={wrap ? 'min-w-0 break-words [overflow-wrap:anywhere]' : 'truncate'}>{step.summary}</span>
     </div>
+  );
+}
+
+// One quiet line that replaces the long list of commands. Tapping it opens the full list.
+function StepsToggle({ steps, onOpen, className = '' }) {
+  const n = steps.length;
+  return (
+    <button type="button" onClick={() => onOpen(steps)} className={`kxpert-steps-toggle ${className}`} aria-label={`Show ${n} step${n === 1 ? '' : 's'}`}>
+      <Terminal size={12} className="shrink-0" />
+      <span>{n === 1 ? 'Ran 1 command' : `Ran ${n} commands`}</span>
+      <ChevronRight size={13} className="shrink-0" />
+    </button>
   );
 }
 
@@ -220,6 +232,7 @@ export default function KXpertDrawer({ embedded = false }) {
   const [attachError, setAttachError] = useState('');
   const [projects, setProjects] = useState([]);
   const [showProjectSheet, setShowProjectSheet] = useState(false);
+  const [stepsSheet, setStepsSheet] = useState(null);
   const [pickedProjectId, setPickedProjectId] = useState(() => { try { return sessionStorage.getItem('kxpert_picked_project') || ''; } catch { return ''; } });
   const fileInputRef = useRef(null);
   const [sessionId, setSessionId] = useState(
@@ -723,6 +736,16 @@ export default function KXpertDrawer({ embedded = false }) {
               </div>
             )}
 
+            {stepsSheet && (
+              <div className="kxpert-sheet-backdrop" onClick={() => setStepsSheet(null)}>
+                <section className="kxpert-sheet" role="dialog" aria-modal="true" aria-label="Commands and steps" onClick={(e) => e.stopPropagation()}>
+                  <div className="kxpert-sheet-handle" />
+                  <div className="flex items-center justify-between mb-3"><h2 className="text-[14px] font-semibold">Commands and steps</h2><button type="button" className="kxpert-icon-btn" aria-label="Close" onClick={() => setStepsSheet(null)}><X size={18}/></button></div>
+                  <div className="space-y-2">{stepsSheet.map((st, i) => <StepLine key={i} step={st} wrap />)}</div>
+                </section>
+              </div>
+            )}
+
             {showUsageSheet && (
               <div className="kxpert-sheet-backdrop" onClick={() => setShowUsageSheet(false)}>
                 <section className="kxpert-sheet" role="dialog" aria-modal="true" aria-label="Usage details" onClick={(e) => e.stopPropagation()}>
@@ -798,8 +821,8 @@ export default function KXpertDrawer({ embedded = false }) {
                   {m.type === 'tool' && <div className="text-[10px] opacity-50 mb-1">TERMINAL OUTPUT</div>}
 
                   {m.steps?.length > 0 && (
-                    <div className="mb-2 pb-2 border-b border-white/10 space-y-1">
-                      {m.steps.map((s, si) => <StepLine key={si} step={s} />)}
+                    <div className="mb-2">
+                      <StepsToggle steps={m.steps} onOpen={setStepsSheet} />
                     </div>
                   )}
 
@@ -847,7 +870,7 @@ export default function KXpertDrawer({ embedded = false }) {
               {isLoading && (
                 <div className={`self-start max-w-[90%] rounded-xl py-2.5 text-[13px] text-kxmist ${embedded ? 'px-0' : 'px-3.5 border border-white/10 bg-white/[0.02]'}`}>
                   <p className="text-[11px] font-mono uppercase tracking-wider mb-1.5 bg-gradient-to-r from-kxpurple via-white to-kxpurple bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer">{currentPhase}</p>
-                  {liveSteps.length > 0 && <div className="space-y-1">{liveSteps.map((s, i) => <StepLine key={i} step={s} />)}</div>}
+                  {liveSteps.length > 0 && <StepsToggle steps={liveSteps} onOpen={setStepsSheet} />}
                 </div>
               )}
             </div>
