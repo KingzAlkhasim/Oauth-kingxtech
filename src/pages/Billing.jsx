@@ -4,6 +4,7 @@ import useSeo from '../lib/useSeo';
 import useRequireAuth from '../lib/useRequireAuth';
 import {
   cancelProPlan,
+  confirmRecentPayments,
   getBillingProfile,
   initializePaystackCheckout,
   initializePaystackTopup,
@@ -56,8 +57,16 @@ export default function Billing() {
     if (!returned) return undefined;
     // Paystack confirms to our server in the background; check a few times for the new balance or plan.
     const timers = [2000, 6000, 15000].map((ms) => setTimeout(() => { refresh(); }, ms));
+    // Do not wait for the webhook: confirm directly with Paystack, then show the result.
+    confirmRecentPayments().then((r) => { if (r.paid) { refresh(); refreshTransactions(); } });
     try { window.history.replaceState(null, '', window.location.pathname); } catch { /* keep the query */ }
     return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (returned) return;
+    confirmRecentPayments().then((r) => { if (r.paid) { refresh(); refreshTransactions(); } });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
