@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import DashboardShell from '../components/DashboardShell';
 import useSeo from '../lib/useSeo';
 import useRequireAuth from '../lib/useRequireAuth';
@@ -902,7 +902,20 @@ export default function ProjectWorkspace() {
   const [isSaving, setIsSaving] = useState(false);
   const [isUndoing, setIsUndoing] = useState(false);
   const [isLoadingFiles, setIsLoadingFiles] = useState(false);
-  const [tab, setTab] = useState('editor'); // 'editor' | 'preview' | 'terminal' | 'settings'
+  // 'editor' | 'preview' | 'terminal' | 'settings'. Settings and Terminal live in the address (?tab=) so a refresh keeps you there.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [tab, setTabState] = useState(() => {
+    const t = new URLSearchParams(window.location.search).get('tab');
+    return t === 'settings' || t === 'terminal' ? t : 'editor';
+  });
+  const setTab = useCallback((next) => {
+    setTabState(next);
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+      if (next === 'settings' || next === 'terminal') params.set('tab', next); else params.delete('tab');
+      return params;
+    }, { replace: true });
+  }, [setSearchParams]);
   const [previewKey, setPreviewKey] = useState(0);
   const [runtimePreviewUrl, setRuntimePreviewUrl] = useState(null);
   const [previewLoading, setPreviewLoading] = useState(false);
