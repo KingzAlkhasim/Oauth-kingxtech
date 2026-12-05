@@ -7,9 +7,10 @@ import { Card, Button, Input, SkeletonRows } from '../components/ui';
 import SiteAiCard from '../components/SiteAiCard';
 import SiteDataCard from '../components/SiteDataCard';
 import SiteServerCard from '../components/SiteServerCard';
+import AutoDeployCard from '../components/AutoDeployCard';
 import {
   listFiles, readFile, writeFile, createFolder, deleteFile, revertFile,
-  previewUrl, publishProject, PublishError, getSiteViews, listSnapshots, saveSnapshot, restoreSnapshot, deleteSnapshot, runTerminalCommand, startProjectRuntime, syncProjectRuntime,
+  previewUrl, publishProject, PublishError, getSiteViews, listSnapshots, saveSnapshot, restoreSnapshot, deleteSnapshot, runTerminalCommand, startProjectRuntime, syncProjectRuntime, getProjectServer, stopProjectServer,
 } from '../lib/projectFiles';
 import { friendlyPublishError } from '../lib/publishErrors';
 import { formatBytes } from '../lib/formatBytes';
@@ -574,7 +575,7 @@ function RestorePointsCard({ projectId }) {
   );
 }
 
-function SiteSettingsTab({ projectId, publishedAt }) {
+function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggle, deployState, autoDeployBusy }) {
   const [vars, setVars] = useState(null);
   const [error, setError] = useState('');
   const [key, setKey] = useState('');
@@ -708,6 +709,7 @@ function SiteSettingsTab({ projectId, publishedAt }) {
       <SettingsSection icon={Eye} title="Visits" summary="Page views of your published site">
         <SiteViewsCard projectId={projectId} />
       </SettingsSection>
+      <AutoDeployCard enabled={autoDeploy} onToggle={onAutoDeployToggle} state={deployState} busy={autoDeployBusy} />
       <ShareSettingsCard projectId={projectId} />
       <ExploreSettingsCard projectId={projectId} published={!!publishedAt} />
 
@@ -926,6 +928,16 @@ export default function ProjectWorkspace() {
   const [publishNotice, setPublishNotice] = useState(null); // { kind: 'success', url } | { kind: 'error', title, hint, details }
   const [publishSeconds, setPublishSeconds] = useState(0);
   const [isPublishing, setIsPublishing] = useState(false);
+  // Auto deploy: any change to the project's files (save, AI edit, upload) re-publishes and restarts the server after a short pause.
+  const [autoDeploy, setAutoDeploy] = useState(false);
+  const [autoDeployBusy, setAutoDeployBusy] = useState(false);
+  const [deployState, setDeployState] = useState({ phase: 'idle', at: null, message: '' });
+  const [changeTick, setChangeTick] = useState(0);
+  const noteChange = useCallback(() => setChangeTick((n) => n + 1), []);
+  const autoDeployRef = useRef(false);
+  const deployingRef = useRef(false);
+  const deployPendingRef = useRef(false);
+  const runAutoDeployRef = useRef(() => {});
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
   const [importStatus, setImportStatus] = useState(null); // { label, done, total }
@@ -1024,6 +1036,7 @@ export default function ProjectWorkspace() {
     const handler = (e) => {
       if (e.detail?.projectId !== projectId) return;
       refreshFiles();
+      noteChange();
       if (tab === 'preview') setPreviewKey((k) => k + 1);
       // keep the open file's content current, unless the AI is still typing it or the user has unsaved edits
       if (selectedPath && !aiTypingRef.current && !dirtyRef.current) openFile(selectedPath);
@@ -1122,6 +1135,7 @@ export default function ProjectWorkspace() {
       setDraftRestored(false);
       setDirty(false);
       await refreshFiles();
+      noteChange();
     } catch (err) {
       setError(friendlyError(err));
     } finally {
@@ -1150,6 +1164,7 @@ export default function ProjectWorkspace() {
     try {
       await writeFile(projectId, path, '');
       await refreshFiles();
+      noteChange();
       openFile(path);
     } catch (err) {
       setError(friendlyError(err));
@@ -1171,6 +1186,7 @@ export default function ProjectWorkspace() {
     if (!confirm(`Delete "${path}"? You can undo this from the version history if needed.`)) return;
     try {
       await deleteFile(projectId, path);
+      noteChange();
       if (selectedPath === path) {
         setSelectedPath(null);
         setContent('');
@@ -1257,6 +1273,60 @@ export default function ProjectWorkspace() {
     }
   };
 
+  useEffect(() => {
+    let live = true;
+    supabase.from('projects').select('auto_deploy').eq('id', projectId).maybeSingle()
+      .then(({ data }) => { if (live) { const on = !!data?.auto_deploy; autoDeployRef.current = on; setAutoDeploy(on); } }, () => {});
+    return () => { live = false; };
+  }, [projectId]);
+
+  const toggleAutoDeploy = async () => {
+    const next = !autoDeploy;
+    setAutoDeployBusy(true);
+    setError('');
+    const { error: err } = await supabase.from('projects').update({ auto_deploy: next }).eq('id', projectId);
+    if (err) setError(friendlyError(err));
+    else {
+      autoDeployRef.current = next;
+      setAutoDeploy(next);
+      setDeployState({ phase: 'idle', at: null, message: '' });
+    }
+    setAutoDeployBusy(false);
+  };
+
+  const publishedAtRef = useRef(null);
+  publishedAtRef.current = publishedAt;
+  const runAutoDeploy = async () => {
+    if (!autoDeployRef.current) return;
+    if (deployingRef.current) { deployPendingRef.current = true; return; }
+    if (dirtyRef.current) { setDeployState({ phase: 'waiting', at: null, message: 'Waiting for you to save your edits.' }); return; }
+    deployingRef.current = true;
+    setDeployState({ phase: 'deploying', at: null, message: '' });
+    const done = [];
+    try {
+      const srv = await getProjectServer(projectId).catch(() => null);
+      if (srv?.settings?.enabled) { await stopProjectServer(projectId); done.push('Server restarted with the new code'); }
+      if (publishedAtRef.current) { await publishProject(projectId); setPublishedAt(new Date().toISOString()); done.push('live site updated'); }
+      setDeployState({
+        phase: 'done', at: new Date(),
+        message: done.length ? `${done.join(', ')}.` : 'Nothing to deploy yet. Publish your site once and it will update by itself after that.',
+      });
+    } catch (err) {
+      setDeployState({ phase: 'error', at: null, message: friendlyError(err) });
+    } finally {
+      deployingRef.current = false;
+      if (deployPendingRef.current) { deployPendingRef.current = false; noteChange(); }
+    }
+  };
+  runAutoDeployRef.current = runAutoDeploy;
+
+  useEffect(() => {
+    if (!changeTick || !autoDeployRef.current) return undefined;
+    setDeployState((st) => (st.phase === 'deploying' ? st : { phase: 'waiting', at: null, message: 'Change noticed. Deploying in a few seconds…' }));
+    const timer = setTimeout(() => { runAutoDeployRef.current(); }, 8000);
+    return () => clearTimeout(timer);
+  }, [changeTick]);
+
   const importFromGithub = async () => {
     const repoFullName = prompt('GitHub repo to import from (owner/repo):');
     if (!repoFullName) return;
@@ -1267,6 +1337,7 @@ export default function ProjectWorkspace() {
     try {
       const { filesImported, skipped } = await importRepoFromGithub(projectId, repoFullName.trim(), branch.trim());
       await refreshFiles();
+      noteChange();
       alert(`Imported ${filesImported} file(s).${skipped.length ? `\n\nSkipped ${skipped.length}:\n${skipped.slice(0, 10).join('\n')}${skipped.length > 10 ? '\n…' : ''}` : ''}`);
     } catch (err) {
       setError(friendlyError(err));
@@ -1620,7 +1691,7 @@ export default function ProjectWorkspace() {
 
           {tab === 'terminal' && <TerminalTab projectId={projectId} publishedUrl={publishedUrl} />}
 
-          {tab === 'settings' && <SiteSettingsTab projectId={projectId} publishedAt={publishedAt} />}
+          {tab === 'settings' && <SiteSettingsTab projectId={projectId} publishedAt={publishedAt} autoDeploy={autoDeploy} onAutoDeployToggle={toggleAutoDeploy} deployState={deployState} autoDeployBusy={autoDeployBusy} />}
 
           {tab === 'editor' && (selectedPath ? (
             <>
