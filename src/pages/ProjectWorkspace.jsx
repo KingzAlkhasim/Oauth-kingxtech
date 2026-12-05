@@ -574,7 +574,7 @@ function RestorePointsCard({ projectId }) {
   );
 }
 
-function SiteSettingsTab({ projectId }) {
+function SiteSettingsTab({ projectId, publishedAt }) {
   const [vars, setVars] = useState(null);
   const [error, setError] = useState('');
   const [key, setKey] = useState('');
@@ -1620,7 +1620,7 @@ export default function ProjectWorkspace() {
 
           {tab === 'terminal' && <TerminalTab projectId={projectId} publishedUrl={publishedUrl} />}
 
-          {tab === 'settings' && <SiteSettingsTab projectId={projectId} />}
+          {tab === 'settings' && <SiteSettingsTab projectId={projectId} publishedAt={publishedAt} />}
 
           {tab === 'editor' && (selectedPath ? (
             <>
