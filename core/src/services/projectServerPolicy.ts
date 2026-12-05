@@ -10,12 +10,34 @@ export const ALLOWED_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD',
 /** Only these request headers reach the project's server. Cookies are never forwarded: all sites share one host. */
 const FORWARD_REQUEST_HEADERS = ['content-type', 'accept', 'accept-language', 'user-agent', 'authorization', 'if-none-match', 'x-requested-with'];
 
+/**
+ * Custom `x-*` headers (for example x-token or x-api-key) are the normal way for a client to authenticate to its own
+ * server, so they are passed on. Anything that belongs to the platform, the proxy chain or KingxTech's own gateway
+ * credential is never forwarded, so a visitor cannot forge it.
+ */
+const BLOCKED_CUSTOM_PREFIXES = ['x-vercel-', 'x-forwarded-', 'x-real-ip', 'x-kx-', 'x-kingxtech', 'x-matched-path', 'x-now-', 'x-middleware-', 'x-invoke-', 'x-amzn-', 'x-envoy-'];
+const MAX_CUSTOM_HEADERS = 30;
+
+export function isForwardableCustomHeader(name: string): boolean {
+  const lower = name.toLowerCase();
+  if (!/^x-[a-z0-9-]{1,60}$/.test(lower)) return false;
+  return !BLOCKED_CUSTOM_PREFIXES.some((prefix) => lower === prefix || lower.startsWith(prefix));
+}
+
 export function buildForwardHeaders(incoming: Record<string, string | string[] | undefined>, visitorIp: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const name of FORWARD_REQUEST_HEADERS) {
+  const take = (name: string) => {
     const v = incoming[name];
     const value = Array.isArray(v) ? v[0] : v;
     if (typeof value === 'string' && value && value.length <= 4096) out[name] = value;
+  };
+  for (const name of FORWARD_REQUEST_HEADERS) take(name);
+  let custom = 0;
+  for (const name of Object.keys(incoming)) {
+    if (custom >= MAX_CUSTOM_HEADERS) break;
+    if (out[name.toLowerCase()] !== undefined || !isForwardableCustomHeader(name)) continue;
+    take(name);
+    if (out[name] !== undefined) custom += 1;
   }
   out['x-forwarded-for'] = visitorIp.slice(0, 80);
   out['x-kingxtech'] = '1';
