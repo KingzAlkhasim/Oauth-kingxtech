@@ -208,3 +208,4 @@ async function serverCall(projectId, path = '', method = 'GET', body) {
 export const getProjectServer = (projectId) => serverCall(projectId);
 export const saveProjectServer = (projectId, settings) => serverCall(projectId, '', 'PUT', settings);
 export const startProjectServer = (projectId) => serverCall(projectId, '/start', 'POST');
+export const stopProjectServer = (projectId) => serverCall(projectId, '/stop', 'POST');
