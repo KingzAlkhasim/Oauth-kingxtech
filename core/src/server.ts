@@ -29,6 +29,7 @@ import { clampPercent } from './config/usageWindows';
 import { modelTierAllowed, shouldEnforcePaidUsage, usageLimitResponse, usageBudgetReached } from './services/usagePolicy';
 import { getTurnChanges, revertTurn, revertFileToPreviousVersion } from './services/versioning';
 import { initializePaystackTransaction } from './services/paystackCheckout';
+import { requestCookieHeader, rewriteSetCookies } from './services/projectServerCookies';
 import { confirmPaystackPayment, confirmRecentPayments, isValidReference } from './services/paystackConfirm';
 import { runSecurityCheck, SECURITY_CHECK_CREDIT_COST } from './services/securityCheck';
 import { buildPublicEnvScript } from './services/publicEnv';
@@ -637,13 +638,18 @@ app.all(
       else if (req.body && typeof req.body === 'object' && Object.keys(req.body).length > 0) body = Buffer.from(JSON.stringify(req.body));
       if (body && body.length > REQUEST_BODY_MAX) { fail(413, 'Request is too large (1 MB limit).'); return; }
 
+      const forwardHeaders = buildForwardHeaders(req.headers, ip);
+      const projectCookies = requestCookieHeader(req.headers.cookie, projectId);
+      if (projectCookies) forwardHeaders.cookie = projectCookies;
       const out = await proxyToServer(gate.ownerId, projectId, {
-        method, path, query: cleanQueryString(req.originalUrl), headers: buildForwardHeaders(req.headers, ip),
+        method, path, query: cleanQueryString(req.originalUrl), headers: forwardHeaders,
         body: method === 'GET' || method === 'HEAD' ? undefined : body,
       });
       recordHit(projectId, path, req.headers['user-agent'], out.status);
       res.status(out.status);
       for (const [k, v] of Object.entries(out.headers)) res.setHeader(k, v);
+      const cookies = rewriteSetCookies(out.setCookies, projectId);
+      if (cookies.length) res.setHeader('Set-Cookie', cookies);
       res.send(method === 'HEAD' ? undefined : out.body);
     } catch (error) {
       if (error instanceof ProjectServerError && error.code === 'allowance_reached') {
