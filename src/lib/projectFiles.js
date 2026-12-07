@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import { apiUrl, siteUrl } from './apiBase';
+import { apiUrl, siteUrl, publishedSiteUrl } from './apiBase';
 
 async function authHeaders(json = true) {
   const {
@@ -99,7 +99,7 @@ export async function publishProject(projectId) {
   }
   // Always use KingxTech's canonical public-site origin for the UI.
   // This prevents an old backend/Vercel hostname from leaking into Publish/Copy link.
-  const url = data.slug ? siteUrl(`/${data.slug}/`) : (data.url.startsWith('http') ? data.url : apiUrl(data.url));
+  const url = data.slug ? publishedSiteUrl(data.slug) : (data.url.startsWith('http') ? data.url : apiUrl(data.url));
   return { slug: data.slug, url };
 }
 

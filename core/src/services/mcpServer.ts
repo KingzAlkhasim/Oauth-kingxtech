@@ -1,5 +1,6 @@
 import { Router, type Request, type Response } from 'express';
 import { env } from '../config/env';
+import { publishedSiteUrl } from './siteHost';
 import { supabaseAdmin } from '../lib/supabaseAdmin';
 import { dbTake, createMemoryCounter } from '../middleware/rateLimit';
 import { getAccountSuspension } from './accountSuspension';
@@ -59,7 +60,7 @@ export function realDeps(): McpDeps {
       const { data: rt } = await supabaseAdmin.from('project_server_runtime').select('state').eq('project_id', projectId).maybeSingle();
       return {
         id: p.id, name: p.name, role, published: !!p.published_at, publishedAt: p.published_at ?? null,
-        siteUrl: p.published_at && p.slug ? `https://site.kingxtech.name.ng/${p.slug}/` : null,
+        siteUrl: p.published_at && p.slug ? publishedSiteUrl(p.slug, env.SITE_SUBDOMAINS) : null,
         serverState: rt?.state ?? null,
       };
     },

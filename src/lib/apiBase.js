@@ -17,3 +17,11 @@ export function siteUrl(path) {
   const normalized = path.startsWith('/') ? path : `/${path}`;
   return `${PUBLIC_SITE_BASE}${normalized}`;
 }
+
+// Address of a published project. With VITE_SITE_SUBDOMAINS=true each project gets its own
+// <slug>.site.kingxtech.name.ng origin; otherwise the older site.kingxtech.name.ng/<slug>/ path.
+export function publishedSiteUrl(slug) {
+  const label = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slug || '') && !['www', 'api', 'admin', 'auth', 'dashboard', 'mail', 'proxy', 'static', 'assets'].includes(slug);
+  if (import.meta.env.VITE_SITE_SUBDOMAINS === 'true' && label) return `https://${slug}.site.kingxtech.name.ng/`;
+  return siteUrl(`/${slug}/`);
+}

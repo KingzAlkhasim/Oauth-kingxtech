@@ -2,7 +2,8 @@ import { supabaseAdmin } from '../lib/supabaseAdmin';
 import { assertProjectRole } from './projectCollaboration';
 import { inspectSite, type LiveSiteReport } from './liveSiteCheck';
 
-const SITE_ORIGIN = 'https://site.kingxtech.name.ng';
+import { env } from '../config/env';
+import { publishedSiteUrl } from './siteHost';
 
 export type LiveSiteOutcome = { ok: true; report: LiveSiteReport } | { ok: false; error: string };
 
@@ -19,6 +20,6 @@ export async function checkLiveSite(userId: string, projectId: string | undefine
   if (!project?.slug || !project.published_at) {
     return { ok: false, error: 'This project is not published yet. Ask the user to press Publish first, then check again.' };
   }
-  const report = await inspectSite(`${SITE_ORIGIN}/${project.slug}/`, fetch as never);
+  const report = await inspectSite(publishedSiteUrl(project.slug, env.SITE_SUBDOMAINS), fetch as never);
   return { ok: true, report };
 }
