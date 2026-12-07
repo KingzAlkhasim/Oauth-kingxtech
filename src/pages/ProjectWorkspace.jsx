@@ -49,6 +49,7 @@ import {
   Maximize2,
   Minimize2,
   FolderInput,
+  Move,
   SlidersHorizontal,
   Info,
   Plus,
@@ -70,6 +71,7 @@ import {
   X as CloseIcon,
 } from 'lucide-react';
 import { friendlyError } from '../lib/errors';
+import { folderPaths, canMoveInto, movedPath, joinPath } from '../lib/filePaths';
 
 function Github({ size = 14 }) {
   return (
@@ -143,7 +145,7 @@ function buildTree(files) {
   return root;
 }
 
-function TreeNode({ node, depth, selectedPath, onSelect, onDelete, collapsed, onToggleFolder }) {
+function TreeNode({ node, depth, selectedPath, onSelect, onDelete, onMove, collapsed, onToggleFolder }) {
   const entries = Object.values(node.children).sort((a, b) =>
     a.isFolder === b.isFolder ? a.name.localeCompare(b.name) : a.isFolder ? -1 : 1
   );
@@ -180,6 +182,17 @@ function TreeNode({ node, depth, selectedPath, onSelect, onDelete, collapsed, on
               <button
                 onClick={(e) => {
                   e.stopPropagation();
+                  onMove(child.path, child.isFolder);
+                }}
+                className="opacity-40 md:opacity-0 md:group-hover:opacity-100 shrink-0 text-kxmist hover:text-white p-1 -m-1 mr-1"
+                title={`Move ${child.isFolder ? 'folder' : 'file'}`}
+                aria-label={`Move ${child.name}`}
+              >
+                <Move size={12} />
+              </button>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
                   onDelete(child.path);
                 }}
                 className="opacity-40 md:opacity-0 md:group-hover:opacity-100 shrink-0 text-kxmist hover:text-red-400 p-1 -m-1"
@@ -195,6 +208,7 @@ function TreeNode({ node, depth, selectedPath, onSelect, onDelete, collapsed, on
                 selectedPath={selectedPath}
                 onSelect={onSelect}
                 onDelete={onDelete}
+                onMove={onMove}
                 collapsed={collapsed}
                 onToggleFolder={onToggleFolder}
               />
@@ -425,6 +439,26 @@ function SettingsSheet({ title, onClose, children }) {
         <div className="flex-1 min-h-0 overflow-y-auto p-3 pb-6 space-y-3">{children}</div>
       </div>
     </div>
+  );
+}
+
+/** Pick a folder in the project (or the project root): used for "Upload to…" and "Move to…". */
+function FolderPickerSheet({ title, folders, disabled, onPick, onNewFolder, onClose }) {
+  const row = 'w-full min-h-12 flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-left text-[13.5px] active:bg-white/[0.06] disabled:opacity-40';
+  return (
+    <SettingsSheet title={title} onClose={onClose}>
+      <button type="button" className={row} disabled={disabled('')} onClick={() => onPick('')}>
+        <Folder size={15} className="shrink-0 text-kxpurple" /> <span className="truncate">Project root</span>
+      </button>
+      {folders.map((dir) => (
+        <button key={dir} type="button" className={row} disabled={disabled(dir)} onClick={() => onPick(dir)} style={{ paddingLeft: `${14 + (dir.split('/').length - 1) * 14}px` }}>
+          <Folder size={15} className="shrink-0 text-kxmist" /> <span className="truncate font-mono text-[12.5px]">{dir}</span>
+        </button>
+      ))}
+      <button type="button" className={`${row} text-kxpurple`} onClick={onNewFolder}>
+        <FolderPlus size={15} className="shrink-0" /> <span>New folder…</span>
+      </button>
+    </SettingsSheet>
   );
 }
 
@@ -952,6 +986,8 @@ export default function ProjectWorkspace() {
   }, []);
   const folderInputRef = useRef(null);
   const uploadInputRef = useRef(null);
+  const [pendingUpload, setPendingUpload] = useState(null); // files waiting for a destination folder
+  const [moveTarget, setMoveTarget] = useState(null); // { path, isFolder } waiting for a destination folder
 
   // Live "AI is writing" view: K-XpertAI announces each file it writes and the
   // editor opens it and types the code in, like watching an agent in VS Code.
@@ -1197,6 +1233,65 @@ export default function ProjectWorkspace() {
     }
   };
 
+  const newFolderFromPicker = async () => {
+    const name = prompt('New folder name (e.g. images or assets/photos):');
+    const path = (name || '').trim().replace(/^\/+|\/+$/g, '');
+    if (!path) return null;
+    try {
+      await createFolder(projectId, path);
+      await refreshFiles();
+      return path;
+    } catch (err) {
+      setError(friendlyError(err));
+      return null;
+    }
+  };
+
+  // Moves a file, or a folder with everything in it. Copies first and deletes the original only after every copy worked.
+  const movePath = async (src, isFolder, destDir) => {
+    setMoveTarget(null);
+    if (!canMoveInto(src, isFolder, destDir)) return;
+    const dest = movedPath(src, destDir);
+    const clash = files.some((f) => f.path === dest || (isFolder && f.path.startsWith(`${dest}/`)));
+    if (clash && !confirm(`"${dest}" already exists. Replace it?`)) return;
+    setIsImporting(true);
+    setError('');
+    try {
+      if (isFolder) {
+        const inside = files.filter((f) => f.path.startsWith(`${src}/`));
+        setImportStatus({ label: `Moving ${src}`, done: 0, total: inside.length });
+        await createFolder(projectId, dest);
+        let done = 0;
+        for (const f of inside) {
+          const target = dest + f.path.slice(src.length);
+          if (f.is_folder) await createFolder(projectId, target);
+          else await writeFile(projectId, target, (await readFile(projectId, f.path)).content ?? '');
+          done += 1;
+          setImportStatus({ label: `Moving ${src}`, done, total: inside.length });
+        }
+      } else {
+        await writeFile(projectId, dest, (await readFile(projectId, src)).content ?? '');
+      }
+      await deleteFile(projectId, src);
+      noteChange();
+      if (selectedPath && (selectedPath === src || selectedPath.startsWith(`${src}/`))) {
+        const next = dest + selectedPath.slice(src.length);
+        setSelectedPath(null);
+        setContent('');
+        await refreshFiles();
+        await openFile(next).catch(() => {});
+      } else {
+        await refreshFiles();
+      }
+    } catch (err) {
+      setError(`Could not move "${src}". Nothing was deleted. ${friendlyError(err)}`);
+      await refreshFiles();
+    } finally {
+      setIsImporting(false);
+      setImportStatus(null);
+    }
+  };
+
   const openProjectPreview = async () => {
     setPreviewLoading(true);
     setPreviewError('');
@@ -1349,7 +1444,7 @@ export default function ProjectWorkspace() {
 
   const importLocalFolder = () => folderInputRef.current?.click();
 
-  const handleAssetUploads = async (inputFiles) => {
+  const handleAssetUploads = async (inputFiles, dir = '') => {
     const selected = Array.from(inputFiles || []);
     if (!selected.length) return;
     setIsImporting(true);
@@ -1373,11 +1468,13 @@ export default function ProjectWorkspace() {
         } else {
           content = BINARY_PREFIX + bytesToBase64(await file.arrayBuffer());
         }
-        await writeFile(projectId, file.name, content);
+        const target = joinPath(dir, file.name);
+        await writeFile(projectId, target, content);
         imported += 1;
-        importedPaths.push(file.name);
+        importedPaths.push(target);
       } catch (err) { skipped.push(`${file.name} (${err.message})`); }
     }
+    if (imported > 0) noteChange();
     await refreshFiles();
     if (importedPaths.length > 0) await openFile(importedPaths[importedPaths.length - 1]).catch(() => {});
     setIsImporting(false);
@@ -1388,7 +1485,7 @@ export default function ProjectWorkspace() {
   const handleUploadInputChange = async (e) => {
     const selected = Array.from(e.target.files || []);
     e.target.value = '';
-    await handleAssetUploads(selected);
+    if (selected.length) setPendingUpload(selected);
   };
 
   const handleLocalFolderSelected = async (e) => {
@@ -1566,6 +1663,26 @@ export default function ProjectWorkspace() {
         </Card>
       )}
 
+      {pendingUpload && (
+        <FolderPickerSheet
+          title={`Upload ${pendingUpload.length === 1 ? pendingUpload[0].name : `${pendingUpload.length} files`} to…`}
+          folders={folderPaths(files)}
+          disabled={() => false}
+          onClose={() => setPendingUpload(null)}
+          onPick={(dir) => { const picked = pendingUpload; setPendingUpload(null); handleAssetUploads(picked, dir); }}
+          onNewFolder={async () => { const dir = await newFolderFromPicker(); if (dir !== null) { const picked = pendingUpload; setPendingUpload(null); handleAssetUploads(picked, dir); } }}
+        />
+      )}
+      {moveTarget && (
+        <FolderPickerSheet
+          title={`Move ${moveTarget.path} to…`}
+          folders={folderPaths(files)}
+          disabled={(dir) => !canMoveInto(moveTarget.path, moveTarget.isFolder, dir)}
+          onClose={() => setMoveTarget(null)}
+          onPick={(dir) => movePath(moveTarget.path, moveTarget.isFolder, dir)}
+          onNewFolder={async () => { const dir = await newFolderFromPicker(); if (dir !== null) movePath(moveTarget.path, moveTarget.isFolder, dir); }}
+        />
+      )}
       <input ref={uploadInputRef} type="file" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.avif,.ico,.svg,.woff,.woff2,.ttf,.otf,.pdf" style={{ display: 'none' }} onChange={handleUploadInputChange} />
       <input
         ref={folderInputRef}
@@ -1582,7 +1699,7 @@ export default function ProjectWorkspace() {
         : 'kx-ws-grid kx-ws-fill flex flex-col md:grid md:grid-cols-[260px_1fr] md:grid-rows-1 gap-3 md:gap-4'
       }>
         {/* File tree — full panel on mobile (toggled via the Files button), always-visible sidebar on desktop */}
-        <Card className={`kx-ws-files ${mobileView === 'files' ? 'flex' : 'hidden'} md:flex flex-col rounded-[20px] p-3 shadow-lg shadow-black/10 overflow-y-auto ${isFullscreen ? 'flex-1 min-h-0 md:h-full' : 'h-full'}`} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); handleAssetUploads(e.dataTransfer.files); }}>
+        <Card className={`kx-ws-files ${mobileView === 'files' ? 'flex' : 'hidden'} md:flex flex-col rounded-[20px] p-3 shadow-lg shadow-black/10 overflow-y-auto ${isFullscreen ? 'flex-1 min-h-0 md:h-full' : 'h-full'}`} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const dropped = Array.from(e.dataTransfer.files || []); if (dropped.length) setPendingUpload(dropped); }}>
           <div className="flex items-center justify-between mb-2 px-1 shrink-0">
             <span className="text-[11px] font-mono uppercase tracking-wider text-kxmist">Files</span>
             <div className="flex items-center gap-2.5">
@@ -1592,7 +1709,7 @@ export default function ProjectWorkspace() {
               <button onClick={newFolder} title="New folder" className="text-kxmist hover:text-white p-0.5">
                 <FolderPlus size={14} />
               </button>
-              <button onClick={() => uploadInputRef.current?.click()} disabled={isImporting} title="Upload images and binary files (max 5 MB each)" className="text-kxmist hover:text-white disabled:opacity-50 p-0.5">
+              <button onClick={() => uploadInputRef.current?.click()} disabled={isImporting} title="Upload images and files into a folder (max 5 MB each)" className="text-kxmist hover:text-white disabled:opacity-50 p-0.5">
                 <Upload size={14} />
               </button>
               <button onClick={importFromGithub} disabled={isImporting} title="Import from GitHub repo" className="text-kxmist hover:text-white disabled:opacity-50 p-0.5">
@@ -1636,6 +1753,7 @@ export default function ProjectWorkspace() {
               selectedPath={selectedPath}
               onSelect={openFile}
               onDelete={removePath}
+              onMove={(path, isFolder) => setMoveTarget({ path, isFolder })}
               collapsed={collapsedFolders}
               onToggleFolder={toggleFolder}
             />
