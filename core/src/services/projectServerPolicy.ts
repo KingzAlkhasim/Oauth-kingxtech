@@ -7,7 +7,7 @@ export const PROXY_TIMEOUT_MS = 25_000;
 export const START_TIMEOUT_MS = 90_000;
 export const ALLOWED_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'] as const;
 
-/** Only these request headers reach the project's server. Cookies are never forwarded: all sites share one host. */
+/** Only these request headers reach the project's server. Cookies are handled separately (projectServerCookies.ts): only the project's own, namespaced cookies pass. */
 const FORWARD_REQUEST_HEADERS = ['content-type', 'accept', 'accept-language', 'user-agent', 'authorization', 'if-none-match', 'x-requested-with'];
 
 /**
@@ -71,7 +71,7 @@ const DROP_RESPONSE_HEADERS = new Set([
 ]);
 
 /**
- * Headers sent back to the visitor. Cookies and redirects are dropped, and every response is
+ * Headers sent back to the visitor. Redirects are dropped, Set-Cookie is rewritten separately (projectServerCookies.ts), and every response is
  * sandboxed so an HTML reply can never run script with access to the shared KingxTech origin.
  */
 export function cleanResponseHeaders(headers: Iterable<[string, string]>): Record<string, string> {

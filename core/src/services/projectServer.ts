@@ -305,7 +305,7 @@ function headerPairs(h: Headers): [string, string][] {
   return out;
 }
 
-export interface ProxyResult { status: number; headers: Record<string, string>; body: Buffer }
+export interface ProxyResult { status: number; headers: Record<string, string>; body: Buffer; setCookies: string[] }
 
 export async function proxyToServer(
   ownerId: string, projectId: string, req: { method: string; path: string; query: string; headers: Record<string, string>; body?: Buffer },
@@ -337,7 +337,7 @@ export async function proxyToServer(
     }
   }
   const status = res.status >= 300 && res.status < 400 ? 502 : res.status; // redirects are not followed or passed on
-  return { status, headers: cleanResponseHeaders(headerPairs(res.headers)), body: Buffer.concat(chunks) };
+  return { status, headers: cleanResponseHeaders(headerPairs(res.headers)), body: Buffer.concat(chunks), setCookies: typeof res.headers.getSetCookie === 'function' ? res.headers.getSetCookie() : [] };
 }
 
 /** Why a public request may not reach the server, or null when it may. Checked on every request. */
