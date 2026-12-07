@@ -16,6 +16,7 @@ import { resolveDefaultModelForTier } from './services/modelDefaults';
 import { resolveRoutedModel, normalizePreference, usageFraction } from './services/modelRouting';
 import { getSiteAiSettings, saveSiteAiSettings, getProjectOwnerAndHosts, takeDailyRequest, visitorWithinRate, SiteAiError } from './services/siteAi';
 import { slugFromSiteHost, publishedSiteUrl } from './services/siteHost';
+import { ensureSiteSubdomain } from './services/siteSubdomain';
 import { cleanVisitorMessages, originAllowed, buildSiteAiPrompt } from './services/siteAiPolicy';
 import { cleanCollectionName, cleanRow, cleanLimit } from './services/siteDataPolicy';
 import { recordHit } from './services/projectServerHits';
@@ -1203,6 +1204,7 @@ app.post('/api/projects/:projectId/publish', requireAuth, async (req: AuthedRequ
     // KingxTech's canonical published URL is path-based on the public site host.
     // Keep /site/:slug/ as a legacy backend route, but never advertise the Vercel
     // function URL to users as the published address.
+    await ensureSiteSubdomain(slug); // gives <slug>.site.kingxtech.name.ng its own certificate
     const url = publishedSiteUrl(slug, env.SITE_SUBDOMAINS);
     res.json({ success: true, slug, url });
   } catch (error) {
