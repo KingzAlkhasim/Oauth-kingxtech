@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
 import { safeSsoTarget } from './safeRedirect';
+import { DASHBOARD_HOST } from './hosts';
 
 /**
  * Redirects the browser to another KingxTech product, handing off the current
@@ -27,6 +28,16 @@ export async function redirectWithSession(target) {
       `&refresh_token=${session.refresh_token}` +
       `&expires_in=${session.expires_in}` +
       `&token_type=bearer`;
+  }
+  // The dashboard becomes the one place that holds (and refreshes) the session.
+  // Drop this origin's copy: two origins refreshing the same rotating refresh
+  // token would make Supabase treat one of them as a replay and end the session.
+  if (session && url.hostname === DASHBOARD_HOST) {
+    try {
+      Object.keys(window.localStorage)
+        .filter((k) => k.startsWith('sb-') && k.endsWith('-auth-token'))
+        .forEach((k) => window.localStorage.removeItem(k));
+    } catch { /* storage unavailable */ }
   }
   window.location.href = url.toString();
 }

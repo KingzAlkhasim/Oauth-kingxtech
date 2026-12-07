@@ -5,6 +5,7 @@ const SSO_HOSTS = new Set([
   'kxpertai.kingxtech.name.ng',
   'synthcode.kingxtech.name.ng',
   'auth.kingxtech.name.ng',
+  'dashboard.kingxtech.name.ng',
 ]);
 
 export function safeInternalPath(value) {

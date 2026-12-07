@@ -28,6 +28,22 @@ import Terms from './pages/Terms';
 import SuspensionGate from './components/SuspensionGate';
 import KXpertHost from './components/KXpertHost';
 import ProjectInvite from './pages/ProjectInvite';
+import { useEffect } from 'react';
+import { hostAction, AUTH_ORIGIN, DASHBOARD_ORIGIN } from './lib/hosts';
+import { redirectWithSession } from './lib/ssoHandoff';
+
+// Sends each page to its own hostname: app pages to dashboard.*, sign-in pages to auth.*.
+function HostRoutes({ children }) {
+  const { pathname, search } = useLocation();
+  const action = hostAction(pathname);
+  useEffect(() => {
+    if (action === 'dashboard') void redirectWithSession(DASHBOARD_ORIGIN + pathname + search);
+    else if (action === 'auth') window.location.replace(AUTH_ORIGIN + pathname + search + window.location.hash);
+  }, [action, pathname, search]);
+  if (action === 'root') return <Navigate to="/welcome" replace />;
+  if (action) return null;
+  return children;
+}
 
 function LegacySettingsRedirect() {
   const location = useLocation();
@@ -42,6 +58,7 @@ export default function App() {
     <BrowserRouter>
       <SuspensionGate />
       <KXpertHost />
+      <HostRoutes>
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<SignIn />} />
@@ -82,6 +99,7 @@ export default function App() {
         <Route path="/docs" element={<Docs />} />
         <Route path="/docs/:slug" element={<Docs />} />
       </Routes>
+      </HostRoutes>
     </BrowserRouter>
   );
 }
