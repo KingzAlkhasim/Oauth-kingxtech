@@ -21,6 +21,7 @@ test('safeSsoTarget accepts only the exact approved product hosts', () => {
     'kxpertai.kingxtech.name.ng',
     'synthcode.kingxtech.name.ng',
     'auth.kingxtech.name.ng',
+    'dashboard.kingxtech.name.ng',
   ];
 
   for (const host of hosts) {
