@@ -15,6 +15,7 @@ import { parseModelTag, listModelsForClient, tagForModel, findModelForApi, listM
 import { resolveDefaultModelForTier } from './services/modelDefaults';
 import { resolveRoutedModel, normalizePreference, usageFraction } from './services/modelRouting';
 import { getSiteAiSettings, saveSiteAiSettings, getProjectOwnerAndHosts, takeDailyRequest, visitorWithinRate, SiteAiError } from './services/siteAi';
+import { slugFromSiteHost, publishedSiteUrl } from './services/siteHost';
 import { cleanVisitorMessages, originAllowed, buildSiteAiPrompt } from './services/siteAiPolicy';
 import { cleanCollectionName, cleanRow, cleanLimit } from './services/siteDataPolicy';
 import { recordHit } from './services/projectServerHits';
@@ -1196,7 +1197,7 @@ app.post('/api/projects/:projectId/publish', requireAuth, async (req: AuthedRequ
     // KingxTech's canonical published URL is path-based on the public site host.
     // Keep /site/:slug/ as a legacy backend route, but never advertise the Vercel
     // function URL to users as the published address.
-    const url = `https://site.kingxtech.name.ng/${slug}/`;
+    const url = publishedSiteUrl(slug, env.SITE_SUBDOMAINS);
     res.json({ success: true, slug, url });
   } catch (error) {
     if (slug && previous) {
@@ -1936,12 +1937,36 @@ app.get(/^\/preview\/([^/]+)\/?(.*)$/, async (req, res) => {
   }
 });
 
+// Per-project addresses: https://<slug>.site.kingxtech.name.ng/ serves that project
+// from the root path. Each project gets its own browser origin, so one site cannot
+// read another site's storage or act as it.
+app.use(async (req, res, next) => {
+  const slug = slugFromSiteHost(req.hostname);
+  if (!slug) return next();
+  try {
+    const projectId = await getProjectIdBySlug(slug);
+    if (!projectId) {
+      res.status(404).type('text/plain').send('No published site found at this address.');
+      return;
+    }
+    applyPublishedSiteSecurity(req, res);
+    let requestPath = req.path;
+    while (requestPath.startsWith('/')) requestPath = requestPath.slice(1);
+    await servePreview(res, projectId, requestPath, { countView: true });
+  } catch (error) {
+    console.error('Site subdomain route error:', error);
+    Sentry.captureException(error, { tags: { route: 'site-subdomain' } });
+    await Sentry.flush(2000).catch(() => {});
+    res.status(500).type('text/plain').send('Site failed to load.');
+  }
+});
+
 // Custom domains: Vercel routes the hostname to NeuroCore, then we resolve
 // the verified hostname to its KingxTech project and serve that project's
 // compiled production build from the root path.
 app.use(async (req, res, next) => {
   const host = req.hostname.toLowerCase();
-  if (!host || host === 'site.kingxtech.name.ng' || host.endsWith('.vercel.app') || host.endsWith('.vercel.run')) return next();
+  if (!host || host === 'site.kingxtech.name.ng' || host.endsWith('.site.kingxtech.name.ng') || host.endsWith('.vercel.app') || host.endsWith('.vercel.run')) return next();
   try {
     const projectId = await getProjectIdByCustomDomain(host);
     if (!projectId) return next();

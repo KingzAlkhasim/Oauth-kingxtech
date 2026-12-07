@@ -6,7 +6,7 @@ import { Card, Skeleton } from '../components/ui';
 import useSeo from '../lib/useSeo';
 import useRequireAuth from '../lib/useRequireAuth';
 import { supabase } from '../lib/supabase';
-import { siteUrl } from '../lib/apiBase';
+import { publishedSiteUrl } from '../lib/apiBase';
 import { copyText } from '../lib/copyText';
 
 /** Read-only view of a project its owner chose to share. The database only returns what the owner allowed. */
@@ -68,7 +68,7 @@ export default function ExploreProject() {
               {head.description && <p className="text-[13.5px] text-kxmist mt-1 leading-relaxed">{head.description}</p>}
             </div>
             {head.slug && (
-              <a href={siteUrl(`/${head.slug}/`)} target="_blank" rel="noreferrer" className="shrink-0 min-h-11 px-4 inline-flex items-center gap-1.5 rounded-xl bg-white text-black text-[13px] font-medium">
+              <a href={publishedSiteUrl(head.slug)} target="_blank" rel="noreferrer" className="shrink-0 min-h-11 px-4 inline-flex items-center gap-1.5 rounded-xl bg-white text-black text-[13px] font-medium">
                 Visit site <ArrowUpRight size={14} />
               </a>
             )}

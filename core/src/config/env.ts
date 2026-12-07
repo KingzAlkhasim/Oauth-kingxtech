@@ -81,6 +81,7 @@ const envSchema = z.object({
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(1),
 
   // --- CORS ---
+  SITE_SUBDOMAINS: z.string().default('false').transform((v) => v === 'true'),
   ALLOWED_ORIGINS: z.string().default('https://kingxtech.name.ng,https://auth.kingxtech.name.ng').transform((val) => val.split(',').map((s) => s.trim())),
 });
 
@@ -111,5 +112,6 @@ export function getSafeEnvSummary(): Record<string, unknown> {
     ACME_ENABLED: env.ACME_ENABLED,
     ACME_CHALLENGE_TYPE: env.ACME_CHALLENGE_TYPE,
     ALLOWED_ORIGINS: env.ALLOWED_ORIGINS,
+    SITE_SUBDOMAINS: env.SITE_SUBDOMAINS,
   };
 }

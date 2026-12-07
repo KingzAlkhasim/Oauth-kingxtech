@@ -18,7 +18,7 @@ import { getProjectRepoLink, pushProjectToGithub, importRepoFromGithub } from '.
 import { listProjectEnvVars, setProjectEnvVar, deleteProjectEnvVar } from '../lib/projectEnvVars';
 import { runSecurityCheck } from '../lib/securityCheck';
 import { getBillingProfile } from '../lib/billing';
-import { siteUrl } from '../lib/apiBase';
+import { publishedSiteUrl } from '../lib/apiBase';
 import { supabase } from '../lib/supabase';
 import { getProjectPwa, setProjectPwa, uploadProjectPwaIcon, removeProjectPwaIcon } from '../lib/projectPwa';
 import ShareSettingsCard from '../components/ShareSettingsCard';
@@ -1024,7 +1024,7 @@ export default function ProjectWorkspace() {
         if (cancelled) return;
         setPublishedAt(data?.published_at || null);
         const slug = data?.published_at && data?.slug ? data.slug : null;
-        setPublishedUrl(slug ? siteUrl(`/${slug}/`) : null);
+        setPublishedUrl(slug ? publishedSiteUrl(slug) : null);
       });
     return () => { cancelled = true; };
   }, [projectId]);
@@ -1259,7 +1259,7 @@ export default function ProjectWorkspace() {
       if (err instanceof PublishError && (err.network || err.status >= 502)) {
         const row = await loadPublishedAt().catch(() => null);
         if (row?.slug && row.published_at && new Date(row.published_at).getTime() >= startedAt - 5000) {
-          const recoveredUrl = siteUrl(`/${row.slug}/`);
+          const recoveredUrl = publishedSiteUrl(row.slug);
           setPublishedUrl(recoveredUrl);
           setPublishedAt(row.published_at);
           setPublishNotice({ kind: 'success', url: recoveredUrl });
