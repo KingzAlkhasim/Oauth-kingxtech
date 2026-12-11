@@ -359,6 +359,12 @@ export default function KXpertDrawer({ embedded = false }) {
     let q = '';
     try { q = sessionStorage.getItem('kxpert_pending_prompt') || ''; sessionStorage.removeItem('kxpert_pending_prompt'); } catch { /* storage blocked */ }
     pendingSentRef.current = true;
+    // An idea typed on the home page is only filled in, so the person reads it and presses send.
+    try {
+      const idea = sessionStorage.getItem('kxpert_prefill') || '';
+      sessionStorage.removeItem('kxpert_prefill');
+      if (idea.trim() && !q.trim()) setMessage(idea.trim().slice(0, 4000));
+    } catch { /* storage blocked */ }
     if (!q.trim()) return;
     // Wait for the saved history to load first, or it would replace the message we are about to send.
     let tries = 0;

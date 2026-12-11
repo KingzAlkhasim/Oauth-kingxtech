@@ -1,6 +1,7 @@
 import { supabase } from './supabase';
 import { safeSsoTarget } from './safeRedirect';
 import { DASHBOARD_HOST } from './hosts';
+import { readIdea, clearIdea } from './pendingIdea';
 
 /**
  * Redirects the browser to another KingxTech product, handing off the current
@@ -22,6 +23,11 @@ export async function redirectWithSession(target) {
   const session = data.session;
 
   const url = new URL(safeTarget);
+  // The dashboard is another origin, so the remembered idea has to travel in the address.
+  if (url.hostname === DASHBOARD_HOST) {
+    const idea = readIdea();
+    if (idea) { url.searchParams.set('idea', idea); clearIdea(); }
+  }
   if (session) {
     url.hash =
       `access_token=${session.access_token}` +
