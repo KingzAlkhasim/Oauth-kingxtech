@@ -99,7 +99,7 @@ export default function ResetPassword() {
         <>
           <h1 className="font-display text-2xl font-semibold mb-1.5">This reset link is invalid or has expired</h1>
           <p className="text-kxmist text-sm mb-7">Request a new password reset link to continue.</p>
-          <Link to="/forgot-password" className="inline-flex items-center justify-center rounded-full bg-kx-gradient text-white text-sm font-semibold px-5 py-2.5">Request a new reset link</Link>
+          <Link to="/forgot-password" className="inline-flex items-center justify-center rounded-full bg-kx-gradient text-kxon text-sm font-semibold px-5 py-2.5">Request a new reset link</Link>
         </>
       ) : (
         <>
@@ -109,7 +109,7 @@ export default function ResetPassword() {
           <form onSubmit={submit} className="flex flex-col gap-4">
             <div>
               <Input label="New password" type="password" value={pw} onChange={(e) => setPw(e.target.value)} minLength={8} autoComplete="new-password" required />
-              {pw && <div className="mt-2"><div className="flex gap-1.5">{Array.from({ length: 4 }).map((_, i) => <span key={i} className={`h-1 flex-1 rounded-full ${i < score ? COLORS[score] : 'bg-white/10'}`} />)}</div><span className="text-[12px] text-kxmist mt-1 block">{LABELS[score]}</span></div>}
+              {pw && <div className="mt-2"><div className="flex gap-1.5">{Array.from({ length: 4 }).map((_, i) => <span key={i} className={`h-1 flex-1 rounded-full ${i < score ? COLORS[score] : 'bg-kxfg/10'}`} />)}</div><span className="text-[12px] text-kxmist mt-1 block">{LABELS[score]}</span></div>}
             </div>
             <Input label="Confirm password" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} error={confirm && confirm !== pw ? "Passwords don't match" : undefined} autoComplete="new-password" required />
             <Button type="submit" variant="glow" className="w-full mt-1" loading={loading} disabled={pw.length < 8 || pw !== confirm}>Reset password</Button>

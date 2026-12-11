@@ -27,7 +27,7 @@ function Meter({ label, percent, resetsAt, detail }) {
         <span>{label}</span>
         <span className="text-kxmist">{detail || `${pct}% used`}</span>
       </div>
-      <div className="mt-1.5 h-2 rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+      <div className="mt-1.5 h-2 rounded-full bg-kxfg/10 overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
         <div className={`h-full ${pct >= 90 ? 'bg-red-400' : pct >= 80 ? 'bg-amber-400' : 'bg-kxpurple'}`} style={{ width: `${pct}%` }} />
       </div>
       {resetsAt && <p className="text-[11.5px] text-kxmist mt-1">Resets {new Date(resetsAt).toLocaleString()}</p>}
@@ -45,7 +45,7 @@ const STATE_TEXT = { RUNNING: 'running', STARTING: 'starting', STOPPED: 'asleep'
 function ServerProject({ p }) {
   const botShare = p.hits && p.hits.total > 0 ? Math.round((p.hits.bot / p.hits.total) * 100) : 0;
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+    <div className="rounded-xl border border-kxfg/10 bg-kxfg/[0.02] p-3">
       <div className="flex items-start justify-between gap-3">
         <Link to={`/projects/${p.projectId}/workspace`} className="text-[14px] font-medium break-words min-w-0 hover:underline">{p.name}</Link>
         <Badge tone={p.paused ? 'beta' : p.state === 'RUNNING' ? 'live' : 'default'}>{p.paused ? 'paused' : (STATE_TEXT[p.state] || String(p.state).toLowerCase())}</Badge>
@@ -59,7 +59,7 @@ function ServerProject({ p }) {
           <ul className="mt-2 flex flex-col gap-1">
             {p.hits.top.map((t) => (
               <li key={t.path} className="flex items-baseline justify-between gap-3">
-                <code className="font-mono text-white/90 break-all min-w-0">{t.path}</code>
+                <code className="font-mono text-kxfg/90 break-all min-w-0">{t.path}</code>
                 <span className="shrink-0">{t.hits.toLocaleString()}{t.errors > 0 ? ` · ${t.errors.toLocaleString()} failed` : ''}</span>
               </li>
             ))}
@@ -89,7 +89,7 @@ function ServerUsageCard({ data }) {
         const resets = dateText(o.period.resetsAt);
         return (
           <div className="flex flex-col gap-4 mt-3">
-            <p className="text-[12.5px] text-kxmist">Plan: <span className="text-white capitalize">{String(o.tier).replace('_', ' ')}</span> · Resets {resets}</p>
+            <p className="text-[12.5px] text-kxmist">Plan: <span className="text-kxfg capitalize">{String(o.tier).replace('_', ' ')}</span> · Resets {resets}</p>
             {o.status === 'paused' && (
               <div className="rounded-xl border border-red-400/30 bg-red-400/5 p-3 text-[13px] text-red-300 leading-relaxed">
                 Your servers are paused until {resets}. Visitors see a "paused" page, and they wake up on their own after the reset.
@@ -103,7 +103,7 @@ function ServerUsageCard({ data }) {
                   : `You have used ${Math.floor(o.worstPercent)}% of an allowance. At 100% your servers pause until ${resets}.`}
               </div>
             )}
-            <p className="text-[12.5px] text-kxmist">Each project server runs on <span className="text-white">1 vCPU and 2 GB of memory</span>.</p>
+            <p className="text-[12.5px] text-kxmist">Each project server runs on <span className="text-kxfg">1 vCPU and 2 GB of memory</span>.</p>
             <Meter label="Server hours (all projects)" percent={o.meters.hours.percent} detail={o.meters.hours.limit ? `${hours(o.meters.hours.used)} of ${hours(o.meters.hours.limit)}` : hours(o.meters.hours.used)} />
             <Meter label="Processing time" percent={o.meters.cpu.percent} detail={o.meters.cpu.limit ? `${hours(o.meters.cpu.used)} of ${hours(o.meters.cpu.limit)}` : hours(o.meters.cpu.used)} />
             <Meter label="Data sent" percent={o.meters.egress.percent} detail={o.meters.egress.limit ? `${formatBytes(o.meters.egress.used)} of ${formatBytes(o.meters.egress.limit)}` : formatBytes(o.meters.egress.used)} />
@@ -170,17 +170,17 @@ export default function Usage() {
 
       {error === 'SETUP' && (
         <Card className="p-4 rounded-xl mb-5 text-[13px] text-kxmist">
-          Run <code className="text-white font-mono">supabase/migrations/040_storage_usage.sql</code> in your Supabase SQL Editor to enable storage numbers.
+          Run <code className="text-kxfg font-mono">supabase/migrations/040_storage_usage.sql</code> in your Supabase SQL Editor to enable storage numbers.
         </Card>
       )}
       {error && error !== 'SETUP' && <p className="text-[12.5px] text-red-400 mb-4">{error}</p>}
 
-      <div role="tablist" aria-label="Usage sections" className="flex gap-1 overflow-x-auto mb-5 border-b border-white/10">
+      <div role="tablist" aria-label="Usage sections" className="flex gap-1 overflow-x-auto mb-5 border-b border-kxfg/10">
         {TABS.map((t) => (
           <button
             key={t.id} type="button" role="tab" aria-selected={tab === t.id}
             onClick={() => setParams(t.id === 'storage' ? {} : { tab: t.id }, { replace: true })}
-            className={`min-h-11 px-4 text-[14px] whitespace-nowrap border-b-2 -mb-px ${tab === t.id ? 'border-kxpurple text-white' : 'border-transparent text-kxmist hover:text-white'}`}
+            className={`min-h-11 px-4 text-[14px] whitespace-nowrap border-b-2 -mb-px ${tab === t.id ? 'border-kxpurple text-kxfg' : 'border-transparent text-kxmist hover:text-kxfg'}`}
           >{t.label}</button>
         ))}
       </div>
@@ -202,7 +202,7 @@ export default function Usage() {
           const percent = known && quota.limitBytes > 0 ? (quota.usedBytes / quota.limitBytes) * 100 : 0;
           return (
             <div className="flex flex-col gap-3 mt-3">
-              <p className="text-[12.5px] text-kxmist">Plan: <span className="text-white capitalize">{String(quota.tier).replace('_', ' ')}</span></p>
+              <p className="text-[12.5px] text-kxmist">Plan: <span className="text-kxfg capitalize">{String(quota.tier).replace('_', ' ')}</span></p>
               <Meter
                 label="Project files"
                 percent={percent}
@@ -225,7 +225,7 @@ export default function Usage() {
         {ai === null && <p className="text-[13px] text-kxmist">AI usage is not available right now. Try again in a moment.</p>}
         {ai && (
           <div className="flex flex-col gap-4 mt-3">
-            <p className="text-[12.5px] text-kxmist">Plan: <span className="text-white capitalize">{String(ai.tier).replace('_', ' ')}</span></p>
+            <p className="text-[12.5px] text-kxmist">Plan: <span className="text-kxfg capitalize">{String(ai.tier).replace('_', ' ')}</span></p>
             {ai.tier === 'free'
               ? <Meter label="This month" percent={ai.weekPercent} resetsAt={ai.weekResetsAt} />
               : (
@@ -256,12 +256,12 @@ export default function Usage() {
             const total = Number(r.source_bytes) + Number(r.build_bytes);
             const width = totals.largest > 0 ? Math.max(2, Math.round((total / totals.largest) * 100)) : 0;
             return (
-              <div key={r.project_id} className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+              <div key={r.project_id} className="rounded-xl border border-kxfg/10 bg-kxfg/[0.02] p-3">
                 <div className="flex items-start justify-between gap-3">
                   <Link to={`/projects/${r.project_id}/workspace`} className="text-[14px] font-medium break-words min-w-0 hover:underline">{r.project_name}</Link>
                   <Badge tone={r.published ? 'live' : 'default'}>{r.published ? 'published' : 'draft'}</Badge>
                 </div>
-                <div className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden"><div className="h-full bg-kxpurple" style={{ width: `${width}%` }} /></div>
+                <div className="mt-2 h-1.5 rounded-full bg-kxfg/10 overflow-hidden"><div className="h-full bg-kxpurple" style={{ width: `${width}%` }} /></div>
                 <p className="text-[12px] text-kxmist mt-2">
                   {formatBytes(total)} total · source {formatBytes(r.source_bytes)} · published build {formatBytes(r.build_bytes)} · {r.file_count} file{Number(r.file_count) === 1 ? '' : 's'}
                 </p>

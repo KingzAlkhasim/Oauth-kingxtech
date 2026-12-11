@@ -57,7 +57,7 @@ export default function AcceptTerms() {
         </label>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="glow" onClick={proceed} loading={busy} disabled={busy || !checked}>Accept and continue</Button>
-          <button type="button" onClick={() => supabase.auth.signOut().then(() => navigate('/login', { replace: true }))} className="min-h-11 px-2 text-[13px] text-kxmist hover:text-white">Sign out</button>
+          <button type="button" onClick={() => supabase.auth.signOut().then(() => navigate('/login', { replace: true }))} className="min-h-11 px-2 text-[13px] text-kxmist hover:text-kxfg">Sign out</button>
         </div>
         {error && <p className="text-[12.5px] text-red-400">{error}</p>}
       </Card>

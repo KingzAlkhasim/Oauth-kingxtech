@@ -97,7 +97,7 @@ export default function SignIn() {
       </form>
 
       <p className="text-center text-sm text-kxmist mt-7">
-        Don't have an account? <Link to={redirectTarget ? `/signup?redirect=${encodeURIComponent(redirectTarget)}` : '/signup'} className="text-white hover:underline">Create account</Link>
+        Don't have an account? <Link to={redirectTarget ? `/signup?redirect=${encodeURIComponent(redirectTarget)}` : '/signup'} className="text-kxfg hover:underline">Create account</Link>
       </p>
     </AuthLayout>
   );

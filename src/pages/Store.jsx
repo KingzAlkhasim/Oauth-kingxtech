@@ -95,7 +95,7 @@ export default function Store() {
             <button
               key={amt}
               onClick={() => { setTopupAmount(amt); setCustomAmount(''); }}
-              className={`px-4 py-2 rounded-lg text-[13.5px] border ${topupAmount === amt && !customAmount ? 'border-kxblue bg-kxblue/10 text-kxblue' : 'border-white/10 bg-white/[0.02] text-kxmist'}`}
+              className={`px-4 py-2 rounded-lg text-[13.5px] border ${topupAmount === amt && !customAmount ? 'border-kxblue bg-kxblue/10 text-kxblue' : 'border-kxfg/10 bg-kxfg/[0.02] text-kxmist'}`}
             >
               ${amt}
             </button>
@@ -107,7 +107,7 @@ export default function Store() {
             placeholder="Custom"
             value={customAmount}
             onChange={(e) => setCustomAmount(e.target.value)}
-            className="w-24 px-3 py-2 rounded-lg text-[13.5px] border border-white/10 bg-white/[0.02] outline-none focus:border-kxblue"
+            className="w-24 px-3 py-2 rounded-lg text-[13.5px] border border-kxfg/10 bg-kxfg/[0.02] outline-none focus:border-kxblue"
           />
         </div>
 

@@ -97,7 +97,7 @@ function CopyButton({ text, label = 'Copy', className = '' }) {
       type="button"
       onClick={onCopy}
       aria-label={label}
-      className={`inline-flex items-center gap-1 min-h-8 px-2 rounded-md text-[10.5px] text-kxmist hover:text-white hover:bg-white/10 ${className}`}
+      className={`inline-flex items-center gap-1 min-h-8 px-2 rounded-md text-[10.5px] text-kxmist hover:text-kxfg hover:bg-kxfg/10 ${className}`}
     >
       {state === 'done' ? <Check size={11} className="text-green-400" /> : <Copy size={11} />}
       {state === 'done' ? 'Copied' : state === 'failed' ? 'Could not copy' : label}
@@ -115,7 +115,7 @@ function MarkdownMessage({ text }) {
         remarkPlugins={[remarkGfm]}
         components={{
           p: ({ children }) => <p className="mb-2 last:mb-0 whitespace-pre-wrap min-w-0 break-words [overflow-wrap:anywhere]">{children}</p>,
-          strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
+          strong: ({ children }) => <strong className="font-semibold text-kxfg">{children}</strong>,
           em: ({ children }) => <em className="italic">{children}</em>,
           a: ({ href, children }) => (
             <a
@@ -127,9 +127,9 @@ function MarkdownMessage({ text }) {
               {children}
             </a>
           ),
-          h1: ({ children }) => <h1 className="text-[14.5px] font-semibold text-white mt-3 mb-1.5 first:mt-0">{children}</h1>,
-          h2: ({ children }) => <h2 className="text-[14px] font-semibold text-white mt-3 mb-1.5 first:mt-0">{children}</h2>,
-          h3: ({ children }) => <h3 className="text-[13.5px] font-semibold text-white mt-2.5 mb-1 first:mt-0">{children}</h3>,
+          h1: ({ children }) => <h1 className="text-[14.5px] font-semibold text-kxfg mt-3 mb-1.5 first:mt-0">{children}</h1>,
+          h2: ({ children }) => <h2 className="text-[14px] font-semibold text-kxfg mt-3 mb-1.5 first:mt-0">{children}</h2>,
+          h3: ({ children }) => <h3 className="text-[13.5px] font-semibold text-kxfg mt-2.5 mb-1 first:mt-0">{children}</h3>,
           ul: ({ children }) => <ul className="list-disc pl-4 mb-2 space-y-0.5 last:mb-0">{children}</ul>,
           ol: ({ children }) => <ol className="list-decimal pl-4 mb-2 space-y-0.5 last:mb-0">{children}</ol>,
           li: ({ children }) => <li className="marker:text-kxmist/60">{children}</li>,
@@ -138,18 +138,18 @@ function MarkdownMessage({ text }) {
               {children}
             </blockquote>
           ),
-          hr: () => <hr className="my-3 border-white/10" />,
+          hr: () => <hr className="my-3 border-kxfg/10" />,
           table: ({ children }) => (
             <div className="overflow-x-auto my-2">
               <table className="min-w-full text-[12px] border-collapse">{children}</table>
             </div>
           ),
           th: ({ children }) => (
-            <th className="border border-white/10 bg-white/[0.04] px-2 py-1 text-left font-semibold text-white">
+            <th className="border border-kxfg/10 bg-kxfg/[0.04] px-2 py-1 text-left font-semibold text-kxfg">
               {children}
             </th>
           ),
-          td: ({ children }) => <td className="border border-white/10 px-2 py-1 align-top">{children}</td>,
+          td: ({ children }) => <td className="border border-kxfg/10 px-2 py-1 align-top">{children}</td>,
           // Fenced blocks arrive as <pre><code>; inline `code` arrives as a bare <code>.
           pre: ({ children }) => {
             const child = Array.isArray(children) ? children[0] : children;
@@ -158,7 +158,7 @@ function MarkdownMessage({ text }) {
             const raw = String(child?.props?.children ?? '').replace(/\n$/, '');
             return (
               <div className="my-2 min-w-0 max-w-full rounded-lg border border-kxpurple/30 bg-black overflow-hidden">
-                <div className="flex items-center justify-between gap-2 pl-3 pr-1 border-b border-white/10">
+                <div className="flex items-center justify-between gap-2 pl-3 pr-1 border-b border-kxfg/10">
                   <span className="py-1 text-[10px] font-mono uppercase tracking-wider text-kxmist/60">{lang || 'code'}</span>
                   <CopyButton text={raw} label="Copy code" />
                 </div>
@@ -169,7 +169,7 @@ function MarkdownMessage({ text }) {
             );
           },
           code: ({ children, node, ...props }) => (
-            <code className="rounded bg-black/40 border border-white/10 px-1 py-[1px] font-mono text-[12px] text-green-300 break-words" {...props}>
+            <code className="rounded bg-black/40 border border-kxfg/10 px-1 py-[1px] font-mono text-[12px] text-green-300 break-words" {...props}>
               {children}
             </code>
           ),
@@ -182,7 +182,7 @@ function MarkdownMessage({ text }) {
 }
 
 function resetLabel(value){if(!value)return 'reset time unavailable';const ms=new Date(value).getTime()-Date.now();if(ms<=0)return 'resetting soon';if(ms<86400000){const mins=Math.floor(ms/60000);return `resets in ${Math.floor(mins/60)}h ${mins%60}m`;}return `resets ${new Date(value).toLocaleDateString()}`;}
-function UsageBar({label,percent,resetsAt}){const value=Math.max(0,Math.min(100,Number(percent)||0));return <div className="min-w-0"><div className="flex items-center justify-between gap-2 text-[11px] mb-1"><span className="text-kxmist">{label}</span><span className="text-white tabular-nums">{value}%</span></div><div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden"><div className={`h-full rounded-full ${value>=100?'bg-red-400':value>=80?'bg-amber-400':'bg-kxblue'}`} style={{width:`${value}%`}}/></div><p className="text-[10px] text-kxmist/80 mt-1">{resetLabel(resetsAt)}</p></div>}
+function UsageBar({label,percent,resetsAt}){const value=Math.max(0,Math.min(100,Number(percent)||0));return <div className="min-w-0"><div className="flex items-center justify-between gap-2 text-[11px] mb-1"><span className="text-kxmist">{label}</span><span className="text-kxfg tabular-nums">{value}%</span></div><div className="h-1.5 w-full rounded-full bg-kxfg/10 overflow-hidden"><div className={`h-full rounded-full ${value>=100?'bg-red-400':value>=80?'bg-amber-400':'bg-kxblue'}`} style={{width:`${value}%`}}/></div><p className="text-[10px] text-kxmist/80 mt-1">{resetLabel(resetsAt)}</p></div>}
 
 const DOCK_QUERY = '(min-width: 1024px)';
 
@@ -628,7 +628,7 @@ export default function KXpertDrawer({ embedded = false }) {
           }}
           placeholder={isLoading ? 'Working...' : mode === 'plan' ? 'Describe what you want to plan…' : (embedded && pickedProject) ? `Ask K-XpertAI to build in ${pickedProject.name}…` : 'Ask K-XpertAI to build…'}
           disabled={inputBlocked}
-          className={embedded ? 'kxpert-pill-input' : 'kxpert-message-input flex-1 min-w-0 resize-none max-h-40 bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2.5 text-[13px] outline-none focus:border-kxblue'}
+          className={embedded ? 'kxpert-pill-input' : 'kxpert-message-input flex-1 min-w-0 resize-none max-h-40 bg-kxfg/[0.02] border border-kxfg/10 rounded-lg px-3 py-2.5 text-[13px] outline-none focus:border-kxblue'}
         />
         <button type="submit" disabled={inputBlocked} className={embedded ? 'kxpert-pill-send' : 'w-11 h-11 rounded-lg bg-kx-gradient flex items-center justify-center shrink-0 disabled:opacity-40'} aria-label="Send message">
           {embedded ? <ArrowUpIcon size={17} /> : <Send size={15} />}
@@ -663,14 +663,14 @@ export default function KXpertDrawer({ embedded = false }) {
       {open && (
         <div className={embedded ? 'kxpert-embedded' : `kxpert-overlay fixed z-40 flex justify-end ${docked ? 'top-0 right-0 bottom-0' : 'inset-0'}`}>
           {!docked && !embedded && <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />}
-          <section className={embedded ? 'kxpert-drawer relative w-full h-[calc(100dvh-3.5rem)] lg:h-[100dvh] overflow-hidden flex flex-col min-w-0' : 'kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-white/10 flex flex-col min-w-0'} aria-label="K-XpertAI chat">
-            <header className={`kxpert-header flex items-center justify-between gap-2 border-b border-white/10 shrink-0 ${embedded ? "px-4 sm:px-6" : "px-3"}`}>
+          <section className={embedded ? 'kxpert-drawer relative w-full h-[calc(100dvh-3.5rem)] lg:h-[100dvh] overflow-hidden flex flex-col min-w-0' : 'kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-kxfg/10 flex flex-col min-w-0'} aria-label="K-XpertAI chat">
+            <header className={`kxpert-header flex items-center justify-between gap-2 border-b border-kxfg/10 shrink-0 ${embedded ? "px-4 sm:px-6" : "px-3"}`}>
               <div className="flex items-center gap-1.5 min-w-0">
                 <Sparkles size={16} className="text-kxpurple shrink-0" />
                 <span className="font-display font-medium text-[14px] whitespace-nowrap">K-XpertAI</span>
               </div>
               <div className="flex items-center gap-1 shrink-0">
-                <div className="flex items-center rounded-lg bg-white/[0.03] border border-white/10 p-0.5" role="group" aria-label="Chat mode">
+                <div className="flex items-center rounded-lg bg-kxfg/[0.03] border border-kxfg/10 p-0.5" role="group" aria-label="Chat mode">
                   <button type="button" onClick={() => setMode('plan')} className={"kxpert-mode-btn " + (mode === 'plan' ? 'is-plan' : '')}>Plan</button>
                   <button type="button" onClick={() => setMode('build')} className={"kxpert-mode-btn " + (mode === 'build' ? 'is-build' : '')}>Build</button>
                 </div>
@@ -678,9 +678,9 @@ export default function KXpertDrawer({ embedded = false }) {
                 {!embedded && <button type="button" onClick={() => setOpen(false)} className="kxpert-icon-btn" aria-label="Close K-XpertAI"><X size={18} /></button>}
               </div>
               {showOverflow && (
-                <div className="kxpert-overflow absolute right-3 top-12 z-50 rounded-xl border border-white/10 bg-kxsurface2 shadow-xl p-1.5 min-w-[210px]">
-                  <div className="px-3 py-2 text-[12px] text-kxmist">Viewing: <span className="text-white">{viewLabel}</span></div>
-                  <div className="px-3 py-2 text-[12px] text-kxmist flex items-center gap-2"><Wallet size={14} /> Wallet balance · compute/storage: <span className="text-white">{balance === null ? '—' : '$' + Math.max(0, Number(balance) || 0).toFixed(2)}</span></div>
+                <div className="kxpert-overflow absolute right-3 top-12 z-50 rounded-xl border border-kxfg/10 bg-kxsurface2 shadow-xl p-1.5 min-w-[210px]">
+                  <div className="px-3 py-2 text-[12px] text-kxmist">Viewing: <span className="text-kxfg">{viewLabel}</span></div>
+                  <div className="px-3 py-2 text-[12px] text-kxmist flex items-center gap-2"><Wallet size={14} /> Wallet balance · compute/storage: <span className="text-kxfg">{balance === null ? '—' : '$' + Math.max(0, Number(balance) || 0).toFixed(2)}</span></div>
                   <a href="/billing" className="kxpert-menu-item">Billing &amp; wallet</a>
                   <button type="button" onClick={() => { setShowModelHint((s) => !s); setShowOverflow(false); setShowModelSheet(true); }} className="kxpert-menu-item"><Info size={14} /> Model information</button>
                   <button type="button" onClick={() => { startNewChat(); setShowOverflow(false); }} disabled={isLoading} className="kxpert-menu-item"><RotateCcw size={14} /> New chat</button>
@@ -757,7 +757,7 @@ export default function KXpertDrawer({ embedded = false }) {
                 <section className="kxpert-sheet" role="dialog" aria-modal="true" aria-label="Usage details" onClick={(e) => e.stopPropagation()}>
                   <div className="kxpert-sheet-handle" />
                   <div className="flex items-center justify-between mb-4"><h2 className="text-[14px] font-semibold">Usage</h2><button type="button" className="kxpert-icon-btn" aria-label="Close usage details" onClick={() => setShowUsageSheet(false)}><X size={18}/></button></div>
-                  {usage ? <div className="space-y-5"><UsageBar label="Session usage" percent={usage.sessionPercent} resetsAt={usage.sessionResetsAt}/><UsageBar label="Weekly usage" percent={usage.weekPercent} resetsAt={usage.weekResetsAt}/>{usage.tier === 'free' && <a href="/billing" className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-[12.5px] font-medium bg-kx-gradient text-white">Upgrade to Pro</a>}</div> : <p className="text-[12px] text-kxmist">Usage details are loading.</p>}
+                  {usage ? <div className="space-y-5"><UsageBar label="Session usage" percent={usage.sessionPercent} resetsAt={usage.sessionResetsAt}/><UsageBar label="Weekly usage" percent={usage.weekPercent} resetsAt={usage.weekResetsAt}/>{usage.tier === 'free' && <a href="/billing" className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-[12.5px] font-medium bg-kx-gradient text-kxon">Upgrade to Pro</a>}</div> : <p className="text-[12px] text-kxmist">Usage details are loading.</p>}
                 </section>
               </div>
             )}
@@ -794,7 +794,7 @@ export default function KXpertDrawer({ embedded = false }) {
               {!heroMode && !isHistoryLoading && history.length === 0 && (
                 <div className="kxpert-empty-state">
                   <div className="kxpert-empty-icon"><Sparkles size={21}/></div>
-                  <p className="text-[14px] font-medium text-white">Hey! What are we working on?</p>
+                  <p className="text-[14px] font-medium text-kxfg">Hey! What are we working on?</p>
                   <p className="text-[12px] text-kxmist mt-1">Ask a question or pick a starting point.</p>
                   {tip && !tipDismissed && !hasSentFirstMessage && (
                     <div className="kxpert-empty-tip">
@@ -821,7 +821,7 @@ export default function KXpertDrawer({ embedded = false }) {
                         ? 'self-start bg-black border border-kxpurple/30 font-mono text-green-400'
                         : embedded
                           ? 'self-start max-w-full !px-0 text-kxmist'
-                          : 'self-start border border-white/10 bg-white/[0.02] text-kxmist'
+                          : 'self-start border border-kxfg/10 bg-kxfg/[0.02] text-kxmist'
                   }`}
                 >
                   {m.type === 'tool' && <div className="text-[10px] opacity-50 mb-1">TERMINAL OUTPUT</div>}
@@ -844,7 +844,7 @@ export default function KXpertDrawer({ embedded = false }) {
                   {m.model && <div className="mt-1.5 text-[10px] opacity-40">{m.model.label}</div>}
 
                   {m.changes?.length > 0 && m.reviewState === 'pending' && (
-                    <div className="mt-3 pt-3 border-t border-white/10">
+                    <div className="mt-3 pt-3 border-t border-kxfg/10">
                       <p className="text-[11px] text-kxmist mb-2">
                         Changed {m.changes.length} file{m.changes.length > 1 ? 's' : ''}: {m.changes.map((c) => c.path).join(', ')}
                       </p>
@@ -874,8 +874,8 @@ export default function KXpertDrawer({ embedded = false }) {
               ))}
 
               {isLoading && (
-                <div className={`self-start max-w-[90%] rounded-xl py-2.5 text-[13px] text-kxmist ${embedded ? 'px-0' : 'px-3.5 border border-white/10 bg-white/[0.02]'}`}>
-                  <p className="text-[11px] font-mono uppercase tracking-wider mb-1.5 bg-gradient-to-r from-kxpurple via-white to-kxpurple bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer">{currentPhase}</p>
+                <div className={`self-start max-w-[90%] rounded-xl py-2.5 text-[13px] text-kxmist ${embedded ? 'px-0' : 'px-3.5 border border-kxfg/10 bg-kxfg/[0.02]'}`}>
+                  <p className="text-[11px] font-mono uppercase tracking-wider mb-1.5 bg-gradient-to-r from-kxpurple via-kxfg to-kxpurple bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer">{currentPhase}</p>
                   {liveSteps.length > 0 && <StepsToggle steps={liveSteps} onOpen={setStepsSheet} />}
                 </div>
               )}

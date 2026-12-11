@@ -44,8 +44,8 @@ export default function Activity() {
         <h1 className="font-display text-2xl font-semibold mb-4">Activity</h1>
         <Card className="p-6 rounded-[20px]">
           <p className="text-sm text-kxmist leading-relaxed">
-            The <code className="text-white font-mono">activity_log</code> table doesn't exist yet.
-            Run <code className="text-white font-mono">supabase/migrations/007_activity_log.sql</code> once in the Supabase SQL Editor to start recording real events.
+            The <code className="text-kxfg font-mono">activity_log</code> table doesn't exist yet.
+            Run <code className="text-kxfg font-mono">supabase/migrations/007_activity_log.sql</code> once in the Supabase SQL Editor to start recording real events.
           </p>
         </Card>
       </DashboardShell>
@@ -75,8 +75,8 @@ export default function Activity() {
           {entries.map((e, i) => {
             const Icon = ICONS[e.action] || ActivityIcon;
             return (
-              <div key={e.id} className={`flex items-center gap-3 px-4 py-3.5 ${i !== entries.length - 1 ? 'border-b border-white/6' : ''}`}>
-                <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0">
+              <div key={e.id} className={`flex items-center gap-3 px-4 py-3.5 ${i !== entries.length - 1 ? 'border-b border-kxfg/6' : ''}`}>
+                <span className="w-8 h-8 rounded-full bg-kxfg/5 flex items-center justify-center shrink-0">
                   <Icon size={14} className="text-kxmist" />
                 </span>
                 <div className="flex-1 min-w-0">

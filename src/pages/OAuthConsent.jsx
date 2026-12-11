@@ -49,7 +49,7 @@ export default function OAuthConsent() {
   try { host = details?.redirect_uri ? new URL(details.redirect_uri).host : ''; } catch { host = details?.redirect_uri || ''; }
 
   return (
-    <main className="min-h-screen grid place-items-center px-4 py-10 bg-kxink text-white">
+    <main className="min-h-screen grid place-items-center px-4 py-10 bg-kxink text-kxfg">
       <Card className="w-full max-w-md p-5 sm:p-7 rounded-[22px]">
         <div className="flex items-center gap-2.5 mb-4">
           <Plug size={18} className="text-kxpurple" />
@@ -63,7 +63,7 @@ export default function OAuthConsent() {
               <strong>{details.client?.name || 'An app'}</strong> wants to use your KingxTech account{details.user?.email ? <> (<span className="text-kxmist">{details.user.email}</span>)</> : null}.
             </p>
             <p className="text-[12.5px] text-kxmist leading-relaxed">
-              It will return to <code className="text-white break-all">{host}</code>. Only approve if you just started this connection from Claude, ChatGPT or another app you trust.
+              It will return to <code className="text-kxfg break-all">{host}</code>. Only approve if you just started this connection from Claude, ChatGPT or another app you trust.
             </p>
             <div>
               <p className="text-[13px] font-medium mb-1.5">It will be able to</p>

@@ -62,7 +62,7 @@ export default function VerifyEmail() {
       </div>
       <h1 className="font-display text-2xl font-semibold mb-1.5">Check your email</h1>
       <p className="text-kxmist text-sm mb-2">
-        We sent a confirmation link to <span className="text-white">{email}</span>.
+        We sent a confirmation link to <span className="text-kxfg">{email}</span>.
       </p>
       <p className="text-kxmist text-sm mb-8">
         Click it, and this page will pick that up automatically — no need to come back and refresh.
@@ -80,11 +80,11 @@ export default function VerifyEmail() {
       )}
 
       <div className="flex items-center gap-3 mb-8">
-        <span className="w-4 h-4 rounded-full border-2 border-white/15 border-t-kxblue animate-spin shrink-0" />
+        <span className="w-4 h-4 rounded-full border-2 border-kxfg/15 border-t-kxblue animate-spin shrink-0" />
         <span className="text-[13px] text-kxmist">Waiting for confirmation…</span>
       </div>
 
-      <button onClick={resend} disabled={resending} className="text-[13px] text-kxmist hover:text-white disabled:opacity-50">
+      <button onClick={resend} disabled={resending} className="text-[13px] text-kxmist hover:text-kxfg disabled:opacity-50">
         {resending ? 'Resending…' : "Didn't get it? Resend email"}
       </button>
     </AuthLayout>

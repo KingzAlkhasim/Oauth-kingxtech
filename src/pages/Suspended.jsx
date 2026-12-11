@@ -81,7 +81,7 @@ export default function Suspended() {
           {error && <p className="text-[12.5px] text-red-400">{error}</p>}
         </div>
 
-        <button type="button" onClick={signOut} className="min-h-11 self-start inline-flex items-center gap-2 text-[13px] text-kxmist hover:text-white">
+        <button type="button" onClick={signOut} className="min-h-11 self-start inline-flex items-center gap-2 text-[13px] text-kxmist hover:text-kxfg">
           <LogOut size={14} /> Sign out
         </button>
       </Card>

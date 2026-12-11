@@ -4,14 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        kxbg: '#09090B',
-        kxsurface: '#0F172A',
-        kxsurface2: '#1E293B',
-        kxblue: '#00A3FF',
-        kxpurple: '#8B5CF6',
-        kxpink: '#D946C6',
-        kxmist: '#94A3B8',
-        kxmistdim: '#5B6579',
+        // Colours come from CSS variables (src/index.css) so the app can switch between dark and light.
+        kxbg: 'rgb(var(--kx-bg) / <alpha-value>)',
+        kxsurface: 'rgb(var(--kx-surface) / <alpha-value>)',
+        kxsurface2: 'rgb(var(--kx-surface2) / <alpha-value>)',
+        kxblue: 'rgb(var(--kx-blue) / <alpha-value>)',
+        kxpurple: 'rgb(var(--kx-purple) / <alpha-value>)',
+        kxpink: 'rgb(var(--kx-pink) / <alpha-value>)',
+        kxmist: 'rgb(var(--kx-mist) / <alpha-value>)',
+        kxmistdim: 'rgb(var(--kx-mistdim) / <alpha-value>)',
+        // kxfg: main text and the faint lines/fills drawn with it (white in dark mode, ink in light mode)
+        kxfg: 'rgb(var(--kx-fg) / <alpha-value>)',
+        // kxon: text that sits on a coloured button or dark panel; stays white in both modes
+        kxon: 'rgb(255 255 255 / <alpha-value>)',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'sans-serif'],

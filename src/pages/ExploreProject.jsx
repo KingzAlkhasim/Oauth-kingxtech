@@ -52,7 +52,7 @@ export default function ExploreProject() {
 
   return (
     <DashboardShell>
-      <Link to="/welcome" className="inline-flex items-center gap-1.5 text-[13px] text-kxmist hover:text-white min-h-11"><ArrowLeft size={14} /> Dashboard</Link>
+      <Link to="/welcome" className="inline-flex items-center gap-1.5 text-[13px] text-kxmist hover:text-kxfg min-h-11"><ArrowLeft size={14} /> Dashboard</Link>
 
       {head === undefined && <Skeleton className="h-24 mt-3" />}
       {head === null && (
@@ -68,7 +68,7 @@ export default function ExploreProject() {
               {head.description && <p className="text-[13.5px] text-kxmist mt-1 leading-relaxed">{head.description}</p>}
             </div>
             {head.slug && (
-              <a href={publishedSiteUrl(head.slug)} target="_blank" rel="noreferrer" className="shrink-0 min-h-11 px-4 inline-flex items-center gap-1.5 rounded-xl bg-white text-black text-[13px] font-medium">
+              <a href={publishedSiteUrl(head.slug)} target="_blank" rel="noreferrer" className="shrink-0 min-h-11 px-4 inline-flex items-center gap-1.5 rounded-xl bg-kxfg text-kxbg text-[13px] font-medium">
                 Visit site <ArrowUpRight size={14} />
               </a>
             )}
@@ -85,15 +85,15 @@ export default function ExploreProject() {
                 {files.length === 0 && <p className="text-[13px] text-kxmist p-3">No readable files.</p>}
                 {files.map((f) => (
                   <button key={f.path} type="button" onClick={() => setPath(f.path)}
-                    className={`w-full text-left flex items-center gap-2 px-2.5 min-h-9 rounded-lg text-[12.5px] ${f.path === path ? 'bg-white/10 text-white' : 'text-kxmist hover:text-white hover:bg-white/[0.04]'}`}>
+                    className={`w-full text-left flex items-center gap-2 px-2.5 min-h-9 rounded-lg text-[12.5px] ${f.path === path ? 'bg-kxfg/10 text-kxfg' : 'text-kxmist hover:text-kxfg hover:bg-kxfg/[0.04]'}`}>
                     <FileCode2 size={13} className="shrink-0" /><span className="truncate" title={f.path}>{f.path}</span>
                   </button>
                 ))}
               </Card>
               <Card className="p-0 overflow-hidden min-w-0">
-                <div className="flex items-center justify-between gap-3 px-4 min-h-11 border-b border-white/10">
+                <div className="flex items-center justify-between gap-3 px-4 min-h-11 border-b border-kxfg/10">
                   <span className="font-mono text-[12px] text-kxmist truncate">{path || 'Select a file'}</span>
-                  <button type="button" onClick={copy} disabled={code === null || !path} className="shrink-0 inline-flex items-center gap-1.5 text-[12px] text-kxmist hover:text-white disabled:opacity-40 min-h-11">
+                  <button type="button" onClick={copy} disabled={code === null || !path} className="shrink-0 inline-flex items-center gap-1.5 text-[12px] text-kxmist hover:text-kxfg disabled:opacity-40 min-h-11">
                     {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
                   </button>
                 </div>
@@ -101,12 +101,12 @@ export default function ExploreProject() {
                   {code === null && path ? <Skeleton className="h-40 m-4" /> : (
                     <pre className="font-mono text-[12px] leading-[1.6] p-4 min-w-max">
                       {lines.map((l, i) => (
-                        <div key={i} className="flex gap-4"><span className="w-8 shrink-0 text-right text-white/25 select-none">{i + 1}</span><span className="whitespace-pre">{l || ' '}</span></div>
+                        <div key={i} className="flex gap-4"><span className="w-8 shrink-0 text-right text-kxfg/25 select-none">{i + 1}</span><span className="whitespace-pre">{l || ' '}</span></div>
                       ))}
                     </pre>
                   )}
                 </div>
-                <p className="px-4 py-2 text-[11px] text-kxmist border-t border-white/10">Read-only. The owner's environment variables and secrets are never shown, and values that look like keys are hidden.</p>
+                <p className="px-4 py-2 text-[11px] text-kxmist border-t border-kxfg/10">Read-only. The owner's environment variables and secrets are never shown, and values that look like keys are hidden.</p>
               </Card>
             </div>
           )}

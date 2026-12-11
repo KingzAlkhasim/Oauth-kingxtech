@@ -17,7 +17,7 @@ const PRODUCTS = [
 export default function Landing() {
   useSeo({ title: 'KingxTech — Sign in to the ecosystem', noindex: false });
   return (
-    <div className="min-h-screen bg-kxbg text-white relative overflow-hidden">
+    <div className="min-h-screen bg-kxbg text-kxfg relative overflow-hidden">
       <div className="absolute inset-x-0 top-0 h-[760px] lp-hero pointer-events-none" />
       <svg className="lp-fx h-[760px]" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
         <defs>
@@ -39,7 +39,7 @@ export default function Landing() {
       <header className="relative z-10 max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-6">
         <Logo />
         <div className="flex items-center gap-3">
-          <Link to="/docs" className="min-h-11 inline-flex items-center px-2 text-[13.5px] text-kxmist hover:text-white">Docs</Link>
+          <Link to="/docs" className="min-h-11 inline-flex items-center px-2 text-[13.5px] text-kxmist hover:text-kxfg">Docs</Link>
           <Link to="/login"><Button variant="ghost">Sign in</Button></Link>
           <Link to="/signup"><Button variant="glow">Create account</Button></Link>
         </div>
@@ -57,7 +57,7 @@ export default function Landing() {
             <Link to="/signup"><Button variant="glow">Start building free <ArrowRight size={16} className="ml-2 inline" /></Button></Link>
             <Link to="/login"><Button variant="ghost">Sign in</Button></Link>
           </div>
-          <p className="text-[13px] text-kxmist mt-5"><b className="font-medium text-white/80">Free during the public beta.</b> <span className="text-[#7f74ff]">Made in Kaduna, Nigeria.</span></p>
+          <p className="text-[13px] text-kxmist mt-5"><b className="font-medium text-kxfg/80">Free during the public beta.</b> <span className="text-[#7f74ff]">Made in Kaduna, Nigeria.</span></p>
         </div>
 
         <section aria-label="KingxTech products" className="mt-16 sm:mt-24">
@@ -67,7 +67,7 @@ export default function Landing() {
                 <li key={name + i} aria-hidden={i >= PRODUCTS.length ? 'true' : undefined} className="glass rounded-2xl flex items-center gap-3 pl-3 pr-4 py-3 w-[290px] shrink-0">
                   <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-kxpurple to-kxblue grid place-items-center shrink-0"><Icon size={20} /></span>
                   <span className="min-w-0 flex-1"><b className="block text-[14px] font-medium truncate">{name}</b><small className="block text-[12px] text-kxmist truncate">{sub}</small></span>
-                  <em className="not-italic text-[11px] text-kxmist border border-white/10 rounded-full px-2 py-0.5">{tag}</em>
+                  <em className="not-italic text-[11px] text-kxmist border border-kxfg/10 rounded-full px-2 py-0.5">{tag}</em>
                 </li>
               ))}
             </ul>
@@ -89,7 +89,7 @@ export default function Landing() {
         </div>
       </main>
 
-      <footer className="relative z-10 text-center pb-10 text-[12px] font-mono text-white/25">
+      <footer className="relative z-10 text-center pb-10 text-[12px] font-mono text-kxfg/25">
         auth.kingxtech.name.ng — part of the KingxTech ecosystem
       </footer>
     </div>

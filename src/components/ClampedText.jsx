@@ -31,7 +31,7 @@ export default function ClampedText({ text, lines = 2, className = '' }) {
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="min-h-11 inline-flex items-center text-[12.5px] text-kxblue hover:text-white"
+          className="min-h-11 inline-flex items-center text-[12.5px] text-kxblue hover:text-kxfg"
         >
           {expanded ? 'See less' : 'See more'}
         </button>

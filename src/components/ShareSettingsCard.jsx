@@ -19,7 +19,7 @@ export default function ShareSettingsCard({ projectId }) {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Share project"
-            className="shrink-0 min-h-11 min-w-11 px-4 rounded-xl bg-white text-black text-[13px] font-medium"
+            className="shrink-0 min-h-11 min-w-11 px-4 rounded-xl bg-kxfg text-kxbg text-[13px] font-medium"
           >
             Share
           </button>

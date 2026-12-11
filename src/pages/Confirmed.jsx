@@ -45,7 +45,7 @@ export default function Confirmed() {
       <div className="flex flex-col items-center text-center">
         {status === 'checking' && (
           <>
-            <div className="w-12 h-12 rounded-full border-2 border-white/15 border-t-kxblue animate-spin mb-6" />
+            <div className="w-12 h-12 rounded-full border-2 border-kxfg/15 border-t-kxblue animate-spin mb-6" />
             <h1 className="font-display text-2xl font-semibold mb-2">Confirming your email…</h1>
             <p className="text-kxmist text-sm">This will only take a moment.</p>
           </>

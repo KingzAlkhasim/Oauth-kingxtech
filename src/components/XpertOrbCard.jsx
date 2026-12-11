@@ -21,13 +21,13 @@ export default function XpertOrbCard({ className = '' }) {
   };
 
   return (
-    <form onSubmit={go} data-talking={talking ? 'true' : 'false'} className={`xo-card relative overflow-hidden rounded-3xl border border-white/10 p-4 pb-5 ${className}`}>
+    <form onSubmit={go} data-talking={talking ? 'true' : 'false'} className={`xo-card relative overflow-hidden rounded-3xl border border-kxfg/10 p-4 pb-5 ${className}`}>
       <span className="xo-orb xo-orb-a" aria-hidden="true" />
       <span className="xo-orb xo-orb-b" aria-hidden="true" />
       <span className="xo-orb xo-orb-c" aria-hidden="true" />
-      <label htmlFor="xo-input" className="relative text-[13px] text-white/80 block mb-2.5">Ask K-XpertAI</label>
+      <label htmlFor="xo-input" className="relative text-[13px] text-kxfg/80 block mb-2.5">Ask K-XpertAI</label>
       <div className="xo-pill relative flex items-center gap-1 rounded-full bg-black/45 backdrop-blur-sm pl-1.5 pr-1.5 py-1.5">
-        <button type="button" onClick={() => navigate('/kxpert')} aria-label="Open K-XpertAI to attach files" className="w-10 h-10 shrink-0 grid place-items-center rounded-full text-white/80 hover:bg-white/10">
+        <button type="button" onClick={() => navigate('/kxpert')} aria-label="Open K-XpertAI to attach files" className="w-10 h-10 shrink-0 grid place-items-center rounded-full text-kxfg/80 hover:bg-kxfg/10">
           <Plus size={18} />
         </button>
         <input

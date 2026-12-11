@@ -5,7 +5,7 @@ export default function Stepper({ steps, current }) {
         <span
           key={i}
           className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
-            i < current ? 'bg-kx-gradient' : i === current ? 'bg-white/40' : 'bg-white/10'
+            i < current ? 'bg-kx-gradient' : i === current ? 'bg-kxfg/40' : 'bg-kxfg/10'
           }`}
         />
       ))}

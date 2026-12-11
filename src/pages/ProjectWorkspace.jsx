@@ -158,8 +158,8 @@ function TreeNode({ node, depth, selectedPath, onSelect, onDelete, onMove, colla
         return (
           <div key={child.path}>
             <div
-              className={`group flex items-center justify-between gap-1 px-2 py-1.5 rounded-lg text-[13px] cursor-pointer transition-colors duration-150 hover:bg-white/5 ${
-                selectedPath === child.path ? 'bg-white/8 text-white' : 'text-kxmist'
+              className={`group flex items-center justify-between gap-1 px-2 py-1.5 rounded-lg text-[13px] cursor-pointer transition-colors duration-150 hover:bg-kxfg/5 ${
+                selectedPath === child.path ? 'bg-kxfg/8 text-kxfg' : 'text-kxmist'
               }`}
               style={{ paddingLeft: `${depth * 14 + 8}px` }}
               onClick={() => (child.isFolder ? onToggleFolder(child.path) : onSelect(child.path))}
@@ -184,7 +184,7 @@ function TreeNode({ node, depth, selectedPath, onSelect, onDelete, onMove, colla
                   e.stopPropagation();
                   onMove(child.path, child.isFolder);
                 }}
-                className="opacity-40 md:opacity-0 md:group-hover:opacity-100 shrink-0 text-kxmist hover:text-white p-1 -m-1 mr-1"
+                className="opacity-40 md:opacity-0 md:group-hover:opacity-100 shrink-0 text-kxmist hover:text-kxfg p-1 -m-1 mr-1"
                 title={`Move ${child.isFolder ? 'folder' : 'file'}`}
                 aria-label={`Move ${child.name}`}
               >
@@ -327,8 +327,8 @@ function TerminalTab({ projectId, publishedUrl }) {
               <ExternalLink size={14} />
             </a>
           )}
-          <button type="button" onClick={syncRuntime} disabled={runtimeLoading} className="h-8 px-3 rounded-lg border border-white/10 text-[12.5px] text-white hover:bg-white/[0.05] disabled:opacity-50">{runtimeLoading ? 'Working…' : 'Sync'}</button>
-          <button type="button" onClick={startRuntime} disabled={runtimeLoading} className="h-8 px-3 rounded-lg bg-kx-gradient text-[12.5px] font-medium text-white disabled:opacity-50">Start</button>
+          <button type="button" onClick={syncRuntime} disabled={runtimeLoading} className="h-8 px-3 rounded-lg border border-kxfg/10 text-[12.5px] text-kxfg hover:bg-kxfg/[0.05] disabled:opacity-50">{runtimeLoading ? 'Working…' : 'Sync'}</button>
+          <button type="button" onClick={startRuntime} disabled={runtimeLoading} className="h-8 px-3 rounded-lg bg-kx-gradient text-[12.5px] font-medium text-kxon disabled:opacity-50">Start</button>
         </div>
       </div>
 
@@ -337,17 +337,17 @@ function TerminalTab({ projectId, publishedUrl }) {
           ● {runtime.framework} · {runtime.packageManager} ·{' '}
           {publishedUrl ? (
             <>
-              <a href={publishedUrl} target="_blank" rel="noreferrer" className="text-green-200 hover:text-white underline underline-offset-2">
+              <a href={publishedUrl} target="_blank" rel="noreferrer" className="text-green-200 hover:text-kxfg underline underline-offset-2">
                 {publishedUrl}
               </a>
               <span className="ml-2 inline-flex max-w-full items-center gap-1 text-[10px] text-kxmist/70">
-                · <a href={runtime.url} target="_blank" rel="noreferrer" className="truncate hover:text-white" title={runtime.url}>
+                · <a href={runtime.url} target="_blank" rel="noreferrer" className="truncate hover:text-kxfg" title={runtime.url}>
                   Live dev preview
                 </a>
               </span>
             </>
           ) : (
-            <a href={runtime.url} target="_blank" rel="noreferrer" className="hover:text-white underline underline-offset-2">
+            <a href={runtime.url} target="_blank" rel="noreferrer" className="hover:text-kxfg underline underline-offset-2">
               {runtime.url}
             </a>
           )}
@@ -359,10 +359,10 @@ function TerminalTab({ projectId, publishedUrl }) {
         </div>
       )}
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto bg-black/50 rounded-lg border border-white/10 p-3 font-mono text-[12.5px] space-y-1.5">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto bg-black/50 rounded-lg border border-kxfg/10 p-3 font-mono text-[12.5px] space-y-1.5">
         {lines.length === 0 && <p className="text-kxmist opacity-60">The isolated project terminal is ready.</p>}
         {lines.map((l, i) => (
-          <div key={i} className={l.type === 'cmd' ? 'text-white' : l.type === 'err' ? 'text-red-400' : 'text-green-400'}>
+          <div key={i} className={l.type === 'cmd' ? 'text-kxfg' : l.type === 'err' ? 'text-red-400' : 'text-green-400'}>
             {l.type === 'cmd' && <span className="text-kxpurple">$ </span>}
             <span className="whitespace-pre-wrap break-words">{l.text}</span>
           </div>
@@ -375,14 +375,14 @@ function TerminalTab({ projectId, publishedUrl }) {
           onChange={(e) => setInput(e.target.value)}
           placeholder={isRunning ? 'Running…' : 'npm run build'}
           disabled={isRunning || runtimeLoading}
-          className="flex-1 bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-[13px] font-mono text-kxmist outline-none focus:border-kxblue"
+          className="flex-1 bg-black/40 border border-kxfg/10 rounded-lg px-3 py-2 text-[13px] font-mono text-kxmist outline-none focus:border-kxblue"
         />
         <Button type="submit" disabled={isRunning || runtimeLoading || !input.trim()}>Run</Button>
       </form>
 
       <div className="flex items-center justify-between gap-3 mt-2 min-h-8">
         <details className="text-[11px] text-kxmist min-w-0">
-          <summary className="cursor-pointer select-none hover:text-white">Allowed commands</summary>
+          <summary className="cursor-pointer select-none hover:text-kxfg">Allowed commands</summary>
           <p className="mt-1 leading-relaxed">npm, pnpm, yarn, bun, node, npx, git, tsc, vite, ls, pwd, cat. Runs inside this project's isolated runtime.</p>
         </details>
         {githubLink ? (
@@ -429,10 +429,10 @@ function SettingsSheet({ title, onClose, children }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-end" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative w-full max-h-[92dvh] flex flex-col rounded-t-2xl border-t border-white/10 bg-kxsurface shadow-2xl">
-        <div className="flex items-center justify-between gap-3 px-4 h-14 border-b border-white/10 shrink-0">
+      <div className="relative w-full max-h-[92dvh] flex flex-col rounded-t-2xl border-t border-kxfg/10 bg-kxsurface shadow-2xl">
+        <div className="flex items-center justify-between gap-3 px-4 h-14 border-b border-kxfg/10 shrink-0">
           <h2 className="text-[15px] font-semibold truncate">{title}</h2>
-          <button ref={closeRef} type="button" onClick={onClose} aria-label={`Close ${title}`} className="min-w-11 min-h-11 -mr-2 flex items-center justify-center rounded-lg text-kxmist hover:text-white">
+          <button ref={closeRef} type="button" onClick={onClose} aria-label={`Close ${title}`} className="min-w-11 min-h-11 -mr-2 flex items-center justify-center rounded-lg text-kxmist hover:text-kxfg">
             <CloseIcon size={18} />
           </button>
         </div>
@@ -444,7 +444,7 @@ function SettingsSheet({ title, onClose, children }) {
 
 /** Pick a folder in the project (or the project root): used for "Upload to…" and "Move to…". */
 function FolderPickerSheet({ title, folders, disabled, onPick, onNewFolder, onClose }) {
-  const row = 'w-full min-h-12 flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-left text-[13.5px] active:bg-white/[0.06] disabled:opacity-40';
+  const row = 'w-full min-h-12 flex items-center gap-2.5 rounded-xl border border-kxfg/10 bg-kxfg/[0.02] px-3.5 py-2.5 text-left text-[13.5px] active:bg-kxfg/[0.06] disabled:opacity-40';
   return (
     <SettingsSheet title={title} onClose={onClose}>
       <button type="button" className={row} disabled={disabled('')} onClick={() => onPick('')}>
@@ -476,10 +476,10 @@ function SettingsSection({ icon: Icon, title, summary, children }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-full min-h-14 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-left active:bg-white/[0.06]"
+        className="w-full min-h-14 flex items-center gap-3 rounded-xl border border-kxfg/10 bg-kxfg/[0.02] px-3.5 py-2.5 text-left active:bg-kxfg/[0.06]"
         aria-haspopup="dialog"
       >
-        <span className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center shrink-0"><Icon size={16} className="text-kxpurple" /></span>
+        <span className="w-9 h-9 rounded-lg bg-kxfg/5 flex items-center justify-center shrink-0"><Icon size={16} className="text-kxpurple" /></span>
         <span className="min-w-0 flex-1">
           <span className="block text-[14px] font-medium truncate">{title}</span>
           {summary && <span className="block text-[11.5px] text-kxmist truncate">{summary}</span>}
@@ -517,14 +517,14 @@ function SiteViewsCard({ projectId }) {
           <h3 className="text-[14px] font-semibold">Visits</h3>
           <p className="text-[11.5px] text-kxmist mt-0.5 leading-relaxed">Page views of your published site.</p>
         </div>
-        <button type="button" onClick={load} disabled={loading} className="min-h-11 px-3 text-[12px] text-kxmist hover:text-white disabled:opacity-50">{loading ? 'Loading…' : 'Refresh'}</button>
+        <button type="button" onClick={load} disabled={loading} className="min-h-11 px-3 text-[12px] text-kxmist hover:text-kxfg disabled:opacity-50">{loading ? 'Loading…' : 'Refresh'}</button>
       </div>
       {error && <p className="text-[12.5px] text-red-400 mt-2">{error}</p>}
       {stats && (
         <>
           <div className="grid grid-cols-4 gap-2 mt-3 text-center">
             {[['Today', stats.today], ['7 days', stats.last7], ['30 days', stats.last30], ['All time', stats.total]].map(([label, n]) => (
-              <div key={label} className="rounded-lg border border-white/10 bg-white/[0.02] py-2 min-w-0">
+              <div key={label} className="rounded-lg border border-kxfg/10 bg-kxfg/[0.02] py-2 min-w-0">
                 <p className="font-display text-[17px] leading-tight break-words">{fmt(n)}</p>
                 <p className="text-[10.5px] text-kxmist">{label}</p>
               </div>
@@ -584,7 +584,7 @@ function RestorePointsCard({ projectId }) {
             A copy of your files is saved every time you publish. Go back to an earlier version if an edit or an AI change goes wrong.
           </p>
         </div>
-        <button type="button" onClick={saveNow} disabled={busy !== ''} className="shrink-0 min-h-11 px-3 text-[12px] rounded-lg border border-white/10 text-kxmist hover:text-white disabled:opacity-50">{busy === 'save' ? 'Saving…' : 'Save now'}</button>
+        <button type="button" onClick={saveNow} disabled={busy !== ''} className="shrink-0 min-h-11 px-3 text-[12px] rounded-lg border border-kxfg/10 text-kxmist hover:text-kxfg disabled:opacity-50">{busy === 'save' ? 'Saving…' : 'Save now'}</button>
       </div>
       {error && <p className="text-[12.5px] text-red-400 mt-2">{error}</p>}
       {notice && <p className="text-[12.5px] text-emerald-300 mt-2">{notice}</p>}
@@ -594,11 +594,11 @@ function RestorePointsCard({ projectId }) {
       )}
       <div className="flex flex-col gap-2 mt-3">
         {data?.snapshots.map((snap) => (
-          <div key={snap.id} className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
+          <div key={snap.id} className="rounded-lg border border-kxfg/10 bg-kxfg/[0.02] p-3">
             <p className="text-[13px] font-medium break-words">{snap.label}</p>
             <p className="text-[11.5px] text-kxmist">{new Date(snap.created_at).toLocaleString()} · {snap.file_count} file{snap.file_count === 1 ? '' : 's'} · {formatBytes(snap.bytes)}</p>
             <div className="flex gap-2 mt-2">
-              <button type="button" onClick={() => restore(snap)} disabled={busy !== ''} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-white/10 hover:border-white/30 disabled:opacity-50">{busy === `restore-${snap.id}` ? 'Restoring…' : 'Restore'}</button>
+              <button type="button" onClick={() => restore(snap)} disabled={busy !== ''} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-kxfg/10 hover:border-kxfg/30 disabled:opacity-50">{busy === `restore-${snap.id}` ? 'Restoring…' : 'Restore'}</button>
               <button type="button" onClick={() => remove(snap)} disabled={busy !== ''} className="min-h-11 px-3 text-[12.5px] rounded-lg text-kxmist hover:text-red-300 disabled:opacity-50">Delete</button>
             </div>
           </div>
@@ -759,14 +759,14 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
           </div>
           <label className="relative inline-flex items-center cursor-pointer shrink-0">
             <input type="checkbox" className="sr-only peer" checked={pwaEnabled} disabled={pwaLoading || pwaSaving} onChange={(e) => togglePwa(e.target.checked)} />
-            <span className="w-11 h-6 rounded-full bg-white/10 peer-checked:bg-kxpurple transition-colors after:content-[''] after:absolute after:top-1 after:left-1 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5" />
+            <span className="w-11 h-6 rounded-full bg-kxfg/10 peer-checked:bg-kxpurple transition-colors after:content-[''] after:absolute after:top-1 after:left-1 after:w-4 after:h-4 after:rounded-full after:bg-kxfg after:transition-transform peer-checked:after:translate-x-5" />
           </label>
         </div>
         <div className="mt-3 text-[11px] text-kxmist">
           {pwaLoading ? 'Loading PWA setting…' : pwaEnabled ? 'Enabled for this project.' : 'Disabled — the published site stays a normal website.'}
         </div>
 
-        <div className="my-4 border-t border-white/10" />
+        <div className="my-4 border-t border-kxfg/10" />
 
         <div className="flex flex-col gap-3 min-w-0">
           <div className="flex items-center gap-2 min-w-0">
@@ -776,8 +776,8 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
           <p className="text-[11.5px] text-kxmist leading-relaxed w-full min-w-0">Use a square PNG from 512×512 to 1024×1024, up to 1 MB.</p>
           {isPro ? (
             <div className="flex flex-wrap items-center gap-2 min-w-0">
-              {pwaIconUrl && <img src={pwaIconUrl} alt="Custom PWA icon preview" className="w-12 h-12 rounded-xl border border-white/10 object-cover bg-white shrink-0" />}
-              <button type="button" disabled={pwaIconBusy} onClick={() => pwaIconInputRef.current?.click()} className="text-[12px] px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-kxmist hover:text-white disabled:opacity-50">
+              {pwaIconUrl && <img src={pwaIconUrl} alt="Custom PWA icon preview" className="w-12 h-12 rounded-xl border border-kxfg/10 object-cover bg-kxfg shrink-0" />}
+              <button type="button" disabled={pwaIconBusy} onClick={() => pwaIconInputRef.current?.click()} className="text-[12px] px-2.5 py-1.5 rounded-lg bg-kxfg/5 border border-kxfg/10 text-kxmist hover:text-kxfg disabled:opacity-50">
                 {pwaIconBusy ? 'Uploading…' : 'Upload icon'}
               </button>
               {pwaIconUrl && <button type="button" disabled={pwaIconBusy} onClick={removeIcon} className="text-[12px] text-red-300 hover:text-red-200 disabled:opacity-50">Remove icon</button>}
@@ -788,7 +788,7 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
                 <Lock size={13} className="text-kxpurple shrink-0" />
                 <span className="min-w-0">Custom icon is a Pro feature</span>
               </div>
-              <a href="/billing" className="text-[12px] text-kxpurple hover:text-white underline underline-offset-2">Upgrade in Billing</a>
+              <a href="/billing" className="text-[12px] text-kxpurple hover:text-kxfg underline underline-offset-2">Upgrade in Billing</a>
             </div>
           )}
         </div>
@@ -808,14 +808,14 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
             <h3 className="text-[14px] font-semibold">Environment variables &amp; secrets</h3>
             <p className="text-[11.5px] text-kxmist mt-0.5">Private by default, hidden until you reveal them. Injected into this project's runtime.</p>
           </div>
-          <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-kxmist">Project only</span>
+          <span className="text-[10px] px-1.5 py-0.5 rounded bg-kxfg/5 text-kxmist">Project only</span>
         </div>
 
         <div className="flex items-start gap-2 text-[12px] text-kxmist leading-relaxed mb-3">
           <Info size={13} className="mt-0.5 shrink-0" />
           <p>
             Variables belong only to this project. Public variables are exposed to the published site through{' '}
-            <code className="text-white">window.KX_ENV</code>. Never mark a secret as public.
+            <code className="text-kxfg">window.KX_ENV</code>. Never mark a secret as public.
           </p>
         </div>
 
@@ -829,7 +829,7 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
           {vars === null && <SkeletonRows rows={2} label="Loading variables" />}
           {vars?.length === 0 && <p className="text-[13px] text-kxmist">No variables set for this project yet.</p>}
           {vars?.map((v) => (
-            <div key={v.id} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2.5">
+            <div key={v.id} className="flex items-center justify-between gap-3 rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-3 py-2.5">
               <div className="font-mono text-[13px] flex items-center gap-2 min-w-0">
                 <span className="text-kxblue truncate">{v.key}</span>
                 <span className="text-kxmist">=</span>
@@ -837,7 +837,7 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
                 {v.is_public && <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-sans shrink-0">Public</span>}
               </div>
               <div className="flex items-center gap-3 text-kxmist shrink-0">
-                <button onClick={() => setRevealed((r) => ({ ...r, [v.id]: !r[v.id] }))} className="text-[11.5px] hover:text-white">
+                <button onClick={() => setRevealed((r) => ({ ...r, [v.id]: !r[v.id] }))} className="text-[11.5px] hover:text-kxfg">
                   {revealed[v.id] ? 'Hide' : 'Reveal'}
                 </button>
                 <button onClick={() => remove(v.id)} className="hover:text-red-400" title="Delete variable"><Trash2 size={13} /></button>
@@ -889,7 +889,7 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
         </p>
 
         {isPro === false && (
-          <div className="flex items-start gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-3 text-[12.5px] text-kxmist">
+          <div className="flex items-start gap-2 rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-3.5 py-3 text-[12.5px] text-kxmist">
             <Lock size={13} className="shrink-0 mt-0.5" />
             <span>SecureCheck is available on the Pro plan. <a href="/billing" className="text-kxblue hover:underline">Upgrade to run it</a>.</span>
           </div>
@@ -908,11 +908,11 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
                 <p className="text-[11.5px] text-kxmist">
                   Reviewed {scResult.filesReviewed} file(s)
                 </p>
-                <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3.5">
+                <div className="rounded-lg border border-kxfg/10 bg-kxfg/[0.02] p-3.5">
                   <p className="text-[12px] font-semibold text-kxblue mb-2">Claude's review</p>
                   <pre className="text-[12px] whitespace-pre-wrap font-sans">{scResult.claude}</pre>
                 </div>
-                <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3.5">
+                <div className="rounded-lg border border-kxfg/10 bg-kxfg/[0.02] p-3.5">
                   <p className="text-[12px] font-semibold text-kxblue mb-2">Gemini's review</p>
                   <pre className="text-[12px] whitespace-pre-wrap font-sans">{scResult.gemini}</pre>
                 </div>
@@ -1570,7 +1570,7 @@ export default function ProjectWorkspace() {
       {/* Workspace bar: where the site stands, and the one action that matters (Publish) */}
       <div className="kx-ws-bar flex flex-wrap items-center gap-x-2 gap-y-1 mb-3">
         <h1 className="font-display text-[17px] sm:text-xl font-semibold min-w-0 flex-1">Workspace</h1>
-        <button type="button" onClick={askAi} className="hidden md:flex items-center gap-1.5 min-h-11 px-3 rounded-xl border border-white/10 text-[13px] text-kxmist hover:text-white hover:border-white/25">
+        <button type="button" onClick={askAi} className="hidden md:flex items-center gap-1.5 min-h-11 px-3 rounded-xl border border-kxfg/10 text-[13px] text-kxmist hover:text-kxfg hover:border-kxfg/25">
           <Sparkles size={14} className="text-kxpurple" /> Ask K-XpertAI
         </button>
         <button
@@ -1579,8 +1579,8 @@ export default function ProjectWorkspace() {
           disabled={isPublishing}
           className={`flex items-center gap-1.5 min-h-11 px-4 rounded-xl text-[13.5px] font-medium shrink-0 disabled:opacity-60 transition-colors ${
             publishedUrl && !hasUnpublishedChanges
-              ? 'border border-white/15 text-kxmist hover:text-white'
-              : 'bg-kx-gradient text-white shadow-lg shadow-kxpurple/20 hover:brightness-110'
+              ? 'border border-kxfg/15 text-kxmist hover:text-kxon'
+              : 'bg-kx-gradient text-kxon shadow-lg shadow-kxpurple/20 hover:brightness-110'
           }`}
         >
           <Rocket size={15} />
@@ -1591,22 +1591,22 @@ export default function ProjectWorkspace() {
               : 'Publish'}
         </button>
         <div className="relative shrink-0">
-          <button type="button" onClick={() => setBarMenu((v) => !v)} aria-label="More workspace actions" aria-expanded={barMenu} aria-haspopup="menu" className="min-h-11 min-w-11 grid place-items-center rounded-xl border border-white/10 text-kxmist hover:text-white">
+          <button type="button" onClick={() => setBarMenu((v) => !v)} aria-label="More workspace actions" aria-expanded={barMenu} aria-haspopup="menu" className="min-h-11 min-w-11 grid place-items-center rounded-xl border border-kxfg/10 text-kxmist hover:text-kxfg">
             <MoreHorizontal size={18} />
           </button>
           {barMenu && (
             <>
               <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 cursor-default" onClick={() => setBarMenu(false)} />
-              <div role="menu" className="absolute right-0 top-12 z-50 w-48 rounded-xl border border-white/10 bg-kxsurface p-1.5 shadow-xl shadow-black/40">
-                <button role="menuitem" type="button" onClick={() => { setBarMenu(false); copyLink(); }} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-white hover:bg-white/[0.05]">
+              <div role="menu" className="absolute right-0 top-12 z-50 w-48 rounded-xl border border-kxfg/10 bg-kxsurface p-1.5 shadow-xl shadow-black/40">
+                <button role="menuitem" type="button" onClick={() => { setBarMenu(false); copyLink(); }} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-kxfg hover:bg-kxfg/[0.05]">
                   <Copy size={14} /> {copied ? 'Copied' : 'Copy link'}
                 </button>
                 {publishedUrl && (
-                  <a role="menuitem" href={publishedUrl} target="_blank" rel="noreferrer" onClick={() => setBarMenu(false)} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-white hover:bg-white/[0.05]">
+                  <a role="menuitem" href={publishedUrl} target="_blank" rel="noreferrer" onClick={() => setBarMenu(false)} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-kxfg hover:bg-kxfg/[0.05]">
                     <ExternalLink size={14} /> Open live site
                   </a>
                 )}
-                <button role="menuitem" type="button" onClick={() => { setBarMenu(false); refreshFiles(); }} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-white hover:bg-white/[0.05]">
+                <button role="menuitem" type="button" onClick={() => { setBarMenu(false); refreshFiles(); }} className="w-full flex items-center gap-2.5 min-h-11 px-3 rounded-lg text-[13px] text-kxmist hover:text-kxfg hover:bg-kxfg/[0.05]">
                   <RefreshCw size={14} className={isLoadingFiles ? 'animate-spin' : ''} /> Refresh files
                 </button>
               </div>
@@ -1624,7 +1624,7 @@ export default function ProjectWorkspace() {
 
       {isPublishing && (
         <Card className="p-3 mb-4 rounded-xl border border-kxpurple/30 bg-kxpurple/10 text-[13px]" role="status">
-          <p className="flex items-center gap-2 text-white"><Loader2 size={14} className="animate-spin shrink-0" /> Building and publishing your site ({publishSeconds}s)</p>
+          <p className="flex items-center gap-2 text-kxfg"><Loader2 size={14} className="animate-spin shrink-0" /> Building and publishing your site ({publishSeconds}s)</p>
           <p className="text-kxmist mt-1">Keep this page open. The first publish of a project with packages can take a few minutes.</p>
         </Card>
       )}
@@ -1635,7 +1635,7 @@ export default function ProjectWorkspace() {
               <p className="text-emerald-200 font-medium">Published. Your site is live.</p>
               <a href={publishNotice.url} target="_blank" rel="noreferrer" className="text-kxblue underline break-all">{publishNotice.url}</a>
             </div>
-            <button type="button" onClick={() => setPublishNotice(null)} aria-label="Dismiss" className="min-h-11 min-w-11 -mt-2 -mr-2 text-kxmist hover:text-white">✕</button>
+            <button type="button" onClick={() => setPublishNotice(null)} aria-label="Dismiss" className="min-h-11 min-w-11 -mt-2 -mr-2 text-kxmist hover:text-kxfg">✕</button>
           </div>
         </Card>
       )}
@@ -1646,7 +1646,7 @@ export default function ProjectWorkspace() {
               <p className="text-red-200 font-medium">{publishNotice.title}</p>
               <p className="text-red-200/80 mt-1">{publishNotice.hint}</p>
             </div>
-            <button type="button" onClick={() => setPublishNotice(null)} aria-label="Dismiss" className="min-h-11 min-w-11 -mt-2 -mr-2 text-red-200/70 hover:text-white">✕</button>
+            <button type="button" onClick={() => setPublishNotice(null)} aria-label="Dismiss" className="min-h-11 min-w-11 -mt-2 -mr-2 text-red-200/70 hover:text-kxfg">✕</button>
           </div>
           {publishNotice.details && (
             <details className="mt-2">
@@ -1654,7 +1654,7 @@ export default function ProjectWorkspace() {
               <pre className="mt-1 whitespace-pre-wrap break-words text-[12px] text-red-200/80 font-mono">{publishNotice.details}</pre>
             </details>
           )}
-          <button type="button" onClick={publish} className="mt-3 min-h-11 px-3 rounded-lg border border-red-300/30 text-red-100 hover:text-white">Try again</button>
+          <button type="button" onClick={publish} className="mt-3 min-h-11 px-3 rounded-lg border border-red-300/30 text-red-100 hover:text-kxfg">Try again</button>
         </Card>
       )}
       {error && (
@@ -1703,25 +1703,25 @@ export default function ProjectWorkspace() {
           <div className="flex items-center justify-between mb-2 px-1 shrink-0">
             <span className="text-[11px] font-mono uppercase tracking-wider text-kxmist">Files</span>
             <div className="flex items-center gap-2.5">
-              <button onClick={newFile} title="New file" className="text-kxmist hover:text-white p-0.5">
+              <button onClick={newFile} title="New file" className="text-kxmist hover:text-kxfg p-0.5">
                 <FilePlus size={14} />
               </button>
-              <button onClick={newFolder} title="New folder" className="text-kxmist hover:text-white p-0.5">
+              <button onClick={newFolder} title="New folder" className="text-kxmist hover:text-kxfg p-0.5">
                 <FolderPlus size={14} />
               </button>
-              <button onClick={() => uploadInputRef.current?.click()} disabled={isImporting} title="Upload images and files into a folder (max 5 MB each)" className="text-kxmist hover:text-white disabled:opacity-50 p-0.5">
+              <button onClick={() => uploadInputRef.current?.click()} disabled={isImporting} title="Upload images and files into a folder (max 5 MB each)" className="text-kxmist hover:text-kxfg disabled:opacity-50 p-0.5">
                 <Upload size={14} />
               </button>
-              <button onClick={importFromGithub} disabled={isImporting} title="Import from GitHub repo" className="text-kxmist hover:text-white disabled:opacity-50 p-0.5">
+              <button onClick={importFromGithub} disabled={isImporting} title="Import from GitHub repo" className="text-kxmist hover:text-kxfg disabled:opacity-50 p-0.5">
                 <Github size={14} />
               </button>
-              <button onClick={importLocalFolder} disabled={isImporting} title="Import local folder" className="text-kxmist hover:text-white disabled:opacity-50 p-0.5">
+              <button onClick={importLocalFolder} disabled={isImporting} title="Import local folder" className="text-kxmist hover:text-kxfg disabled:opacity-50 p-0.5">
                 <FolderInput size={14} />
               </button>
               <button
                 onClick={() => setMobileView('workspace')}
                 title="Back to editor"
-                className="md:hidden text-kxmist hover:text-white p-0.5"
+                className="md:hidden text-kxmist hover:text-kxfg p-0.5"
               >
                 <PanelLeftClose size={14} />
               </button>
@@ -1735,7 +1735,7 @@ export default function ProjectWorkspace() {
                 {importStatus?.total > 0 && <span className="shrink-0 text-kxmist">{importStatus.done}/{importStatus.total}</span>}
               </p>
               {importStatus?.total > 0 && (
-                <div className="mt-1.5 h-1 rounded-full bg-white/10 overflow-hidden">
+                <div className="mt-1.5 h-1 rounded-full bg-kxfg/10 overflow-hidden">
                   <div className="h-full bg-kxpurple transition-all duration-200" style={{ width: `${Math.round((importStatus.done / importStatus.total) * 100)}%` }} />
                 </div>
               )}
@@ -1762,29 +1762,29 @@ export default function ProjectWorkspace() {
 
         {/* Editor / Preview / Terminal / Settings — full panel on mobile, main pane on desktop */}
         <Card className={`kx-ws-editor ${mobileView === 'workspace' ? 'flex' : 'hidden'} md:flex rounded-[20px] p-3 md:p-4 flex-col min-h-0 min-w-0 shadow-lg shadow-black/10 ${isFullscreen ? 'flex-1 md:h-full' : 'h-full'}`}>
-          <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2 gap-2 shrink-0">
+          <div className="flex items-center justify-between mb-3 border-b border-kxfg/10 pb-2 gap-2 shrink-0">
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
               <button
                 onClick={() => setTab('editor')}
-                className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'editor' ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white'}`}
+                className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'editor' ? 'bg-kxfg/8 text-kxfg' : 'text-kxmist hover:text-kxfg'}`}
               >
                 <Code2 size={13} /> Editor
               </button>
               <button
                 onClick={openProjectPreview} disabled={previewLoading}
-                className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'preview' ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white'}`}
+                className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'preview' ? 'bg-kxfg/8 text-kxfg' : 'text-kxmist hover:text-kxfg'}`}
               >
                 <Eye size={13} /> {previewLoading ? 'Starting…' : 'Preview'}
               </button>
               <button
                 onClick={() => setTab('terminal')} aria-label="Terminal"
-                className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'terminal' ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white'}`}
+                className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'terminal' ? 'bg-kxfg/8 text-kxfg' : 'text-kxmist hover:text-kxfg'}`}
               >
                 <TerminalSquare size={13} /> <span className="hidden sm:inline">Terminal</span>
               </button>
               <button
                 onClick={() => setTab('settings')} aria-label="Site settings"
-                className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'settings' ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white'}`}
+                className={`flex items-center gap-1.5 text-[12.5px] px-2.5 py-1.5 rounded-md transition-colors duration-150 shrink-0 whitespace-nowrap ${tab === 'settings' ? 'bg-kxfg/8 text-kxfg' : 'text-kxmist hover:text-kxfg'}`}
               >
                 <SlidersHorizontal size={13} /> <span className="hidden sm:inline">Settings</span>
               </button>
@@ -1792,7 +1792,7 @@ export default function ProjectWorkspace() {
             <button
               onClick={() => setIsFullscreen((f) => !f)}
               title={isFullscreen ? 'Exit full screen' : 'Full screen'}
-              className="text-kxmist hover:text-white shrink-0"
+              className="text-kxmist hover:text-kxfg shrink-0"
             >
               {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
             </button>
@@ -1803,7 +1803,7 @@ export default function ProjectWorkspace() {
               key={previewKey}
               src={previewSrc}
               title="Project preview"
-              className="flex-1 w-full rounded-lg border border-white/10 bg-white"
+              className="flex-1 w-full rounded-lg border border-kxfg/10 bg-kxfg"
             />
           )}
 
@@ -1826,7 +1826,7 @@ export default function ProjectWorkspace() {
                       onClick={toggleFollowAi}
                       aria-pressed={followAi}
                       title="When on, the editor opens each file K-XpertAI writes and shows the code as it is typed"
-                      className={`min-h-9 px-2.5 rounded-lg border text-[12px] ${followAi ? 'border-kxpurple/40 text-kxpurple bg-kxpurple/10' : 'border-white/10 text-kxmist'}`}
+                      className={`min-h-9 px-2.5 rounded-lg border text-[12px] ${followAi ? 'border-kxpurple/40 text-kxpurple bg-kxpurple/10' : 'border-kxfg/10 text-kxmist'}`}
                     >
                       Follow AI: {followAi ? 'on' : 'off'}
                     </button>
@@ -1843,15 +1843,15 @@ export default function ProjectWorkspace() {
                 <p className="text-[12.5px] text-amber-300 mb-2">Restored your unsaved edits from this device. Press Save to keep them.</p>
               )}
               {selectedIsImage ? (
-                <div className="flex-1 min-h-0 overflow-auto rounded-lg border border-white/10 bg-black/10 p-4 flex flex-col items-center justify-center gap-3">
+                <div className="flex-1 min-h-0 overflow-auto rounded-lg border border-kxfg/10 bg-black/10 p-4 flex flex-col items-center justify-center gap-3">
                   <img src={selectedImageSrc} alt={selectedPath.split('/').pop()} className="max-w-full max-h-full object-contain" />
                   <div className="text-[12px] text-kxmist">{selectedPath.split('/').pop()} · {mimeForPath(selectedPath)} · {formatFileSize(selectedSize)}</div>
                   {selectedIsBinary && <Button onClick={downloadSelectedBinary} variant="ghost">Download image</Button>}
                 </div>
               ) : selectedIsBinary ? (
-                <div className="flex-1 min-h-0 rounded-lg border border-white/10 p-5 flex flex-col items-center justify-center gap-3 text-center">
+                <div className="flex-1 min-h-0 rounded-lg border border-kxfg/10 p-5 flex flex-col items-center justify-center gap-3 text-center">
                   <FileImage size={30} className="text-kxpurple" />
-                  <p className="text-sm text-white">Binary file, {formatFileSize(selectedSize)}</p>
+                  <p className="text-sm text-kxfg">Binary file, {formatFileSize(selectedSize)}</p>
                   <p className="text-xs text-kxmist">{selectedPath.split('/').pop()} · {mimeForPath(selectedPath)}</p>
                   <div className="flex gap-2">
                     <Button onClick={downloadSelectedBinary} className="flex items-center gap-1.5"><Download size={14} /> Download</Button>
@@ -1859,17 +1859,17 @@ export default function ProjectWorkspace() {
                   </div>
                 </div>
               ) : (
-                <div className="flex-1 min-h-0 overflow-hidden rounded-lg border border-white/10">
+                <div className="flex-1 min-h-0 overflow-hidden rounded-lg border border-kxfg/10">
                   <CodeMirror value={content} height="100%" theme={vscodeDark} readOnly={aiTyping} onCreateEditor={(view) => { editorViewRef.current = view; }} extensions={languageForPath(selectedPath) ? [languageForPath(selectedPath)] : []} onChange={(value) => { if (aiTypingRef.current) return; setContent(value); setDirty(true); }} basicSetup={{ foldGutter: true, highlightActiveLine: true }} style={{ height: '100%', fontSize: '13px' }} />
                 </div>
               )}
             </>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center px-6">
-              <p className="text-[14px] text-white">Pick a file to edit, or ask K-XpertAI to build something.</p>
+              <p className="text-[14px] text-kxfg">Pick a file to edit, or ask K-XpertAI to build something.</p>
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <button type="button" onClick={() => setMobileView('files')} className="md:hidden flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-white/15 text-[13px] text-kxmist hover:text-white"><FolderTree size={14} /> Open files</button>
-                <button type="button" onClick={askAi} className="flex items-center gap-1.5 min-h-11 px-4 rounded-xl bg-kx-gradient text-[13px] font-medium text-white"><Sparkles size={14} /> Ask K-XpertAI</button>
+                <button type="button" onClick={() => setMobileView('files')} className="md:hidden flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-kxfg/15 text-[13px] text-kxmist hover:text-kxfg"><FolderTree size={14} /> Open files</button>
+                <button type="button" onClick={askAi} className="flex items-center gap-1.5 min-h-11 px-4 rounded-xl bg-kx-gradient text-[13px] font-medium text-kxon"><Sparkles size={14} /> Ask K-XpertAI</button>
               </div>
             </div>
           ))}
@@ -1877,14 +1877,14 @@ export default function ProjectWorkspace() {
       </div>
 
       {/* Phone: thumb-reach navigation between the four things you do here */}
-      <nav aria-label="Workspace" className="kx-ws-nav md:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-4 border-t border-white/10 bg-kxsurface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
+      <nav aria-label="Workspace" className="kx-ws-nav md:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-4 border-t border-kxfg/10 bg-kxsurface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
         {[
           { id: 'files', label: 'Files', icon: FolderTree, active: mobileView === 'files', run: () => { setTab('editor'); setMobileView('files'); } },
           { id: 'code', label: 'Code', icon: Code2, active: mobileView === 'workspace' && tab !== 'preview', run: () => { setTab('editor'); setMobileView('workspace'); } },
           { id: 'preview', label: 'Preview', icon: Eye, active: mobileView === 'workspace' && tab === 'preview', run: () => { setMobileView('workspace'); openProjectPreview(); } },
           { id: 'ai', label: 'Ask AI', icon: Sparkles, active: false, run: askAi },
         ].map(({ id, label, icon: Icon, active, run }) => (
-          <button key={id} type="button" onClick={run} aria-current={active ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-0.5 min-h-14 text-[11.5px] ${active ? 'text-white' : 'text-kxmist'}`}>
+          <button key={id} type="button" onClick={run} aria-current={active ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-0.5 min-h-14 text-[11.5px] ${active ? 'text-kxfg' : 'text-kxmist'}`}>
             <Icon size={18} className={active ? 'text-kxblue' : id === 'ai' ? 'text-kxpurple' : ''} />
             {label}
           </button>

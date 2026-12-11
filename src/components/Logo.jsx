@@ -18,7 +18,7 @@ export default function Logo({ size = 32, withWordmark = true, className = '' })
         <circle cx="20.5" cy="15.5" r="1.2" fill="#09090B" stroke="url(#kxLogoGrad)" strokeWidth="1.1" />
       </svg>
       {withWordmark && (
-        <span className="font-display font-semibold text-[17px] tracking-tight text-white">
+        <span className="font-display font-semibold text-[17px] tracking-tight text-kxfg">
           Kingx<span className="text-gradient">Tech</span>
         </span>
       )}

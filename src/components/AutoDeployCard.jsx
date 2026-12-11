@@ -30,9 +30,9 @@ export default function AutoDeployCard({ enabled, onToggle, state, busy }) {
           aria-label="Auto deploy"
           disabled={busy}
           onClick={onToggle}
-          className={`relative shrink-0 w-12 h-7 rounded-full border transition-colors disabled:opacity-50 ${enabled ? 'bg-kxblue border-kxblue' : 'bg-white/10 border-white/10'}`}
+          className={`relative shrink-0 w-12 h-7 rounded-full border transition-colors disabled:opacity-50 ${enabled ? 'bg-kxblue border-kxblue' : 'bg-kxfg/10 border-kxfg/10'}`}
         >
-          <span className={`absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white transition-transform ${enabled ? 'translate-x-5' : ''}`} />
+          <span className={`absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-kxfg transition-transform ${enabled ? 'translate-x-5' : ''}`} />
         </button>
       </div>
     </Card>

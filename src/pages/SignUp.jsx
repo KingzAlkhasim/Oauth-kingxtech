@@ -27,7 +27,7 @@ function RadioGrid({ options, value, onChange, columns = 2 }) {
           type="button"
           onClick={() => onChange(opt)}
           className={`text-left text-[13.5px] px-3.5 py-2.5 rounded-lg border transition-colors ${
-            value === opt ? 'border-kxblue bg-kxblue/10 text-white' : 'border-white/12 bg-white/[0.02] text-kxmist hover:border-white/25'
+            value === opt ? 'border-kxblue bg-kxblue/10 text-kxfg' : 'border-kxfg/12 bg-kxfg/[0.02] text-kxmist hover:border-kxfg/25'
           }`}
         >
           {opt}
@@ -48,7 +48,7 @@ function ChipMultiSelect({ options, values, onToggle }) {
             type="button"
             onClick={() => onToggle(opt)}
             className={`text-[13px] px-3 py-1.5 rounded-full border transition-colors ${
-              active ? 'border-kxpurple bg-kxpurple/15 text-white' : 'border-white/12 bg-white/[0.02] text-kxmist hover:border-white/25'
+              active ? 'border-kxpurple bg-kxpurple/15 text-kxfg' : 'border-kxfg/12 bg-kxfg/[0.02] text-kxmist hover:border-kxfg/25'
             }`}
           >
             {opt}
@@ -152,7 +152,7 @@ export default function SignUp() {
           <Divider label="or" />
         </>
       ) : (
-        <button onClick={back} className="inline-flex items-center gap-1.5 text-[13px] text-kxmist hover:text-white mb-5">
+        <button onClick={back} className="inline-flex items-center gap-1.5 text-[13px] text-kxmist hover:text-kxfg mb-5">
           <ArrowLeft size={14} /> Back
         </button>
       )}
@@ -253,7 +253,7 @@ export default function SignUp() {
               ['Company', form.company || '—'],
               ['GitHub', form.github || '—'],
             ].map(([k, v]) => (
-              <div key={k} className="flex items-start justify-between gap-4 py-2.5 border-b border-white/8 text-sm">
+              <div key={k} className="flex items-start justify-between gap-4 py-2.5 border-b border-kxfg/8 text-sm">
                 <span className="text-kxmist">{k}</span>
                 <span className="text-right max-w-[60%]">{v}</span>
               </div>
@@ -291,7 +291,7 @@ export default function SignUp() {
 
       {(step === 0 || error.includes('already registered')) && (
         <p className="text-center text-sm text-kxmist mt-7">
-          Already have an account? <Link to={redirectTarget ? `/login?redirect=${encodeURIComponent(redirectTarget)}` : '/login'} className="text-white hover:underline">Sign in</Link>
+          Already have an account? <Link to={redirectTarget ? `/login?redirect=${encodeURIComponent(redirectTarget)}` : '/login'} className="text-kxfg hover:underline">Sign in</Link>
         </p>
       )}
     </AuthLayout>

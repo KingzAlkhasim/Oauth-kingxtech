@@ -51,10 +51,10 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
 
       <button
         onClick={() => { setMobileOpen(false); window.dispatchEvent(new Event('kx:open-command-palette')); }}
-        className="mx-3 mb-3 flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2.5 text-[13px] text-kxmist hover:border-white/20 hover:text-white transition-colors"
+        className="mx-3 mb-3 flex items-center gap-2.5 rounded-xl border border-kxfg/10 bg-kxfg/[0.02] px-3 py-2.5 text-[13px] text-kxmist hover:border-kxfg/20 hover:text-kxfg transition-colors"
       >
         <Search size={14} /> Quick jump
-        <kbd className="ml-auto text-[10px] font-mono border border-white/10 rounded px-1.5 py-0.5">⌘K</kbd>
+        <kbd className="ml-auto text-[10px] font-mono border border-kxfg/10 rounded px-1.5 py-0.5">⌘K</kbd>
       </button>
 
       <nav className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-1 px-3">
@@ -66,7 +66,7 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
               to={to}
               onClick={() => setMobileOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] transition-colors ${
-                active ? 'bg-white/10 text-white' : 'text-kxmist hover:text-white hover:bg-white/[0.03]'
+                active ? 'bg-kxfg/10 text-kxfg' : 'text-kxmist hover:text-kxfg hover:bg-kxfg/[0.03]'
               }`}
             >
               <Icon size={16} className={active ? 'text-kxblue' : ''} />
@@ -76,7 +76,7 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
         })}
       </nav>
 
-      <div className="px-3 pb-4 pt-3 border-t border-white/10 mt-3 shrink-0">
+      <div className="px-3 pb-4 pt-3 border-t border-kxfg/10 mt-3 shrink-0">
         <div className="flex items-center gap-3 px-2 py-2">
           <span className="w-8 h-8 rounded-full bg-kx-gradient flex items-center justify-center text-[11px] font-semibold shrink-0">
             {initials(user)}
@@ -88,7 +88,7 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
         </div>
         <button
           onClick={signOut}
-          className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] text-kxmist hover:text-white hover:bg-white/[0.03] transition-colors mt-1"
+          className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] text-kxmist hover:text-kxfg hover:bg-kxfg/[0.03] transition-colors mt-1"
         >
           <LogOut size={15} /> Sign out
         </button>
@@ -97,7 +97,7 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
   );
 
   return (
-    <div className="min-h-screen bg-kxbg text-white lg:flex">
+    <div className="min-h-screen bg-kxbg text-kxfg lg:flex">
       <CommandPalette />
 
       {/* Mobile top bar: no permanent rule, the divider only appears once the page scrolls under it */}
@@ -107,14 +107,14 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
         <button
           onClick={() => window.dispatchEvent(new Event('kx:open-command-palette'))}
           aria-label="Quick jump"
-          className="w-10 h-10 flex items-center justify-center rounded-full text-kxmist hover:text-white hover:bg-white/[0.06]"
+          className="w-10 h-10 flex items-center justify-center rounded-full text-kxmist hover:text-kxfg hover:bg-kxfg/[0.06]"
         >
           <Search size={17} />
         </button>
         <button
           onClick={() => setMobileOpen(true)}
           aria-label="Open menu"
-          className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white hover:bg-white/[0.06] shrink-0"
+          className="w-10 h-10 rounded-xl border border-kxfg/10 flex items-center justify-center text-kxfg hover:bg-kxfg/[0.06] shrink-0"
         >
           <Menu size={18} />
         </button>
@@ -124,8 +124,8 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-30 flex">
           <div className="absolute inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
-          <div className="relative w-72 max-w-[85vw] bg-kxsurface border-r border-white/10 h-[100dvh]">
-            <button onClick={() => setMobileOpen(false)} className="absolute top-4 right-4 text-kxmist hover:text-white">
+          <div className="relative w-72 max-w-[85vw] bg-kxsurface border-r border-kxfg/10 h-[100dvh]">
+            <button onClick={() => setMobileOpen(false)} className="absolute top-4 right-4 text-kxmist hover:text-kxfg">
               <X size={18} />
             </button>
             {SidebarContent}
@@ -135,7 +135,7 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
 
       {/* Desktop sidebar — floating rounded panel */}
       <aside className="hidden lg:block w-64 shrink-0 p-4">
-        <div className="h-[calc(100vh-2rem)] rounded-[20px] border border-white/10 bg-white/[0.015] sticky top-4">
+        <div className="h-[calc(100vh-2rem)] rounded-[20px] border border-kxfg/10 bg-kxfg/[0.015] sticky top-4">
           {SidebarContent}
         </div>
       </aside>

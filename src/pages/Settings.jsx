@@ -32,10 +32,10 @@ export default function Settings() {
       <h1 className="font-display text-2xl font-semibold mb-2">Account</h1>
       <p className="text-kxmist text-sm mb-6">Manage your profile, sign-in security, sessions, and account activity.</p>
       <div className="grid md:grid-cols-[220px_minmax(0,1fr)] gap-5 sm:gap-8 min-w-0">
-        <nav className="grid grid-cols-5 md:flex md:flex-col gap-1 rounded-[20px] border border-white/8 bg-white/[0.015] p-2 h-fit min-w-0">
+        <nav className="grid grid-cols-5 md:flex md:flex-col gap-1 rounded-[20px] border border-kxfg/8 bg-kxfg/[0.015] p-2 h-fit min-w-0">
           {TABS.map(({ id, label, icon: Icon }) => (
             <Link key={id} to={`/account/${id}`} className={`flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-2.5 min-h-12 px-1 md:px-3.5 py-2 md:py-2.5 rounded-2xl text-[11px] md:text-[13.5px] md:whitespace-nowrap text-center md:text-left transition-colors ${
-              tab === id ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white hover:bg-white/[0.03]'
+              tab === id ? 'bg-kxfg/8 text-kxfg' : 'text-kxmist hover:text-kxfg hover:bg-kxfg/[0.03]'
             }`}>
               <Icon size={15} /> {label}
             </Link>
@@ -192,9 +192,9 @@ function ProfileTab() {
               {initials(user)}
             </span>
           )}
-          <label className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold text-sm px-5 py-2.5 border border-white/15 text-white cursor-pointer hover:border-white/35 hover:bg-white/5 transition-colors ${avatarUploading ? 'opacity-60 pointer-events-none' : ''}`}>
+          <label className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold text-sm px-5 py-2.5 border border-kxfg/15 text-kxfg cursor-pointer hover:border-kxfg/35 hover:bg-kxfg/5 transition-colors ${avatarUploading ? 'opacity-60 pointer-events-none' : ''}`}>
             <input type="file" accept="image/*" className="hidden" onChange={uploadAvatar} disabled={avatarUploading} />
-            {avatarUploading && <span className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />}
+            {avatarUploading && <span className="w-3.5 h-3.5 rounded-full border-2 border-kxfg/30 border-t-white animate-spin" />}
             {avatarUploading ? 'Uploading…' : 'Upload new'}
           </label>
         </div>
@@ -274,12 +274,12 @@ function DeleteAccountSection() {
           <Button variant="ghost" className="mt-4" onClick={() => setOpen(true)}>Delete my account</Button>
         ) : (
           <div className="mt-4">
-            <label className="block text-[12.5px] text-kxmist mb-1.5" htmlFor="del-confirm">Type <b className="text-white">{email}</b> to confirm</label>
+            <label className="block text-[12.5px] text-kxmist mb-1.5" htmlFor="del-confirm">Type <b className="text-kxfg">{email}</b> to confirm</label>
             <Input id="del-confirm" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="none" />
             {error && <p className="text-[12.5px] text-red-400 mt-2 break-words">{error}</p>}
             <div className="flex flex-wrap gap-2 mt-3">
               <Button variant="ghost" onClick={() => { setOpen(false); setTyped(''); setError(''); }} disabled={busy}>Keep my account</Button>
-              <button type="button" onClick={remove} disabled={!ok || busy} className="min-h-11 px-4 rounded-xl text-[13.5px] font-medium bg-red-500/90 hover:bg-red-500 text-white disabled:opacity-40 disabled:cursor-not-allowed">
+              <button type="button" onClick={remove} disabled={!ok || busy} className="min-h-11 px-4 rounded-xl text-[13.5px] font-medium bg-red-500/90 hover:bg-red-500 text-kxon disabled:opacity-40 disabled:cursor-not-allowed">
                 {busy ? 'Deleting…' : 'Delete everything'}
               </button>
             </div>
@@ -406,7 +406,7 @@ function MfaSection() {
       {status === 'checking' && <p className="text-sm text-kxmist">Checking status…</p>}
 
       {status === 'disabled' && (
-        <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5">
+        <div className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5">
           <div>
             <p className="text-sm font-medium">Authenticator app</p>
             <p className="text-[12.5px] text-kxmist">Disabled</p>
@@ -418,7 +418,7 @@ function MfaSection() {
       {status === 'enrolling' && (
         <div className="flex flex-col gap-4">
           <p className="text-[13px] text-kxmist">Scan this with your authenticator app, or enter the secret manually:</p>
-          {qr && <img src={qr} alt="TOTP QR code" className="w-40 h-40 rounded-lg bg-white p-2" />}
+          {qr && <img src={qr} alt="TOTP QR code" className="w-40 h-40 rounded-lg bg-kxfg p-2" />}
           <p className="text-[12px] font-mono text-kxmist break-all">{secret}</p>
           <Input label="Enter the 6-digit code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} />
           <Button variant="primary" onClick={confirmEnroll} loading={busy} disabled={code.length < 6} className="self-start">
@@ -428,7 +428,7 @@ function MfaSection() {
       )}
 
       {status === 'enabled' && (
-        <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5">
+        <div className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5">
           <div>
             <p className="text-sm font-medium">Authenticator app</p>
             <p className="text-[12.5px] text-emerald-300">Enabled</p>
@@ -468,7 +468,7 @@ function SessionsTab() {
     <Section title="Active sessions" desc="Supabase's client SDK can end sessions, but can't list other devices individually — that needs a backend to track logins.">
       <Notice error={error} notice={notice} />
       <div className="flex flex-col gap-2.5 mb-5">
-        <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5">
+        <div className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5">
           <div className="flex items-center gap-3">
             <Laptop size={18} className="text-kxmist" />
             <div>
@@ -523,12 +523,12 @@ function ConnectedAppsTab() {
       <Section title="Connect Claude or ChatGPT" desc="Let an AI app read and edit your project files, the way other developer tools connect. You approve it once and can remove it any time.">
         <p className="text-[13px] text-kxmist mb-2">Paste this address when the app asks for a connector or MCP server URL:</p>
         <div className="flex items-center gap-2 mb-4">
-          <code className="flex-1 min-w-0 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2.5 text-[12.5px] break-all">{url}</code>
+          <code className="flex-1 min-w-0 rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-3 py-2.5 text-[12.5px] break-all">{url}</code>
           <Button variant="subtle" onClick={copy}>{copied ? 'Copied' : 'Copy'}</Button>
         </div>
         <ul className="text-[13px] text-kxmist flex flex-col gap-1.5 mb-4 list-disc pl-5">
-          <li><span className="text-white">Claude:</span> Settings &gt; Connectors &gt; Add custom connector.</li>
-          <li><span className="text-white">ChatGPT:</span> Settings &gt; Apps &amp; Connectors &gt; Advanced settings &gt; turn on Developer mode, then create an app with this address and OAuth sign-in. Availability depends on your ChatGPT plan.</li>
+          <li><span className="text-kxfg">Claude:</span> Settings &gt; Connectors &gt; Add custom connector.</li>
+          <li><span className="text-kxfg">ChatGPT:</span> Settings &gt; Apps &amp; Connectors &gt; Advanced settings &gt; turn on Developer mode, then create an app with this address and OAuth sign-in. Availability depends on your ChatGPT plan.</li>
         </ul>
         <div className="grid sm:grid-cols-2 gap-4 text-[12.5px]">
           <div><p className="font-medium mb-1.5">An approved app can</p><ul className="flex flex-col gap-1 text-kxmist">{CONNECTOR_CAN.map((t) => <li key={t}>• {t}</li>)}</ul></div>
@@ -541,7 +541,7 @@ function ConnectedAppsTab() {
         {grants === null && <p className="text-[13px] text-kxmist">Connected apps are not available right now. Try again in a moment.</p>}
         {grants && grants.length === 0 && <p className="text-[13px] text-kxmist">No apps connected yet.</p>}
         {grants && grants.map((g) => (
-          <div key={g.client.id} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5 mb-2.5">
+          <div key={g.client.id} className="flex items-center justify-between gap-3 rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5 mb-2.5">
             <div className="min-w-0">
               <p className="text-sm font-medium break-words">{g.client.name || 'Unnamed app'}</p>
               <p className="text-[12.5px] text-kxmist">Approved {g.granted_at ? new Date(g.granted_at).toLocaleDateString() : ''}</p>
@@ -569,7 +569,7 @@ function AccountActivityTab() {
     }).catch((err) => setError(friendlyError(err, 'Could not load account activity.')));
   }, []);
   if (error === 'SETUP') {
-    return <Section title="Account activity"><p className="text-[13px] text-kxmist">Activity logging isn't configured yet. Run <code className="text-white font-mono">supabase/migrations/007_activity_log.sql</code> in your Supabase SQL Editor to record account events.</p></Section>;
+    return <Section title="Account activity"><p className="text-[13px] text-kxmist">Activity logging isn't configured yet. Run <code className="text-kxfg font-mono">supabase/migrations/007_activity_log.sql</code> in your Supabase SQL Editor to record account events.</p></Section>;
   }
   return (
     <Section title="Account activity" desc="A chronological record of events recorded for your account.">
@@ -578,7 +578,7 @@ function AccountActivityTab() {
       {entries?.length === 0 && <p className="text-[13px] text-kxmist">No account activity has been recorded yet.</p>}
       {entries?.length > 0 && <div className="flex flex-col min-w-0">
         {entries.map((entry, index) => (
-          <div key={entry.id} className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5 min-w-0 ${index !== entries.length - 1 ? 'border-b border-white/8' : ''}`}>
+          <div key={entry.id} className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5 min-w-0 ${index !== entries.length - 1 ? 'border-b border-kxfg/8' : ''}`}>
             <div className="min-w-0"><p className="text-sm font-medium">{entry.action}</p>{entry.detail && <p className="text-[12.5px] text-kxmist break-words">{entry.detail}</p>}</div>
             <span className="text-[11.5px] font-mono text-kxmistdim sm:text-right break-words">{new Date(entry.created_at).toLocaleString()}</span>
           </div>
