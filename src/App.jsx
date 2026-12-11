@@ -1,3 +1,4 @@
+import { rememberIdeaFromUrl } from './lib/pendingIdea';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Landing from './pages/Landing';
 import SignIn from './pages/SignIn';
@@ -37,6 +38,7 @@ function HostRoutes({ children }) {
   const { pathname, search } = useLocation();
   const action = hostAction(pathname);
   useEffect(() => {
+    rememberIdeaFromUrl();
     if (action === 'dashboard') void redirectWithSession(DASHBOARD_ORIGIN + pathname + search);
     else if (action === 'auth') window.location.replace(AUTH_ORIGIN + pathname + search + window.location.hash);
   }, [action, pathname, search]);

@@ -10,6 +10,7 @@ import XpertOrbCard from '../components/XpertOrbCard';
 import { ArrowUpRight, User, Settings as SettingsIcon, FolderKanban, Plus, ShieldAlert, X } from 'lucide-react';
 import { redirectWithSession } from '../lib/ssoHandoff';
 import { safeInternalPath, safeSsoTarget } from '../lib/safeRedirect';
+import { takeIdea } from '../lib/pendingIdea';
 
 export default function Welcome() {
   useSeo({ title: 'Welcome — KingxTech', noindex: true });
@@ -32,6 +33,13 @@ export default function Welcome() {
     }
     if (safeSso) {
       void redirectWithSession(safeSso);
+      return;
+    }
+    // A visitor who typed an idea on the home page: open K-XpertAI with it ready to send.
+    const idea = takeIdea();
+    if (idea) {
+      try { sessionStorage.setItem('kxpert_prefill', idea); } catch { /* storage blocked: the chat still opens */ }
+      navigate('/kxpert', { replace: true });
       return;
     }
     listProjects().then(({ data, error }) => setProjects(error ? [] : data.slice(0, 3)));
