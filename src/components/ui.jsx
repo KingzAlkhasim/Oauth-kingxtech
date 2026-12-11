@@ -35,10 +35,10 @@ export function ExpandableList({ items, renderItem, preview = 3, emptyLabel = 'N
       {open && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
           <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
-          <div className="relative w-full sm:max-w-lg max-h-[85vh] bg-kxsurface border border-white/10 rounded-t-2xl sm:rounded-2xl flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/8 shrink-0">
+          <div className="relative w-full sm:max-w-lg max-h-[85vh] bg-kxsurface border border-kxfg/10 rounded-t-2xl sm:rounded-2xl flex flex-col">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-kxfg/8 shrink-0">
               <h3 className="font-display text-[15px] font-medium">{title}</h3>
-              <button onClick={() => setOpen(false)} className="text-kxmist hover:text-white"><X size={16} /></button>
+              <button onClick={() => setOpen(false)} className="text-kxmist hover:text-kxfg"><X size={16} /></button>
             </div>
             <div className="overflow-y-auto px-5 py-4">
               {Object.entries(grouped).map(([day, dayItems]) => (
@@ -70,14 +70,14 @@ function groupByDay(items) {
 export function Button({ children, variant = 'primary', className = '', loading = false, ...props }) {
   const base = 'inline-flex items-center justify-center gap-2 rounded-full font-semibold text-sm px-5 py-2.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed';
   const variants = {
-    primary: 'bg-white text-[#0a0a0c] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-8px_rgba(0,163,255,.55)]',
-    glow: 'bg-kx-gradient bg-[length:160%_160%] text-white hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-6px_rgba(139,92,246,.55)]',
-    ghost: 'bg-transparent border border-white/15 text-white hover:border-white/35 hover:bg-white/5',
-    subtle: 'bg-white/5 border border-white/10 text-white hover:bg-white/10',
+    primary: 'bg-kxfg text-[#0a0a0c] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-8px_rgba(0,163,255,.55)]',
+    glow: 'bg-kx-gradient bg-[length:160%_160%] text-kxon hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-6px_rgba(139,92,246,.55)]',
+    ghost: 'bg-transparent border border-kxfg/15 text-kxfg hover:border-kxfg/35 hover:bg-kxfg/5',
+    subtle: 'bg-kxfg/5 border border-kxfg/10 text-kxfg hover:bg-kxfg/10',
   };
   return (
     <button className={`${base} ${variants[variant]} ${className}`} disabled={loading || props.disabled} {...props}>
-      {loading && <span className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />}
+      {loading && <span className="w-3.5 h-3.5 rounded-full border-2 border-kxfg/30 border-t-white animate-spin" />}
       {children}
     </button>
   );
@@ -88,15 +88,15 @@ export function Input({ label, type = 'text', hint, error, className = '', conta
   const isPassword = type === 'password';
   return (
     <label className={`block ${containerClassName}`}>
-      {label && <span className="block text-[13px] font-medium text-white/85 mb-1.5">{label}</span>}
-      <div className={`flex items-center rounded-lg border bg-white/[0.02] transition-colors ${error ? 'border-red-400/60' : 'border-white/12 focus-within:border-kxblue focus-within:ring-2 focus-within:ring-kxblue/15'}`}>
+      {label && <span className="block text-[13px] font-medium text-kxfg/85 mb-1.5">{label}</span>}
+      <div className={`flex items-center rounded-lg border bg-kxfg/[0.02] transition-colors ${error ? 'border-red-400/60' : 'border-kxfg/12 focus-within:border-kxblue focus-within:ring-2 focus-within:ring-kxblue/15'}`}>
         <input
           type={isPassword && show ? 'text' : type}
-          className={`w-full bg-transparent px-3.5 py-2.5 text-sm outline-none placeholder:text-white/30 ${className}`}
+          className={`w-full bg-transparent px-3.5 py-2.5 text-sm outline-none placeholder:text-kxfg/30 ${className}`}
           {...props}
         />
         {isPassword && (
-          <button type="button" tabIndex={-1} onClick={() => setShow((s) => !s)} className="px-3 text-white/40 hover:text-white/70">
+          <button type="button" tabIndex={-1} onClick={() => setShow((s) => !s)} className="px-3 text-kxfg/40 hover:text-kxfg/70">
             {show ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
         )}
@@ -113,7 +113,7 @@ export function Card({ children, className = '', ...props }) {
 
 export function Badge({ children, tone = 'default' }) {
   const tones = {
-    default: 'border-white/15 text-kxmist',
+    default: 'border-kxfg/15 text-kxmist',
     live: 'border-emerald-400/30 text-emerald-300 bg-emerald-400/10',
     beta: 'border-blue-300/30 text-blue-200 bg-blue-300/10',
   };
@@ -129,9 +129,9 @@ export function Checkbox({ label, checked, onChange }) {
     <label className="flex items-center gap-2.5 cursor-pointer select-none text-sm text-kxmist">
       <span
         onClick={() => onChange(!checked)}
-        className={`w-[18px] h-[18px] rounded-md border flex items-center justify-center transition-colors ${checked ? 'bg-kxblue border-kxblue' : 'border-white/25'}`}
+        className={`w-[18px] h-[18px] rounded-md border flex items-center justify-center transition-colors ${checked ? 'bg-kxblue border-kxblue' : 'border-kxfg/25'}`}
       >
-        {checked && <Check size={12} className="text-white" />}
+        {checked && <Check size={12} className="text-kxfg" />}
       </span>
       {label}
     </label>
@@ -141,9 +141,9 @@ export function Checkbox({ label, checked, onChange }) {
 export function Divider({ label }) {
   return (
     <div className="flex items-center gap-3 my-1">
-      <span className="h-px flex-1 bg-white/10" />
-      {label && <span className="text-[11px] font-mono uppercase tracking-wider text-white/30">{label}</span>}
-      <span className="h-px flex-1 bg-white/10" />
+      <span className="h-px flex-1 bg-kxfg/10" />
+      {label && <span className="text-[11px] font-mono uppercase tracking-wider text-kxfg/30">{label}</span>}
+      <span className="h-px flex-1 bg-kxfg/10" />
     </div>
   );
 }
@@ -162,7 +162,7 @@ export function SocialButtons({ onSelect }) {
           key={id}
           type="button"
           onClick={() => onSelect?.(id)}
-          className="flex items-center justify-center gap-2 rounded-lg border border-white/12 bg-white/[0.02] py-2.5 text-[13px] font-medium hover:border-white/30 hover:bg-white/5 transition-colors"
+          className="flex items-center justify-center gap-2 rounded-lg border border-kxfg/12 bg-kxfg/[0.02] py-2.5 text-[13px] font-medium hover:border-kxfg/30 hover:bg-kxfg/5 transition-colors"
         >
           <Icon size={15} />
           {name}
@@ -224,7 +224,7 @@ export function OTPInput({ length = 6, onChange }) {
           onKeyDown={(e) => handleKeyDown(i, e)}
           inputMode="numeric"
           maxLength={1}
-          className="w-11 h-[52px] text-center text-lg font-mono rounded-lg border border-white/12 bg-white/[0.02] outline-none focus:border-kxblue focus:ring-2 focus:ring-kxblue/15"
+          className="w-11 h-[52px] text-center text-lg font-mono rounded-lg border border-kxfg/12 bg-kxfg/[0.02] outline-none focus:border-kxblue focus:ring-2 focus:ring-kxblue/15"
         />
       ))}
     </div>
@@ -233,8 +233,8 @@ export function OTPInput({ length = 6, onChange }) {
 
 /** A single shimmering placeholder block. Decorative, so it is hidden from screen readers. */
 export function Skeleton({ className = '' }) {
-  return <div aria-hidden="true" className={`${/\brounded/.test(className) ? '' : 'rounded-md'} bg-white/5 relative overflow-hidden ${className}`}>
-    <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+  return <div aria-hidden="true" className={`${/\brounded/.test(className) ? '' : 'rounded-md'} bg-kxfg/5 relative overflow-hidden ${className}`}>
+    <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-kxfg/10 to-transparent" />
   </div>;
 }
 
@@ -262,7 +262,7 @@ export function SkeletonRows({ rows = 3, avatar = false, label = 'Loading', clas
   return (
     <Busy label={label} className={`flex flex-col gap-2.5 ${className}`}>
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3.5">
+        <div key={i} className="flex items-center gap-3 rounded-xl border border-kxfg/[0.06] bg-kxfg/[0.02] px-4 py-3.5">
           {avatar && <Skeleton className="w-8 h-8 rounded-full shrink-0" />}
           <div className="flex-1 min-w-0 flex flex-col gap-2">
             <Skeleton className="h-3.5 w-2/5" />

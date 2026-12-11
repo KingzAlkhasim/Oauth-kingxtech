@@ -49,13 +49,13 @@ export default function Console() {
       <h1 className="font-display text-2xl font-semibold mb-1">Console</h1>
       <p className="text-kxmist text-sm mb-8">AI configuration, integrations, community, and cloud resources.</p>
 
-      <div className="grid grid-cols-4 sm:flex sm:gap-2 gap-1 mb-8 rounded-[20px] border border-white/8 bg-white/[0.015] p-1.5 sm:p-2">
+      <div className="grid grid-cols-4 sm:flex sm:gap-2 gap-1 mb-8 rounded-[20px] border border-kxfg/8 bg-kxfg/[0.015] p-1.5 sm:p-2">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             onClick={() => setTab(id)}
             className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 min-h-12 px-1 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-[11px] sm:text-[13px] sm:whitespace-nowrap transition-colors ${
-              tab === id ? 'bg-white/8 text-white' : 'text-kxmist hover:text-white hover:bg-white/[0.03]'
+              tab === id ? 'bg-kxfg/8 text-kxfg' : 'text-kxmist hover:text-kxfg hover:bg-kxfg/[0.03]'
             }`}
           >
             <Icon size={15} /> {label}
@@ -98,7 +98,7 @@ function Notice({ error, notice }) {
 
 function Fact({ label, value, good }) {
   return (
-    <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3">
+    <div className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3">
       <span className="text-[13px] text-kxmist">{label}</span>
       <span className={`text-[13px] font-medium ${good === true ? 'text-emerald-300' : good === false ? 'text-kxmist' : ''}`}>{value}</span>
     </div>
@@ -219,13 +219,13 @@ function GithubPushTab() {
             <p className="text-[13px] text-kxmist">No projects yet — create one first, then come back here to link it to a repo.</p>
           )}
 
-          {projects && projects.length > 8 && <input aria-label="Search projects" value={projectSearch} onChange={(e) => setProjectSearch(e.target.value)} placeholder="Search projects…" className="mb-3 min-h-[44px] w-full rounded-lg border border-white/10 bg-white/[0.02] px-3 text-[13px] outline-none focus:border-kxblue" />}
+          {projects && projects.length > 8 && <input aria-label="Search projects" value={projectSearch} onChange={(e) => setProjectSearch(e.target.value)} placeholder="Search projects…" className="mb-3 min-h-[44px] w-full rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-3 text-[13px] outline-none focus:border-kxblue" />}
           <div className="flex flex-col gap-2.5">
             {visibleProjects.map((p) => (
-              <div key={p.id} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3 flex-wrap">
+              <div key={p.id} className="flex items-center justify-between gap-3 rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3 flex-wrap">
                 <span className="text-[13px] font-medium">{p.name}</span>
                 <select
-                  className="min-h-[44px] max-w-full bg-black/30 border border-white/12 rounded-lg px-2.5 py-1.5 text-[12.5px] text-kxmist"
+                  className="min-h-[44px] max-w-full bg-black/30 border border-kxfg/12 rounded-lg px-2.5 py-1.5 text-[12.5px] text-kxmist"
                   value={links[p.id]?.repo_full_name || ''}
                   onChange={(e) => e.target.value && setLink(p.id, e.target.value, repos.find((r) => r.full_name === e.target.value)?.default_branch || 'main')}
                 >
@@ -238,7 +238,7 @@ function GithubPushTab() {
             ))}
           </div>
           {projectSearch.trim() && filteredProjects.length === 0 && <p className="text-[12px] text-kxmist mt-2">No matching projects.</p>}
-          {filteredProjects.length > 3 && !projectSearch.trim() && <button type="button" onClick={() => setShowAllProjects((value) => !value)} className="mt-3 min-h-[44px] rounded-lg border border-white/10 px-3 text-[12.5px] text-kxmist hover:text-white">{showAllProjects ? "Show less" : `See more (${filteredProjects.length - 3})`}</button>}
+          {filteredProjects.length > 3 && !projectSearch.trim() && <button type="button" onClick={() => setShowAllProjects((value) => !value)} className="mt-3 min-h-[44px] rounded-lg border border-kxfg/10 px-3 text-[12.5px] text-kxmist hover:text-kxfg">{showAllProjects ? "Show less" : `See more (${filteredProjects.length - 3})`}</button>}
           <p className="text-[11.5px] text-kxmist mt-3">
             Push each project from its Workspace page (Terminal tab → "Push to GitHub"), once linked here.
           </p>
@@ -289,7 +289,7 @@ function AiUsageCard() {
     <Section title="K-XpertAI usage" desc="Your session and weekly usage windows, including their reset times.">
       <div className="flex items-center justify-between gap-3 mb-4">
         <Badge tone={tierLabel === 'Free' ? 'default' : 'live'}>{tierLabel}</Badge>
-        {tierLabel === 'Free' && <a href="/billing" className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 text-[12.5px] font-medium bg-kx-gradient text-white">Upgrade to Pro</a>}
+        {tierLabel === 'Free' && <a href="/billing" className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 text-[12.5px] font-medium bg-kx-gradient text-kxon">Upgrade to Pro</a>}
       </div>
       {error && <p className="text-[12px] text-kxmist mb-3">{error}</p>}
       {!usage && !error && <SkeletonLines lines={3} label="Loading usage" />}
@@ -298,7 +298,7 @@ function AiUsageCard() {
           const percent = Math.max(0, Math.min(100, Number(item.percent) || 0));
           return <div key={item.label} className="min-w-0">
             <div className="flex items-center justify-between gap-2 text-[12px] mb-1.5"><span className="text-kxmist">{item.label}</span><span className="tabular-nums">{percent}%</span></div>
-            <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-label={item.label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+            <div className="h-2 w-full rounded-full bg-kxfg/10 overflow-hidden" role="progressbar" aria-label={item.label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
               <div className={`h-full rounded-full transition-all ${percent >= 100 ? 'bg-red-400' : percent >= 80 ? 'bg-amber-400' : 'bg-kxblue'}`} style={{ width: `${percent}%` }} />
             </div>
             <p className="text-[11px] text-kxmist mt-1">{formatUsageReset(item.reset)}</p>
@@ -326,7 +326,7 @@ function UsageTab() {
     return (
       <Section title="API key usage">
         <p className="text-[13px] text-kxmist">
-          Run <code className="text-white font-mono">supabase/migrations/012_usage_log.sql</code> in your Supabase SQL Editor to enable this.
+          Run <code className="text-kxfg font-mono">supabase/migrations/012_usage_log.sql</code> in your Supabase SQL Editor to enable this.
         </p>
       </Section>
     );
@@ -351,7 +351,7 @@ function UsageTab() {
           emptyLabel="No usage recorded yet."
           title="API usage — full history"
           renderItem={(e) => (
-            <div key={e.id} className="flex items-center justify-between text-[13px] text-kxmist border-b border-white/6 py-2 last:border-0">
+            <div key={e.id} className="flex items-center justify-between text-[13px] text-kxmist border-b border-kxfg/6 py-2 last:border-0">
               <span>{new Date(e.created_at).toLocaleString()}</span>
               <span className="font-mono">${Number(e.cost).toFixed(2)}</span>
             </div>
@@ -397,7 +397,7 @@ function ApiKeyVault() {
     return (
       <Section title="API Key Vault">
         <p className="text-[13px] text-kxmist">
-          Run <code className="text-white font-mono">supabase/migrations/003_api_keys.sql</code> in your Supabase SQL Editor to enable this.
+          Run <code className="text-kxfg font-mono">supabase/migrations/003_api_keys.sql</code> in your Supabase SQL Editor to enable this.
         </p>
       </Section>
     );
@@ -417,12 +417,12 @@ function ApiKeyVault() {
             <code className="flex-1 text-[12.5px] font-mono bg-black/30 rounded px-2.5 py-2 break-all">{revealed.fullKey}</code>
             <button
               onClick={() => navigator.clipboard.writeText(revealed.fullKey)}
-              className="shrink-0 w-9 h-9 rounded-lg border border-white/15 flex items-center justify-center hover:bg-white/5"
+              className="shrink-0 w-9 h-9 rounded-lg border border-kxfg/15 flex items-center justify-center hover:bg-kxfg/5"
             >
               <Copy size={14} />
             </button>
           </div>
-          <button onClick={() => setRevealed(null)} className="text-[12.5px] text-kxmist hover:text-white mt-3">Done, hide this</button>
+          <button onClick={() => setRevealed(null)} className="text-[12.5px] text-kxmist hover:text-kxfg mt-3">Done, hide this</button>
         </div>
       )}
 
@@ -432,7 +432,7 @@ function ApiKeyVault() {
         <div className="flex flex-col gap-2.5 mb-5">
           {keys.length === 0 && <p className="text-[13px] text-kxmist">No keys yet — generate one below.</p>}
           {keys.map((k) => (
-            <div key={k.id} className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5">
+            <div key={k.id} className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5">
               <div>
                 <p className="text-sm font-medium flex items-center gap-2">
                   {k.name}
@@ -441,7 +441,7 @@ function ApiKeyVault() {
                 <p className="text-[12.5px] font-mono text-kxmist">{k.key_prefix}•••• · Created {new Date(k.created_at).toLocaleDateString()}</p>
               </div>
               <div className="flex items-center gap-3 text-kxmist">
-                {!k.revoked_at && <button onClick={() => revoke(k.id, k.name)} className="text-[12.5px] hover:text-white">Revoke</button>}
+                {!k.revoked_at && <button onClick={() => revoke(k.id, k.name)} className="text-[12.5px] hover:text-kxfg">Revoke</button>}
                 <button onClick={() => remove(k.id)} className="hover:text-red-400"><Trash2 size={15} /></button>
               </div>
             </div>
@@ -496,7 +496,7 @@ function ModelRouter() {
             onClick={() => save(o.id)}
             disabled={saving}
             className={`text-left rounded-lg border px-4 py-3 transition-colors ${
-              pref === o.id ? 'border-kxblue bg-kxblue/10' : 'border-white/10 bg-white/[0.02] hover:border-white/25'
+              pref === o.id ? 'border-kxblue bg-kxblue/10' : 'border-kxfg/10 bg-kxfg/[0.02] hover:border-kxfg/25'
             }`}
           >
             <p className="text-[13.5px] font-medium flex items-center gap-2">{o.label} {pref === o.id && <Check size={13} className="text-kxblue" />}</p>
@@ -554,7 +554,7 @@ function OAuthLinkers() {
     <Section title="Connected Accounts" desc="Single sign-on identities linked to your KingxTech account.">
       <Notice error={error} />
       <div className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5">
+        <div className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-kx-gradient flex items-center justify-center">
               <Check size={15} />
@@ -566,9 +566,9 @@ function OAuthLinkers() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5">
+        <div className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-full border border-kxfg/15 flex items-center justify-center">
               <GithubIcon size={16} />
             </div>
             <div>
@@ -623,7 +623,7 @@ function WebhookManager() {
     return (
       <Section title="Webhook Manager">
         <p className="text-[13px] text-kxmist">
-          Run <code className="text-white font-mono">supabase/migrations/004_webhooks.sql</code> in your Supabase SQL Editor to enable this.
+          Run <code className="text-kxfg font-mono">supabase/migrations/004_webhooks.sql</code> in your Supabase SQL Editor to enable this.
         </p>
       </Section>
     );
@@ -637,7 +637,7 @@ function WebhookManager() {
         {hooks === null && <SkeletonRows rows={2} label="Loading webhooks" />}
         {hooks !== null && hooks.length === 0 && <p className="text-[13px] text-kxmist">No webhooks configured.</p>}
         {hooks?.map((h) => (
-          <div key={h.id} className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5">
+          <div key={h.id} className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5">
             <div className="min-w-0">
               <p className="text-sm font-mono truncate max-w-xs">{h.url}</p>
               <p className="text-[12px] text-kxmist">{h.events.join(', ') || 'No events selected'}</p>
@@ -654,7 +654,7 @@ function WebhookManager() {
         <div className="flex flex-col gap-4">
           <Input label="Payload URL" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://yourapp.com/webhooks/kingxtech" />
           <div>
-            <span className="block text-[13px] font-medium text-white/85 mb-2">Events</span>
+            <span className="block text-[13px] font-medium text-kxfg/85 mb-2">Events</span>
             <div className="flex flex-wrap gap-2">
               {WEBHOOK_EVENTS.map((e) => (
                 <button
@@ -662,7 +662,7 @@ function WebhookManager() {
                   type="button"
                   onClick={() => toggleEvent(e)}
                   className={`text-[12.5px] font-mono px-3 py-1.5 rounded-full border ${
-                    events.includes(e) ? 'border-kxpurple bg-kxpurple/15 text-white' : 'border-white/12 text-kxmist'
+                    events.includes(e) ? 'border-kxpurple bg-kxpurple/15 text-kxfg' : 'border-kxfg/12 text-kxmist'
                   }`}
                 >
                   {e}
@@ -731,7 +731,7 @@ function CommunityTab() {
       <Section title="Badges">
         <div className="grid sm:grid-cols-3 gap-3">
           {stats.badges.map((b) => (
-            <div key={b.id} className={`rounded-lg border px-4 py-3.5 ${b.earned ? 'border-kxblue/40 bg-kxblue/8' : 'border-white/8 bg-white/[0.015] opacity-50'}`}>
+            <div key={b.id} className={`rounded-lg border px-4 py-3.5 ${b.earned ? 'border-kxblue/40 bg-kxblue/8' : 'border-kxfg/8 bg-kxfg/[0.015] opacity-50'}`}>
               <p className="text-[13.5px] font-medium flex items-center gap-2">
                 {b.earned ? <Check size={14} className="text-kxblue" /> : <Lock size={13} className="text-kxmistdim" />}
                 {b.label}
@@ -744,7 +744,7 @@ function CommunityTab() {
 
       <Section title="Discord" desc="Link your Discord identity to show it on your profile.">
         <Notice error={error} />
-        <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5">
+        <div className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5">
           <div>
             <p className="text-sm font-medium">{discord ? `Connected as ${discord.identity_data?.full_name || discord.identity_data?.name || 'linked account'}` : 'Not connected'}</p>
             <p className="text-[12.5px] text-kxmist">Requires the Discord provider enabled in your Supabase project</p>
@@ -773,7 +773,7 @@ function CloudConsoleTab() {
       <div className="flex flex-wrap gap-2 mb-5">
         {SUBS.map(({ id, label, icon: Icon }) => (
           <button key={id} onClick={() => setSub(id)} className={`flex items-center gap-2 px-3 py-2 rounded-full text-[12.5px] whitespace-nowrap border transition-colors ${
-            sub === id ? 'border-kxblue bg-kxblue/10 text-white' : 'border-white/12 text-kxmist hover:border-white/25'
+            sub === id ? 'border-kxblue bg-kxblue/10 text-kxfg' : 'border-kxfg/12 text-kxmist hover:border-kxfg/25'
           }`}>
             <Icon size={13} /> {label}
           </button>
@@ -820,7 +820,7 @@ function EnvVarsSubTab() {
     return (
       <Section title="Environment variables">
         <p className="text-[13px] text-kxmist">
-          Run <code className="text-white font-mono">supabase/migrations/014_env_vars.sql</code> (and <code className="text-white font-mono">022_env_vars_public_flag.sql</code>) in your Supabase SQL Editor to enable this.
+          Run <code className="text-kxfg font-mono">supabase/migrations/014_env_vars.sql</code> (and <code className="text-kxfg font-mono">022_env_vars_public_flag.sql</code>) in your Supabase SQL Editor to enable this.
         </p>
       </Section>
     );
@@ -834,7 +834,7 @@ function EnvVarsSubTab() {
         {vars === null && <SkeletonRows rows={2} label="Loading variables" />}
         {vars !== null && vars.length === 0 && <p className="text-[13px] text-kxmist">No variables yet. Add your first one below.</p>}
         {vars?.map((v) => (
-          <div key={v.id} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3">
+          <div key={v.id} className="flex items-center justify-between gap-3 rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3">
             <div className="font-mono text-[13px] flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 break-all">
               <span className="text-kxblue">{v.key}</span>
               <span className="text-kxmist"> = </span>
@@ -842,7 +842,7 @@ function EnvVarsSubTab() {
               {v.is_public && <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-sans">Public</span>}
             </div>
             <div className="flex items-center gap-1 text-kxmist shrink-0">
-              <button onClick={() => toggleReveal(v.id)} className="min-h-11 px-2 text-[12px] hover:text-white">{revealed[v.id] ? 'Hide' : 'Reveal'}</button>
+              <button onClick={() => toggleReveal(v.id)} className="min-h-11 px-2 text-[12px] hover:text-kxfg">{revealed[v.id] ? 'Hide' : 'Reveal'}</button>
               <button onClick={() => remove(v.id)} aria-label={`Delete ${v.key}`} className="min-h-11 min-w-11 inline-flex items-center justify-center hover:text-red-400"><Trash2 size={14} /></button>
             </div>
           </div>
@@ -894,7 +894,7 @@ function DatabaseSubTab() {
       >
         {error === 'SETUP' ? (
           <p className="text-[13px] text-kxmist">
-            Run <code className="text-white font-mono">supabase/migrations/006_readonly_sql.sql</code> in your Supabase SQL Editor to enable this.
+            Run <code className="text-kxfg font-mono">supabase/migrations/006_readonly_sql.sql</code> in your Supabase SQL Editor to enable this.
           </p>
         ) : (
           <>
@@ -904,7 +904,7 @@ function DatabaseSubTab() {
                 <button
                   key={t}
                   onClick={() => browse(t)}
-                  className="flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 rounded-full border border-white/12 text-kxmist hover:border-white/25 hover:text-white"
+                  className="flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 rounded-full border border-kxfg/12 text-kxmist hover:border-kxfg/25 hover:text-kxfg"
                 >
                   <Table2 size={12} /> {t}
                 </button>
@@ -915,7 +915,7 @@ function DatabaseSubTab() {
               onChange={(e) => setQuery(e.target.value)}
               rows={4}
               spellCheck={false}
-              className="w-full rounded-lg border border-white/12 bg-black/30 px-3.5 py-2.5 text-[13px] font-mono outline-none focus:border-kxblue resize-y mb-3"
+              className="w-full rounded-lg border border-kxfg/12 bg-black/30 px-3.5 py-2.5 text-[13px] font-mono outline-none focus:border-kxblue resize-y mb-3"
             />
             <Button variant="glow" onClick={run} loading={running} disabled={!query.trim()}>
               <Play size={13} /> Run query
@@ -928,7 +928,7 @@ function DatabaseSubTab() {
                 ) : (
                   <table className="w-full text-[12.5px] border-collapse">
                     <thead>
-                      <tr className="border-b border-white/10">
+                      <tr className="border-b border-kxfg/10">
                         {columns.map((c) => (
                           <th key={c} className="text-left font-mono font-medium text-kxmist px-3 py-2 whitespace-nowrap">{c}</th>
                         ))}
@@ -936,7 +936,7 @@ function DatabaseSubTab() {
                     </thead>
                     <tbody>
                       {rows.map((row, i) => (
-                        <tr key={i} className="border-b border-white/6">
+                        <tr key={i} className="border-b border-kxfg/6">
                           {columns.map((c) => (
                             <td key={c} className="px-3 py-2 font-mono whitespace-nowrap max-w-xs truncate">
                               {typeof row[c] === 'object' ? JSON.stringify(row[c]) : String(row[c] ?? '—')}

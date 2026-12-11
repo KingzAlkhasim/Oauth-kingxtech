@@ -80,8 +80,8 @@ export default function Domains() {
         <div className="grid md:grid-cols-[1fr_1fr_auto] items-end gap-3">
           <Input label="Domain" value={newDomain} onChange={(e) => setNewDomain(e.target.value)} placeholder="app.yourdomain.com" />
           <label className="block">
-            <span className="block text-[13px] font-medium text-white/85 mb-1.5">Project</span>
-            <select value={projectId} onChange={(e) => setProjectId(e.target.value)} className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
+            <span className="block text-[13px] font-medium text-kxfg/85 mb-1.5">Project</span>
+            <select value={projectId} onChange={(e) => setProjectId(e.target.value)} className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
               <option value="">Select project</option>
               {projects.map((p) => <option key={p.id} value={p.id} className="bg-kxsurface">{p.name}</option>)}
             </select>
@@ -112,7 +112,7 @@ export default function Domains() {
                 <button onClick={() => remove(d.id)} className="text-kxmist hover:text-red-400"><Trash2 size={15} /></button>
               </div>
             </div>
-            <div className="rounded-lg border border-white/10 bg-black/20 px-4 py-3">
+            <div className="rounded-lg border border-kxfg/10 bg-black/20 px-4 py-3">
               <p className="text-[12px] font-mono text-kxmist mb-1.5">DNS setup</p>
               {domainStatus(d) === 'active' ? (
                 <p className="text-[13px] text-emerald-300">DNS points to KingxTech. HTTPS is served automatically.</p>
@@ -122,11 +122,11 @@ export default function Domains() {
                     Added to KingxTech, but this domain isn't pointing here yet. You must own <span className="font-mono">{d.domain}</span> (buy it from a registrar such as Namecheap, Qservers or GoDaddy), then add ONE of these records in that registrar's DNS settings and tap Verify DNS.
                   </p>
                   <div className="space-y-2 text-[13px] font-mono">
-                    <div className="rounded-md border border-white/10 px-3 py-2">
+                    <div className="rounded-md border border-kxfg/10 px-3 py-2">
                       <p className="text-[11px] text-kxmist font-sans mb-1">Subdomain such as www.{d.domain.replace(/^www\./, '')} or app.…</p>
                       <div className="flex flex-wrap gap-x-5 gap-y-1"><span><span className="text-kxmist">Type</span> CNAME</span><span><span className="text-kxmist">Name</span> www (or your subdomain)</span><span className="break-all"><span className="text-kxmist">Value</span> {d.target_cname || 'cname.vercel-dns.com'}</span></div>
                     </div>
-                    <div className="rounded-md border border-white/10 px-3 py-2">
+                    <div className="rounded-md border border-kxfg/10 px-3 py-2">
                       <p className="text-[11px] text-kxmist font-sans mb-1">Root domain such as {d.domain.replace(/^www\./, '')}</p>
                       <div className="flex flex-wrap gap-x-5 gap-y-1"><span><span className="text-kxmist">Type</span> A</span><span><span className="text-kxmist">Name</span> @</span><span><span className="text-kxmist">Value</span> 76.76.21.21</span></div>
                     </div>

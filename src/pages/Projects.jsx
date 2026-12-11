@@ -100,8 +100,8 @@ export default function Projects() {
         <h1 className="font-display text-2xl font-semibold mb-4">Your projects</h1>
         <Card className="p-6 rounded-[20px]">
           <p className="text-sm text-kxmist leading-relaxed">
-            The <code className="text-white font-mono">projects</code> table doesn't exist in your Supabase project yet.
-            Run <code className="text-white font-mono">supabase/migrations/001_projects.sql</code> once in the Supabase SQL Editor to enable this page.
+            The <code className="text-kxfg font-mono">projects</code> table doesn't exist in your Supabase project yet.
+            Run <code className="text-kxfg font-mono">supabase/migrations/001_projects.sql</code> once in the Supabase SQL Editor to enable this page.
           </p>
         </Card>
       </DashboardShell>
@@ -124,7 +124,7 @@ export default function Projects() {
             <Card key={transfer.id} className="p-4 rounded-[16px] border-kxpurple/30 bg-kxpurple/5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-white">Ownership transfer pending</p>
+                  <p className="text-sm font-medium text-kxfg">Ownership transfer pending</p>
                   <p className="text-xs text-kxmist mt-1">You have been offered ownership of {transfer.projects?.name || 'this project'}.</p>
                 </div>
                 <div className="flex gap-2 shrink-0">
@@ -147,7 +147,7 @@ export default function Projects() {
             key={p}
             onClick={() => setFilter(p)}
             className={`min-h-11 text-[12.5px] font-mono px-3 py-1.5 rounded-full border whitespace-nowrap transition-colors ${
-              filter === p ? 'border-kxblue bg-kxblue/10 text-white' : 'border-white/12 text-kxmist hover:border-white/25'
+              filter === p ? 'border-kxblue bg-kxblue/10 text-kxfg' : 'border-kxfg/12 text-kxmist hover:border-kxfg/25'
             }`}
           >
             {p}
@@ -173,9 +173,9 @@ export default function Projects() {
                   </div>
                   <Badge tone="default">{p.role}</Badge>
                 </div>
-                <p className="text-xs text-kxmist">Owner: <span className="text-white/80">{p.ownerName}</span></p>
+                <p className="text-xs text-kxmist">Owner: <span className="text-kxfg/80">{p.ownerName}</span></p>
                 <ClampedText text={p.description} className="text-[13px] text-kxmist leading-relaxed" />
-                <Link to={`/projects/${p.id}/workspace`} className="min-h-11 inline-flex items-center gap-1.5 text-[13px] text-kxpurple hover:text-white w-fit">
+                <Link to={`/projects/${p.id}/workspace`} className="min-h-11 inline-flex items-center gap-1.5 text-[13px] text-kxpurple hover:text-kxfg w-fit">
                   <Code2 size={13} /> Open workspace
                 </Link>
               </Card>
@@ -205,7 +205,7 @@ export default function Projects() {
             <ClampedText text={p.description} className="text-[13.5px] text-kxmist leading-relaxed" />
             <Link
               to={`/projects/${p.id}/workspace`}
-              className="min-h-11 inline-flex items-center gap-1.5 text-[13px] text-kxpurple hover:text-white w-fit"
+              className="min-h-11 inline-flex items-center gap-1.5 text-[13px] text-kxpurple hover:text-kxfg w-fit"
             >
               <Code2 size={13} /> Open workspace
             </Link>
@@ -216,7 +216,7 @@ export default function Projects() {
                 </a>
               ) : <span />}
               <div className="flex items-center gap-3 text-kxmist">
-                <button onClick={() => openEdit(p)} className="min-w-11 min-h-11 inline-flex items-center justify-center hover:text-white"><Pencil size={15} /></button>
+                <button onClick={() => openEdit(p)} className="min-w-11 min-h-11 inline-flex items-center justify-center hover:text-kxfg"><Pencil size={15} /></button>
                 <button onClick={() => remove(p.id)} className="min-w-11 min-h-11 inline-flex items-center justify-center hover:text-red-400"><Trash2 size={15} /></button>
               </div>
             </div>
@@ -279,7 +279,7 @@ function ProjectFormModal({ initial, onClose, onSaved }) {
         <Card className="p-5 sm:p-6 rounded-[20px]">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-display text-lg font-medium">{initial ? 'Edit project' : 'New project'}</h2>
-            <button onClick={onClose} className="min-w-11 min-h-11 inline-flex items-center justify-center text-kxmist hover:text-white"><X size={18} /></button>
+            <button onClick={onClose} className="min-w-11 min-h-11 inline-flex items-center justify-center text-kxmist hover:text-kxfg"><X size={18} /></button>
           </div>
 
           {error && (
@@ -290,10 +290,10 @@ function ProjectFormModal({ initial, onClose, onSaved }) {
             <Input label="Name" value={form.name} onChange={(e) => set('name', e.target.value)} required />
             {!initial && (
               <fieldset>
-                <legend className="block text-[13px] font-medium text-white/85 mb-1.5">Start from</legend>
+                <legend className="block text-[13px] font-medium text-kxfg/85 mb-1.5">Start from</legend>
                 <div className="grid grid-cols-2 gap-2">
                   {TEMPLATE_LIST.map((t) => (
-                    <label key={t.id} className={`cursor-pointer rounded-xl border p-3 min-h-11 transition-colors ${template === t.id ? 'border-kxblue bg-kxblue/10' : 'border-white/12 hover:border-white/25'}`}>
+                    <label key={t.id} className={`cursor-pointer rounded-xl border p-3 min-h-11 transition-colors ${template === t.id ? 'border-kxblue bg-kxblue/10' : 'border-kxfg/12 hover:border-kxfg/25'}`}>
                       <input type="radio" name="template" value={t.id} checked={template === t.id} onChange={() => setTemplate(t.id)} className="sr-only" />
                       <span className="block text-[13px] font-medium">{t.name}</span>
                       <span className="block text-[11.5px] text-kxmist leading-snug mt-0.5">{t.description}</span>
@@ -303,21 +303,21 @@ function ProjectFormModal({ initial, onClose, onSaved }) {
               </fieldset>
             )}
             <label className="block">
-              <span className="block text-[13px] font-medium text-white/85 mb-1.5">Product</span>
-              <select value={form.product} onChange={(e) => set('product', e.target.value)} className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
+              <span className="block text-[13px] font-medium text-kxfg/85 mb-1.5">Product</span>
+              <select value={form.product} onChange={(e) => set('product', e.target.value)} className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
                 {PRODUCTS.map((p) => <option key={p} value={p} className="bg-kxsurface">{p}</option>)}
               </select>
             </label>
             <label className="block">
-              <span className="block text-[13px] font-medium text-white/85 mb-1.5">Status</span>
-              <select value={form.status} onChange={(e) => set('status', e.target.value)} className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
+              <span className="block text-[13px] font-medium text-kxfg/85 mb-1.5">Status</span>
+              <select value={form.status} onChange={(e) => set('status', e.target.value)} className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
                 {STATUSES.map((s) => <option key={s} value={s} className="bg-kxsurface">{s}</option>)}
               </select>
             </label>
             <Input label="Link (optional)" value={form.external_url || ''} onChange={(e) => set('external_url', e.target.value)} placeholder="https://…" />
             <label className="block">
-              <span className="block text-[13px] font-medium text-white/85 mb-1.5">Description</span>
-              <textarea value={form.description || ''} onChange={(e) => set('description', e.target.value)} rows={3} className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
+              <span className="block text-[13px] font-medium text-kxfg/85 mb-1.5">Description</span>
+              <textarea value={form.description || ''} onChange={(e) => set('description', e.target.value)} rows={3} className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
             </label>
             <Button type="submit" variant="glow" className="w-full mt-1" loading={saving}>{initial ? 'Save changes' : template === 'blank' ? 'Create project' : 'Create from template'}</Button>
           </form>

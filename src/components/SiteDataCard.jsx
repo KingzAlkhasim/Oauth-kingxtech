@@ -82,7 +82,7 @@ export default function SiteDataCard({ projectId }) {
           <div className="flex flex-wrap gap-2">
             {collections.map((c) => (
               <button key={c.name} type="button" onClick={() => setSelected(c.name)} aria-pressed={selected === c.name}
-                className={`min-h-9 px-3 rounded-lg border text-[12px] ${selected === c.name ? 'border-kxblue/50 text-kxblue bg-kxblue/10' : 'border-white/12 text-kxmist hover:text-white'}`}>
+                className={`min-h-9 px-3 rounded-lg border text-[12px] ${selected === c.name ? 'border-kxblue/50 text-kxblue bg-kxblue/10' : 'border-kxfg/12 text-kxmist hover:text-kxfg'}`}>
                 {c.name} <span className="text-kxmistdim">({c.rows})</span>
               </button>
             ))}
@@ -90,7 +90,7 @@ export default function SiteDataCard({ projectId }) {
           </div>
           <div className="flex gap-2">
             <input value={newName} onChange={(e) => setNewName(e.target.value.toLowerCase())} placeholder="new collection, e.g. messages" maxLength={40}
-              className="flex-1 min-w-0 min-h-11 rounded-lg border border-white/12 bg-kxsurface2 px-3 text-[13px] text-white" />
+              className="flex-1 min-w-0 min-h-11 rounded-lg border border-kxfg/12 bg-kxsurface2 px-3 text-[13px] text-kxfg" />
             <Button variant="subtle" onClick={addCollection} loading={busy} disabled={!newName.trim()}><Plus size={14} /> Add</Button>
           </div>
 
@@ -106,11 +106,11 @@ export default function SiteDataCard({ projectId }) {
               </label>
               {current.publicRead && <p className="text-[11.5px] text-amber-300">Anyone who visits your site can read every record in this collection. Don't turn this on for emails, phone numbers or other private details.</p>}
 
-              <div className="rounded-lg border border-white/10 bg-black/40">
-                <div className="flex items-center justify-between pl-3 pr-1 border-b border-white/10">
+              <div className="rounded-lg border border-kxfg/10 bg-black/40">
+                <div className="flex items-center justify-between pl-3 pr-1 border-b border-kxfg/10">
                   <span className="py-1 text-[10px] font-mono uppercase tracking-wider text-kxmist/60">Paste into your site's JavaScript</span>
                   <button type="button" onClick={async () => { if (await copyText(snippetFor(projectId, current.name))) { setCopied(true); setTimeout(() => setCopied(false), 1600); } }}
-                    className="inline-flex items-center gap-1 min-h-8 px-2 rounded-md text-[10.5px] text-kxmist hover:text-white hover:bg-white/10">
+                    className="inline-flex items-center gap-1 min-h-8 px-2 rounded-md text-[10.5px] text-kxmist hover:text-kxfg hover:bg-kxfg/10">
                     {copied ? <Check size={11} className="text-green-400" /> : <Copy size={11} />}{copied ? 'Copied' : 'Copy'}
                   </button>
                 </div>
@@ -123,10 +123,10 @@ export default function SiteDataCard({ projectId }) {
                 {rows?.length === 0 && <p className="text-[12px] text-kxmist">No records yet.</p>}
                 <div className="flex flex-col gap-2">
                   {rows?.map((r) => (
-                    <div key={r.id} className="flex items-start gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2">
+                    <div key={r.id} className="flex items-start gap-2 rounded-lg border border-kxfg/8 bg-kxfg/[0.02] px-3 py-2">
                       <div className="flex-1 min-w-0">
                         <p className="text-[11px] text-kxmistdim mb-1">{new Date(r.created_at).toLocaleString()}</p>
-                        <pre className="text-[12px] text-white whitespace-pre-wrap break-words font-mono">{JSON.stringify(r.data, null, 1)}</pre>
+                        <pre className="text-[12px] text-kxfg whitespace-pre-wrap break-words font-mono">{JSON.stringify(r.data, null, 1)}</pre>
                       </div>
                       <button type="button" onClick={() => removeRow(r.id)} aria-label="Delete record" className="min-h-9 min-w-9 text-kxmist hover:text-red-400"><Trash2 size={14} /></button>
                     </div>

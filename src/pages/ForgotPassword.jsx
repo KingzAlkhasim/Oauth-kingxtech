@@ -41,7 +41,7 @@ export default function ForgotPassword() {
 
   return (
     <AuthLayout side={<SidePanelDefault />}>
-      <Link to="/login" className="inline-flex items-center gap-1.5 text-[13px] text-kxmist hover:text-white mb-6">
+      <Link to="/login" className="inline-flex items-center gap-1.5 text-[13px] text-kxmist hover:text-kxfg mb-6">
         <ArrowLeft size={14} /> Back to sign in
       </Link>
       {!sent ? (

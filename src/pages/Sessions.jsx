@@ -40,7 +40,7 @@ export default function Sessions() {
       {notice && <p className="text-[12.5px] text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 rounded-lg px-3 py-2 mb-5">{notice}</p>}
 
       <Card className="p-6 rounded-[20px]">
-        <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3.5 mb-5">
+        <div className="flex items-center justify-between rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-4 py-3.5 mb-5">
           <div className="flex items-center gap-3">
             <Laptop size={18} className="text-kxmist" />
             <div>

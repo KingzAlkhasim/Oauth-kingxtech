@@ -60,9 +60,9 @@ export default function CommandPalette() {
     <div className="fixed inset-0 z-40 flex items-start justify-center pt-[15vh] bg-black/60" onClick={() => setOpen(false)}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-[20px] border border-white/12 bg-kxsurface shadow-2xl overflow-hidden"
+        className="w-full max-w-md rounded-[20px] border border-kxfg/12 bg-kxsurface shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-white/8">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-kxfg/8">
           <Search size={16} className="text-kxmist" />
           <input
             autoFocus
@@ -74,9 +74,9 @@ export default function CommandPalette() {
               if (e.key === 'Enter') { e.preventDefault(); runAt(activeIndex); }
             }}
             placeholder="Jump to…"
-            className="w-full bg-transparent text-sm outline-none placeholder:text-white/30"
+            className="w-full bg-transparent text-sm outline-none placeholder:text-kxfg/30"
           />
-          <kbd className="text-[10px] font-mono text-kxmistdim border border-white/10 rounded px-1.5 py-0.5">ESC</kbd>
+          <kbd className="text-[10px] font-mono text-kxmistdim border border-kxfg/10 rounded px-1.5 py-0.5">ESC</kbd>
         </div>
         <div className="max-h-72 overflow-y-auto py-1.5">
           {filtered.length === 0 && <p className="px-4 py-6 text-center text-[13px] text-kxmist">No matches.</p>}
@@ -86,7 +86,7 @@ export default function CommandPalette() {
               onClick={() => runAt(i)}
               onMouseEnter={() => setActiveIndex(i)}
               className={`w-full flex items-center gap-3 px-4 py-2.5 text-[13.5px] text-left transition-colors ${
-                i === activeIndex ? 'bg-white/8 text-white' : 'text-kxmist'
+                i === activeIndex ? 'bg-kxfg/8 text-kxfg' : 'text-kxmist'
               }`}
             >
               <Icon size={15} /> {label}

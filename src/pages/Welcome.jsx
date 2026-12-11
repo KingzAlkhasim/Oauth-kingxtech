@@ -69,7 +69,7 @@ export default function Welcome() {
             <p className="text-[12.5px] text-kxmist mt-0.5">Your account doesn't have 2FA enabled yet — it takes under a minute in Settings → Security.</p>
           </div>
           <Link to="/settings" className="text-[13px] text-amber-300 hover:text-amber-200 shrink-0 mt-0.5">Enable now</Link>
-          <button onClick={() => setDismissed(true)} className="text-kxmist hover:text-white shrink-0"><X size={15} /></button>
+          <button onClick={() => setDismissed(true)} className="text-kxmist hover:text-kxfg shrink-0"><X size={15} /></button>
         </div>
       )}
       <div className="animate-fade-up">
@@ -121,7 +121,7 @@ export default function Welcome() {
 
       <div className="grid sm:grid-cols-2 gap-5 mt-5">
         <Link to="/settings">
-          <Card className="p-5 flex items-center gap-3 hover:border-white/25 transition-colors">
+          <Card className="p-5 flex items-center gap-3 hover:border-kxfg/25 transition-colors">
             <User size={18} className="text-kxpurple" />
             <div>
               <p className="text-sm font-medium">Developer profile</p>
@@ -130,7 +130,7 @@ export default function Welcome() {
           </Card>
         </Link>
         <Link to="/settings">
-          <Card className="p-5 flex items-center gap-3 hover:border-white/25 transition-colors">
+          <Card className="p-5 flex items-center gap-3 hover:border-kxfg/25 transition-colors">
             <SettingsIcon size={18} className="text-kxblue" />
             <div>
               <p className="text-sm font-medium">Account settings</p>
@@ -161,7 +161,7 @@ export default function Welcome() {
         <div className="grid sm:grid-cols-3 gap-4">
           {projects.map((p) => (
             <Link to="/projects" key={p.id}>
-              <Card className="p-5 flex flex-col gap-2 hover:border-white/25 transition-colors">
+              <Card className="p-5 flex flex-col gap-2 hover:border-kxfg/25 transition-colors">
                 <div className="flex items-center justify-between">
                   <span className="text-[12px] font-mono text-kxmist">{p.product}</span>
                   <Badge tone={p.status === 'active' ? 'live' : p.status === 'paused' ? 'beta' : 'default'}>{p.status}</Badge>
@@ -177,14 +177,14 @@ export default function Welcome() {
       </div>
       {explore !== null && explore.length === 0 && (
         <Card className="p-5">
-          <p className="text-[13.5px] text-kxmist leading-relaxed">No shared projects yet. Publish one of yours and turn on <span className="text-white">Show in Explore</span> in its settings to be the first.</p>
+          <p className="text-[13.5px] text-kxmist leading-relaxed">No shared projects yet. Publish one of yours and turn on <span className="text-kxfg">Show in Explore</span> in its settings to be the first.</p>
         </Card>
       )}
       {explore !== null && explore.length > 0 && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {explore.map((p) => (
             <Link key={p.id} to={`/explore/${p.id}`}>
-              <Card className="p-5 h-full flex flex-col gap-2 hover:border-white/25 transition-colors">
+              <Card className="p-5 h-full flex flex-col gap-2 hover:border-kxfg/25 transition-colors">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] text-kxmist truncate">{p.product}</span>
                   <Badge tone="live">Live</Badge>

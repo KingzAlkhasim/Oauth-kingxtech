@@ -36,6 +36,6 @@ export default function ProjectInvite() {
     return () => { alive = false; };
   }, [token, navigate]);
 
-  if (status === 'loading' && !session) return <main className="min-h-[100dvh] flex items-center justify-center p-6 bg-kxbg text-white"><div className="text-center"><div className="text-lg font-semibold">KingxTech invitation</div><p className="text-sm text-kxmist mt-2">Redirecting you to sign in…</p></div></main>;
-  return <main className="min-h-[100dvh] flex items-center justify-center p-6 bg-kxbg text-white"><div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/[0.03] p-6 text-center"><div className="text-lg font-semibold">KingxTech invitation</div><p className="text-sm text-kxmist mt-3">{message}</p>{status === 'error' && <button type="button" onClick={() => navigate('/projects')} className="mt-5 min-h-11 px-5 rounded-xl bg-white text-black">Back to projects</button>}</div></main>;
+  if (status === 'loading' && !session) return <main className="min-h-[100dvh] flex items-center justify-center p-6 bg-kxbg text-kxfg"><div className="text-center"><div className="text-lg font-semibold">KingxTech invitation</div><p className="text-sm text-kxmist mt-2">Redirecting you to sign in…</p></div></main>;
+  return <main className="min-h-[100dvh] flex items-center justify-center p-6 bg-kxbg text-kxfg"><div className="w-full max-w-md rounded-3xl border border-kxfg/10 bg-kxfg/[0.03] p-6 text-center"><div className="text-lg font-semibold">KingxTech invitation</div><p className="text-sm text-kxmist mt-3">{message}</p>{status === 'error' && <button type="button" onClick={() => navigate('/projects')} className="mt-5 min-h-11 px-5 rounded-xl bg-kxfg text-kxbg">Back to projects</button>}</div></main>;
 }

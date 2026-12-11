@@ -40,7 +40,7 @@ export default function ExploreSettingsCard({ projectId, published }) {
           {isPublic && (
             <label className="flex items-start gap-3 mt-3 cursor-pointer">
               <input type="checkbox" checked={codePublic} onChange={toggleCode} disabled={busy} className="mt-1 w-4 h-4 accent-[#7f74ff]" />
-              <span className="text-[12px] text-kxmist leading-relaxed"><span className="text-white">Also let people read my code.</span> They can view and copy your source files to learn from them. They cannot change anything. Environment variables and secrets are never shown, and files like .env are skipped.</span>
+              <span className="text-[12px] text-kxmist leading-relaxed"><span className="text-kxfg">Also let people read my code.</span> They can view and copy your source files to learn from them. They cannot change anything. Environment variables and secrets are never shown, and files like .env are skipped.</span>
             </label>
           )}
           {error && <p className="text-[12px] text-red-400 mt-2 break-words">{error}</p>}
@@ -52,9 +52,9 @@ export default function ExploreSettingsCard({ projectId, published }) {
           aria-label="Show this project in Explore"
           onClick={toggle}
           disabled={!published || isPublic === null || busy}
-          className={`shrink-0 mt-1 w-12 h-7 rounded-full p-0.5 transition-colors disabled:opacity-40 ${isPublic ? 'bg-kxblue' : 'bg-white/15'}`}
+          className={`shrink-0 mt-1 w-12 h-7 rounded-full p-0.5 transition-colors disabled:opacity-40 ${isPublic ? 'bg-kxblue' : 'bg-kxfg/15'}`}
         >
-          <span className={`block w-6 h-6 rounded-full bg-white transition-transform ${isPublic ? 'translate-x-5' : ''}`} />
+          <span className={`block w-6 h-6 rounded-full bg-kxfg transition-transform ${isPublic ? 'translate-x-5' : ''}`} />
         </button>
       </div>
     </Card>

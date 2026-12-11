@@ -45,10 +45,10 @@ function TicketThread({ ticket, onChanged }) {
   };
 
   return (
-    <div className="mt-3 pt-3 border-t border-white/10 flex flex-col gap-3">
+    <div className="mt-3 pt-3 border-t border-kxfg/10 flex flex-col gap-3">
       <p className="text-[13px] whitespace-pre-wrap break-words">{ticket.message}</p>
       {replies?.map((r) => (
-        <div key={r.id} className={`rounded-lg px-3 py-2 text-[13px] whitespace-pre-wrap break-words ${r.is_admin ? 'bg-kxpurple/10 border border-kxpurple/20' : 'bg-white/[0.03] border border-white/10'}`}>
+        <div key={r.id} className={`rounded-lg px-3 py-2 text-[13px] whitespace-pre-wrap break-words ${r.is_admin ? 'bg-kxpurple/10 border border-kxpurple/20' : 'bg-kxfg/[0.03] border border-kxfg/10'}`}>
           <p className="text-[11px] text-kxmist mb-1">{r.is_admin ? 'You (admin)' : 'User'} · {new Date(r.created_at).toLocaleString()}</p>
           {r.body}
         </div>
@@ -59,12 +59,12 @@ function TicketThread({ ticket, onChanged }) {
         rows={3}
         maxLength={5000}
         placeholder="Write a reply…"
-        className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none"
+        className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none"
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="glow" onClick={send} loading={busy} disabled={busy || !body.trim()}>Send reply</Button>
         {TICKET_STATUSES.filter((s) => s !== ticket.status).map((s) => (
-          <button key={s} type="button" disabled={busy} onClick={() => setStatus(s)} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-white/10 text-kxmist hover:text-white disabled:opacity-50">
+          <button key={s} type="button" disabled={busy} onClick={() => setStatus(s)} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-kxfg/10 text-kxmist hover:text-kxfg disabled:opacity-50">
             Mark {label(s)}
           </button>
         ))}
@@ -92,7 +92,7 @@ function SupportInbox() {
     <div className="flex flex-col gap-3">
       <div className="flex gap-2">
         {[['active', 'Needs attention'], ['all', 'All']].map(([key, text]) => (
-          <button key={key} type="button" onClick={() => setFilter(key)} className={`min-h-11 px-4 rounded-full text-[12.5px] border ${filter === key ? 'border-kxblue text-white bg-white/5' : 'border-white/10 text-kxmist'}`}>{text}</button>
+          <button key={key} type="button" onClick={() => setFilter(key)} className={`min-h-11 px-4 rounded-full text-[12.5px] border ${filter === key ? 'border-kxblue text-kxfg bg-kxfg/5' : 'border-kxfg/10 text-kxmist'}`}>{text}</button>
         ))}
       </div>
       {error && <p className="text-[12.5px] text-red-400">{error}</p>}
@@ -141,15 +141,15 @@ function ServerAllowance({ userId }) {
   const hrs = info.overview ? Math.round((info.overview.meters.hours.used / 3600000) * 10) / 10 : 0;
   const cap = info.overview && info.overview.meters.hours.limit ? Math.round((info.overview.meters.hours.limit / 3600000) * 10) / 10 : null;
   return (
-    <div className="rounded-lg border border-white/10 p-3 flex flex-col gap-2">
+    <div className="rounded-lg border border-kxfg/10 p-3 flex flex-col gap-2">
       <p className="font-medium">Server allowance</p>
       {info.overview
         ? <p className="text-kxmist">This month: {hrs} h{cap ? ` of ${cap} h` : ''} used. The multiplier scales every server limit on their plan (1 = normal).</p>
         : <p className="text-kxmist">This account is not on a plan with project servers.</p>}
       <div className="flex items-center gap-2">
-        <input value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" aria-label="Allowance multiplier" className="w-24 rounded-lg border border-white/12 bg-white/[0.02] px-3 py-2 text-sm outline-none focus:border-kxblue" />
+        <input value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" aria-label="Allowance multiplier" className="w-24 rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3 py-2 text-sm outline-none focus:border-kxblue" />
         <Button variant="subtle" onClick={save} loading={busy} disabled={busy}>Save</Button>
-        {[1, 2, 3].map((n) => <button key={n} type="button" onClick={() => setValue(String(n))} className="min-h-11 px-3 rounded-full text-[12px] border border-white/10 text-kxmist">{n}x</button>)}
+        {[1, 2, 3].map((n) => <button key={n} type="button" onClick={() => setValue(String(n))} className="min-h-11 px-3 rounded-full text-[12px] border border-kxfg/10 text-kxmist">{n}x</button>)}
       </div>
       {message && <p className={message === 'Saved.' ? 'text-kxmist' : 'text-red-400'}>{message}</p>}
     </div>
@@ -182,7 +182,7 @@ function AccountRow({ account, onChanged }) {
         <Badge tone={account.suspended ? 'beta' : 'default'}>{account.suspended ? 'suspended' : 'active'}</Badge>
       </button>
       {open && (
-        <div className="mt-3 pt-3 border-t border-white/10 flex flex-col gap-3 text-[12.5px]">
+        <div className="mt-3 pt-3 border-t border-kxfg/10 flex flex-col gap-3 text-[12.5px]">
           <p className="text-kxmist">Joined {new Date(account.created_at).toLocaleDateString()} · Last sign-in {account.last_sign_in_at ? new Date(account.last_sign_in_at).toLocaleString() : 'never'}</p>
           <ServerAllowance userId={account.user_id} />
           {account.suspended ? (
@@ -192,7 +192,7 @@ function AccountRow({ account, onChanged }) {
             </>
           ) : (
             <>
-              <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} placeholder="Reason for suspension (shown to the user)" className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
+              <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} placeholder="Reason for suspension (shown to the user)" className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
               <Button variant="glow" className="self-start" onClick={() => change(true)} loading={busy} disabled={busy}>Suspend account</Button>
             </>
           )}
@@ -218,7 +218,7 @@ function Accounts() {
 
   return (
     <div className="flex flex-col gap-3">
-      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or email" className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue" />
+      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or email" className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue" />
       {error && <p className="text-[12.5px] text-red-400">{error}</p>}
       {rows === null && !error && <SkeletonRows rows={5} avatar label="Loading accounts" />}
       {rows && visible.length === 0 && <p className="text-[13px] text-kxmist">No accounts match.</p>}
@@ -282,7 +282,7 @@ function FlagCard({ flag, onChanged }) {
         {Number(flag.user_open_flags) > 1 ? ` · ${flag.user_open_flags} open flags for this user` : ''}{flag.user_suspended ? ' · already suspended' : ''}
       </p>
       {flag.excerpt ? (
-        <p className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-[12.5px] font-mono whitespace-pre-wrap break-words">{flag.excerpt}</p>
+        <p className="rounded-lg border border-kxfg/10 bg-kxfg/[0.03] px-3 py-2 text-[12.5px] font-mono whitespace-pre-wrap break-words">{flag.excerpt}</p>
       ) : (
         <p className="text-[12px] text-kxmist">Text not stored for this category.</p>
       )}
@@ -290,8 +290,8 @@ function FlagCard({ flag, onChanged }) {
       {isNew && (
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={busy} onClick={() => resolve('dismissed')} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-white/10 text-kxmist hover:text-white disabled:opacity-50">Dismiss (false alarm)</button>
-            <button type="button" disabled={busy} onClick={() => resolve('confirmed')} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-white/10 text-kxmist hover:text-white disabled:opacity-50">Confirm abuse</button>
+            <button type="button" disabled={busy} onClick={() => resolve('dismissed')} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-kxfg/10 text-kxmist hover:text-kxfg disabled:opacity-50">Dismiss (false alarm)</button>
+            <button type="button" disabled={busy} onClick={() => resolve('confirmed')} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-kxfg/10 text-kxmist hover:text-kxfg disabled:opacity-50">Confirm abuse</button>
             <button type="button" disabled={busy || warned} onClick={() => setWarning(!warning)} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-amber-500/30 text-amber-300 hover:text-amber-200 disabled:opacity-50">{warned ? 'Warning sent' : 'Warn by email…'}</button>
             {!flag.user_suspended && (
               <button type="button" disabled={busy} onClick={() => setSuspending(!suspending)} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-red-500/30 text-red-300 hover:text-red-200 disabled:opacity-50">Suspend account…</button>
@@ -300,13 +300,13 @@ function FlagCard({ flag, onChanged }) {
           {warning && (
             <>
               <p className="text-[12px] text-kxmist">Sends a standard warning to {flag.user_email}. It never quotes their prompt. Add a note if you want.</p>
-              <textarea value={warnNote} onChange={(e) => setWarnNote(e.target.value)} rows={2} maxLength={500} placeholder="Optional note to include" className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
+              <textarea value={warnNote} onChange={(e) => setWarnNote(e.target.value)} rows={2} maxLength={500} placeholder="Optional note to include" className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
               <Button variant="glow" className="self-start" onClick={warn} loading={busy} disabled={busy}>Send warning</Button>
             </>
           )}
           {suspending && (
             <>
-              <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} placeholder="Reason (shown to the user)" className="w-full rounded-lg border border-white/12 bg-white/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
+              <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} placeholder="Reason (shown to the user)" className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue resize-none" />
               <Button variant="glow" className="self-start" onClick={suspend} loading={busy} disabled={busy}>Suspend and confirm flag</Button>
             </>
           )}
@@ -331,7 +331,7 @@ function Flags() {
     <div className="flex flex-col gap-3">
       <div className="flex gap-2">
         {[['open', 'Needs review'], ['all', 'All']].map(([key, text]) => (
-          <button key={key} type="button" onClick={() => setView(key)} className={`min-h-11 px-4 rounded-full text-[12.5px] border ${view === key ? 'border-kxblue text-white bg-white/5' : 'border-white/10 text-kxmist'}`}>{text}</button>
+          <button key={key} type="button" onClick={() => setView(key)} className={`min-h-11 px-4 rounded-full text-[12.5px] border ${view === key ? 'border-kxblue text-kxfg bg-kxfg/5' : 'border-kxfg/10 text-kxmist'}`}>{text}</button>
         ))}
       </div>
       <p className="text-[12px] text-kxmist leading-relaxed">Flags come from automatic checks on AI prompts and published sites. A flag is a reason to look, not proof. Items the AI judged harmless and low-risk are tucked under "All".</p>
@@ -355,7 +355,7 @@ function AuditLog() {
       {rows === null && !error && <SkeletonRows rows={4} />}
       {rows?.length === 0 && <p className="text-[13px] text-kxmist">No admin actions recorded yet.</p>}
       {rows?.map((r) => (
-        <div key={r.id} className="rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-[12.5px] break-words">
+        <div key={r.id} className="rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-3.5 py-2.5 text-[12.5px] break-words">
           <span className="font-mono text-kxblue">{r.action}</span>{' '}
           <span className="text-kxmist">{r.target_type} {String(r.target_id || '').slice(0, 8)} {r.details && Object.keys(r.details).length ? JSON.stringify(r.details) : ''}</span>
           <p className="text-[11px] text-kxmistdim">{new Date(r.created_at).toLocaleString()}</p>
@@ -383,7 +383,7 @@ export default function Admin() {
       </div>
       <div className="flex flex-wrap gap-2 mb-5">
         {[['support', 'Support inbox'], ['flags', 'Flags'], ['accounts', 'Accounts'], ['audit', 'Audit log']].map(([key, text]) => (
-          <button key={key} type="button" onClick={() => setTab(key)} className={`min-h-11 px-4 rounded-full text-[13px] border ${tab === key ? 'border-kxblue text-white bg-white/5' : 'border-white/10 text-kxmist'}`}>{text}</button>
+          <button key={key} type="button" onClick={() => setTab(key)} className={`min-h-11 px-4 rounded-full text-[13px] border ${tab === key ? 'border-kxblue text-kxfg bg-kxfg/5' : 'border-kxfg/10 text-kxmist'}`}>{text}</button>
         ))}
       </div>
       {tab === 'support' ? <SupportInbox /> : tab === 'flags' ? <Flags /> : tab === 'accounts' ? <Accounts /> : <AuditLog />}

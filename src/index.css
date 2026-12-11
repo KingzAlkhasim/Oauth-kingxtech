@@ -3,10 +3,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme colours as "R G B" so Tailwind can add opacity. Dark is the default. */
+:root {
+  --kx-bg: 9 9 11;
+  --kx-surface: 15 23 42;
+  --kx-surface2: 30 41 59;
+  --kx-mist: 148 163 184;
+  --kx-mistdim: 91 101 121;
+  --kx-blue: 0 163 255;
+  --kx-purple: 139 92 246;
+  --kx-pink: 217 70 198;
+  --kx-fg: 255 255 255;
+  color-scheme: dark;
+}
+
 html, body, #root { height: 100%; }
 body {
-  background: #09090B;
-  color: #fff;
+  background: rgb(var(--kx-bg));
+  color: rgb(var(--kx-fg));
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
 }

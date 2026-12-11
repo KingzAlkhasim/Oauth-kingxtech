@@ -50,14 +50,14 @@ export default function SiteServerCard({ projectId }) {
     <Card className="p-4 rounded-xl">
       <div className="flex items-center gap-2 mb-1">
         <Server size={15} className="text-kxpink" />
-        <h3 className="text-[14px] font-semibold">Server for your site <span className="ml-1 text-[10px] font-mono uppercase text-kxmist border border-white/15 rounded px-1.5 py-0.5">Pro</span></h3>
+        <h3 className="text-[14px] font-semibold">Server for your site <span className="ml-1 text-[10px] font-mono uppercase text-kxmist border border-kxfg/15 rounded px-1.5 py-0.5">Pro</span></h3>
       </div>
       <p className="text-[11.5px] text-kxmist leading-relaxed">
         Run your own Node server (an API) for things the browser can't do, like private keys, payments and custom logic. It goes to sleep when nobody is using it and wakes up in a few seconds on the next request.
       </p>
       {error && <p className="mt-3 text-[12px] text-red-300">{error}</p>}
       {notice && <p className="mt-3 text-[12px] text-green-300">{notice}</p>}
-      {logs && <pre className="mt-2 max-h-48 overflow-auto rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-[11px] text-red-200 whitespace-pre-wrap">{logs}</pre>}
+      {logs && <pre className="mt-2 max-h-48 overflow-auto rounded-lg border border-kxfg/10 bg-black/40 px-3 py-2 text-[11px] text-red-200 whitespace-pre-wrap">{logs}</pre>}
       {!info && !error && <SkeletonLines lines={2} className="mt-3" label="Loading server settings" />}
       {info && (
         <div className="mt-3 flex flex-col gap-3">
@@ -71,11 +71,11 @@ export default function SiteServerCard({ projectId }) {
           {info.settings.enabled && (
             <Button variant="subtle" className="self-start" onClick={start} loading={starting}>Wake it up now and test</Button>
           )}
-          <div className="rounded-lg border border-white/10 bg-black/40">
-            <div className="flex items-center justify-between pl-3 pr-1 border-b border-white/10">
+          <div className="rounded-lg border border-kxfg/10 bg-black/40">
+            <div className="flex items-center justify-between pl-3 pr-1 border-b border-kxfg/10">
               <span className="py-1 text-[10px] font-mono uppercase tracking-wider text-kxmist/60">Example</span>
               <button type="button" onClick={async () => { if (await copyText(snippetFor(projectId))) { setCopied(true); setTimeout(() => setCopied(false), 1600); } }}
-                className="inline-flex items-center gap-1 min-h-8 px-2 rounded-md text-[10.5px] text-kxmist hover:text-white hover:bg-white/10">
+                className="inline-flex items-center gap-1 min-h-8 px-2 rounded-md text-[10.5px] text-kxmist hover:text-kxfg hover:bg-kxfg/10">
                 {copied ? <Check size={11} className="text-green-400" /> : <Copy size={11} />}{copied ? 'Copied' : 'Copy'}
               </button>
             </div>

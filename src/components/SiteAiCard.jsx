@@ -73,7 +73,7 @@ export default function SiteAiCard({ projectId }) {
             <select
               value={form.modelCode}
               onChange={(e) => set({ modelCode: e.target.value })}
-              className="min-h-11 rounded-lg border border-white/12 bg-kxsurface2 px-3 text-[13px] text-white"
+              className="min-h-11 rounded-lg border border-kxfg/12 bg-kxsurface2 px-3 text-[13px] text-kxfg"
             >
               {!models.some((m) => m.code === form.modelCode) && <option value={form.modelCode}>{form.modelCode}</option>}
               {models.map((m) => <option key={m.code} value={m.code}>{m.label} (${m.costUsd.toFixed(2)} per message)</option>)}
@@ -88,7 +88,7 @@ export default function SiteAiCard({ projectId }) {
               maxLength={2000}
               rows={4}
               placeholder="You are the helpful assistant for Mama Put Bakery in Kaduna. Answer questions about our cakes, prices and opening hours."
-              className="rounded-lg border border-white/12 bg-kxsurface2 px-3 py-2 text-[13px] text-white"
+              className="rounded-lg border border-kxfg/12 bg-kxsurface2 px-3 py-2 text-[13px] text-kxfg"
             />
           </label>
 
@@ -100,7 +100,7 @@ export default function SiteAiCard({ projectId }) {
               max={5000}
               value={form.dailyLimit}
               onChange={(e) => set({ dailyLimit: e.target.value })}
-              className="min-h-11 rounded-lg border border-white/12 bg-kxsurface2 px-3 text-[13px] text-white"
+              className="min-h-11 rounded-lg border border-kxfg/12 bg-kxsurface2 px-3 text-[13px] text-kxfg"
             />
           </label>
 
@@ -110,13 +110,13 @@ export default function SiteAiCard({ projectId }) {
 
           <Button variant="glow" onClick={save} loading={saving}>Save</Button>
 
-          <div className="rounded-lg border border-white/10 bg-black/40">
-            <div className="flex items-center justify-between pl-3 pr-1 border-b border-white/10">
+          <div className="rounded-lg border border-kxfg/10 bg-black/40">
+            <div className="flex items-center justify-between pl-3 pr-1 border-b border-kxfg/10">
               <span className="py-1 text-[10px] font-mono uppercase tracking-wider text-kxmist/60">Paste into your site's JavaScript</span>
               <button
                 type="button"
                 onClick={async () => { if (await copyText(snippetFor(projectId))) { setCopied(true); setTimeout(() => setCopied(false), 1600); } }}
-                className="inline-flex items-center gap-1 min-h-8 px-2 rounded-md text-[10.5px] text-kxmist hover:text-white hover:bg-white/10"
+                className="inline-flex items-center gap-1 min-h-8 px-2 rounded-md text-[10.5px] text-kxmist hover:text-kxfg hover:bg-kxfg/10"
               >
                 {copied ? <Check size={11} className="text-green-400" /> : <Copy size={11} />}{copied ? 'Copied' : 'Copy'}
               </button>
