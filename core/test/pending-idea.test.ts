@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test, beforeEach } from 'node:test';
+import * as idea from '../../src/lib/pendingIdea.js';
 
 const store = new Map<string, string>();
 (globalThis as any).window = {
@@ -10,8 +11,7 @@ const store = new Map<string, string>();
   },
 };
 
-// @ts-ignore plain JS module from the frontend
-const idea = await import('../../src/lib/pendingIdea.js');
+
 
 beforeEach(() => store.clear());
 
