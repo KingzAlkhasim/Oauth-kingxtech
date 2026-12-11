@@ -23,6 +23,11 @@
   --kx-red-text: 252 165 165;
   --kx-sheet: 17 17 20;
   --kx-pill: 15 15 20;
+  --kx-glow1: 27 42 102;
+  --kx-glow2: 58 30 77;
+  --kx-band1: 16 26 61;
+  --kx-band2: 26 24 64;
+  --kx-band3: 42 24 56;
   color-scheme: dark;
 }
 
@@ -47,14 +52,6 @@ body {
   background: rgb(var(--kx-fg) / .03);
   border: 1px solid rgb(var(--kx-mist) / .12);
   backdrop-filter: blur(20px) saturate(140%);
-}
-
-.kx-bg-grid {
-  background-image:
-    linear-gradient(rgb(var(--kx-mist) / .06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--kx-mist) / .06) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, black, transparent 75%);
 }
 
 input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px rgb(var(--kx-surface)) inset; -webkit-text-fill-color: rgb(var(--kx-fg)); }
@@ -146,29 +143,9 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
   html.kxpert-docked .kx-ws-grid:not(.kx-ws-full) .kx-ws-editor { height: 72vh; }
 }
 
-/* Landing hero art (matches kingxtech.name.ng) */
-.lp-hero{background:radial-gradient(120% 90% at 82% 8%,#1c1a5e 0%,#0f1040 38%,#09090B 78%)}
-.lp-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.lp-dm{fill:rgba(120,100,255,.08);stroke:rgba(150,140,255,.28);stroke-width:1.2;transform-box:fill-box;transform-origin:center;transform:rotate(45deg)}
-.lp-dm.big{fill:rgba(120,100,255,.1);stroke:rgba(150,140,255,.4)}
-.lp-dt{fill:#a5b4ff;opacity:.7}
-.lp-h1 span{display:block}
-@media(prefers-reduced-motion:no-preference){
-  .lp-dm{animation:lpdmf 9s ease-in-out infinite}
-  .lp-dm.d2{animation-duration:12s;animation-delay:-3s}
-  .lp-dm.d3{animation-duration:10s;animation-delay:-6s}
-  .lp-dm.d4{animation-duration:7s;animation-delay:-2s}
-  .lp-dm.big{animation-duration:14s;animation-delay:-5s}
-  @keyframes lpdmf{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(60deg) translate(0,-18px)}}
-  .lp-dt{animation:lpdtp 4s ease-in-out infinite}
-  @keyframes lpdtp{0%,100%{opacity:.25}50%{opacity:.95}}
-  .lp-track{animation:lpmq 40s linear infinite}
-  .lp-view:hover .lp-track{animation-play-state:paused}
-  @keyframes lpmq{to{transform:translateX(-50%)}}
-}
-.lp-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.lp-track{display:flex;gap:12px;width:max-content;list-style:none;margin:0;padding:0}
-@media(prefers-reduced-motion:reduce){.lp-view{overflow-x:auto}}
+/* Soft backgrounds for sign-in and the first page: plain gradients (no blur), light on cheap phones */
+.kx-aura { background: radial-gradient(ellipse 70% 50% at 50% -5%, rgb(var(--kx-glow1) / .9), transparent 70%), radial-gradient(ellipse 45% 40% at 95% 8%, rgb(var(--kx-glow2) / .8), transparent 70%); }
+.kx-band { background: linear-gradient(135deg, rgb(var(--kx-band1)) 0%, rgb(var(--kx-band2)) 55%, rgb(var(--kx-band3)) 100%); }
 
 /* Workspace: fill the screen under the app header instead of a fixed 60-65% of it */
 .kx-ws-fill { height: calc(100dvh - 250px); min-height: 360px; }
@@ -238,6 +215,11 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
   --kx-red-text: 185 28 28;
   --kx-sheet: 255 255 255;
   --kx-pill: 255 255 255;
+  --kx-glow1: 207 224 255;
+  --kx-glow2: 247 211 234;
+  --kx-band1: 219 234 254;
+  --kx-band2: 237 233 254;
+  --kx-band3: 252 231 243;
   color-scheme: light;
 }
 /* Parts that stay dark in both themes (code editor, terminal-style output): put class "kx-dark" on them. */
@@ -246,6 +228,7 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
   --kx-mist: 148 163 184; --kx-mistdim: 91 101 121; --kx-blue: 0 163 255; --kx-purple: 139 92 246; --kx-pink: 217 70 198;
   --kx-fg: 255 255 255; --kx-text2: 161 161 170; --kx-text3: 228 228 231; --kx-text4: 212 212 216;
   --kx-violet-text: 196 181 253; --kx-green-text: 74 222 128; --kx-amber-text: 252 211 77; --kx-red-text: 252 165 165; --kx-sheet: 17 17 20; --kx-pill: 15 15 20;
+  --kx-glow1: 27 42 102; --kx-glow2: 58 30 77; --kx-band1: 16 26 61; --kx-band2: 26 24 64; --kx-band3: 42 24 56;
   color-scheme: dark; color: rgb(var(--kx-fg));
 }
 :root[data-theme="light"] .glass { background: rgb(255 255 255 / .7); box-shadow: 0 1px 2px rgb(15 18 41 / .05); }
@@ -277,8 +260,6 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
 :root[data-theme="light"] .kxpert-sheet { box-shadow: 0 -18px 60px rgba(15,18,41,.18); }
 :root[data-theme="light"] .kxpert-sheet-backdrop { background: rgba(15,18,41,.35); }
 :root[data-theme="light"] .kxpert-pill { box-shadow: 0 0 0 1px rgba(0,163,255,.1), 0 10px 34px -12px rgba(109,40,217,.3); }
-:root[data-theme="light"] .lp-hero { background: radial-gradient(120% 90% at 82% 8%, #D9E4FF 0%, #E9E5FD 42%, #EFF2FF 80%); }
-:root[data-theme="light"] .lp-dt { fill: #6D8CFF; }
 /* Faint lines are drawn with ink at low strength; on light they need more to be seen */
 :root[data-theme="light"] .border-kxfg\/5 { border-color: rgb(var(--kx-fg) / 0.15); }
 :root[data-theme="light"] .border-kxfg\/6 { border-color: rgb(var(--kx-fg) / 0.16); }
