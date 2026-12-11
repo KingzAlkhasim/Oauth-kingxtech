@@ -14,8 +14,8 @@ export default function Logo({ size = 32, withWordmark = true, className = '' })
         <circle cx="8" cy="20" r="1.6" fill="url(#kxLogoGrad)" />
         <circle cx="16" cy="9" r="1.6" fill="url(#kxLogoGrad)" />
         <circle cx="24" cy="20" r="1.6" fill="url(#kxLogoGrad)" />
-        <circle cx="11.5" cy="15.5" r="1.2" fill="#09090B" stroke="url(#kxLogoGrad)" strokeWidth="1.1" />
-        <circle cx="20.5" cy="15.5" r="1.2" fill="#09090B" stroke="url(#kxLogoGrad)" strokeWidth="1.1" />
+        <circle cx="11.5" cy="15.5" r="1.2" style={{ fill: 'rgb(var(--kx-bg))' }} stroke="url(#kxLogoGrad)" strokeWidth="1.1" />
+        <circle cx="20.5" cy="15.5" r="1.2" style={{ fill: 'rgb(var(--kx-bg))' }} stroke="url(#kxLogoGrad)" strokeWidth="1.1" />
       </svg>
       {withWordmark && (
         <span className="font-display font-semibold text-[17px] tracking-tight text-kxfg">

@@ -7,6 +7,7 @@ import useCurrentUser, { initials } from '../lib/useCurrentUser';
 import { LayoutDashboard, FolderKanban, Settings, LifeBuoy, LogOut, Menu, X, Search, TerminalSquare, Wallet, Globe, ShieldCheck, Gauge, Sparkles } from 'lucide-react';
 import { useKXpertShell } from './KXpertHost';
 import useIsAdmin from '../lib/admin';
+import ThemeSwitch from './ThemeSwitch';
 
 const NAV = [
   { to: '/welcome', label: 'Dashboard', icon: LayoutDashboard },
@@ -86,6 +87,7 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
             <p className="text-[11.5px] text-kxmistdim truncate">{user?.email}</p>
           </div>
         </div>
+        <ThemeSwitch className="mt-2 mb-1" />
         <button
           onClick={signOut}
           className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] text-kxmist hover:text-kxfg hover:bg-kxfg/[0.03] transition-colors mt-1"

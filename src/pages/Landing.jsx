@@ -50,14 +50,14 @@ export default function Landing() {
           <h1 className="lp-h1 font-display text-5xl sm:text-7xl font-bold tracking-tight leading-[1.05]">
             <span>Describe it.</span><span>Build it.</span><span>Ship it.</span>
           </h1>
-          <p className="text-[#b8b6ee] text-lg mt-6 max-w-xl leading-relaxed">
+          <p className="text-kxmist text-lg mt-6 max-w-xl leading-relaxed">
             One KingxTech account gets you into K-XpertAI, where an AI assistant builds your web app inside a real project. Publish it to a live address, connect your own domain and keep the code on GitHub.
           </p>
           <div className="flex flex-wrap items-center gap-3 mt-8">
             <Link to="/signup"><Button variant="glow">Start building free <ArrowRight size={16} className="ml-2 inline" /></Button></Link>
             <Link to="/login"><Button variant="ghost">Sign in</Button></Link>
           </div>
-          <p className="text-[13px] text-kxmist mt-5"><b className="font-medium text-kxfg/80">Free during the public beta.</b> <span className="text-[#7f74ff]">Made in Kaduna, Nigeria.</span></p>
+          <p className="text-[13px] text-kxmist mt-5"><b className="font-medium text-kxfg/80">Free during the public beta.</b> <span className="text-kxpurple">Made in Kaduna, Nigeria.</span></p>
         </div>
 
         <section aria-label="KingxTech products" className="mt-16 sm:mt-24">
