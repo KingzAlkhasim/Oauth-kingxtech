@@ -3,11 +3,28 @@
 const KEY = 'kx-theme';
 const listeners = new Set();
 
-export function getThemeChoice() {
+const SHARED_HOST = /(^|\.)kingxtech\.name\.ng$/;
+const ok = (t) => (t === 'light' || t === 'dark' || t === 'auto' ? t : '');
+
+// One cookie on .kingxtech.name.ng so the main site, sign-in and the dashboard share the same choice.
+function readCookie() {
   try {
-    const t = window.localStorage.getItem(KEY);
-    return t === 'light' || t === 'dark' || t === 'auto' ? t : 'dark';
-  } catch { return 'dark'; }
+    const m = document.cookie.match(/(?:^|;\s*)kx-theme=([a-z]+)/);
+    return m ? ok(m[1]) : '';
+  } catch { return ''; }
+}
+function writeCookie(choice) {
+  try {
+    if (!SHARED_HOST.test(window.location.hostname)) return;
+    document.cookie = `kx-theme=${choice}; Domain=.kingxtech.name.ng; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
+  } catch { /* cookies blocked: this address still remembers it */ }
+}
+
+export function getThemeChoice() {
+  // The cookie is shared by every address, so it wins over this address's own copy.
+  const shared = readCookie();
+  if (shared) return shared;
+  try { return ok(window.localStorage.getItem(KEY)) || 'dark'; } catch { return 'dark'; }
 }
 
 export function resolvedTheme(choice = getThemeChoice()) {
@@ -26,6 +43,7 @@ export function applyTheme(choice = getThemeChoice()) {
 }
 
 export function setThemeChoice(choice) {
+  writeCookie(choice);
   try {
     window.localStorage.setItem(KEY, choice);
   } catch { /* storage blocked: the choice lasts until the page closes */ }
