@@ -157,7 +157,7 @@ function MarkdownMessage({ text }) {
             const lang = /language-(\w+)/.exec(className)?.[1];
             const raw = String(child?.props?.children ?? '').replace(/\n$/, '');
             return (
-              <div className="my-2 min-w-0 max-w-full rounded-lg border border-kxpurple/30 bg-black overflow-hidden">
+              <div className="my-2 min-w-0 max-w-full rounded-lg border border-kxpurple/30 bg-black overflow-hidden kx-dark">
                 <div className="flex items-center justify-between gap-2 pl-3 pr-1 border-b border-kxfg/10">
                   <span className="py-1 text-[10px] font-mono uppercase tracking-wider text-kxmist/60">{lang || 'code'}</span>
                   <CopyButton text={raw} label="Copy code" />
@@ -818,7 +818,7 @@ export default function KXpertDrawer({ embedded = false }) {
                     m.role === 'user'
                       ? 'self-end bg-kxsurface2'
                       : m.type === 'tool'
-                        ? 'self-start bg-black border border-kxpurple/30 font-mono text-green-400'
+                        ? 'self-start bg-black border border-kxpurple/30 font-mono text-green-400 kx-dark'
                         : embedded
                           ? 'self-start max-w-full !px-0 text-kxmist'
                           : 'self-start border border-kxfg/10 bg-kxfg/[0.02] text-kxmist'

@@ -1,12 +1,13 @@
-// Light / Dark / Auto. "auto" follows the phone. The choice is saved on this device.
+// Light / Dark / Auto. Dark is the default until the person chooses. "auto" follows the phone.
+// The choice is saved on this device (each address, such as auth. and dashboard., keeps its own).
 const KEY = 'kx-theme';
 const listeners = new Set();
 
 export function getThemeChoice() {
   try {
     const t = window.localStorage.getItem(KEY);
-    return t === 'light' || t === 'dark' ? t : 'auto';
-  } catch { return 'auto'; }
+    return t === 'light' || t === 'dark' || t === 'auto' ? t : 'dark';
+  } catch { return 'dark'; }
 }
 
 export function resolvedTheme(choice = getThemeChoice()) {
@@ -26,8 +27,7 @@ export function applyTheme(choice = getThemeChoice()) {
 
 export function setThemeChoice(choice) {
   try {
-    if (choice === 'auto') window.localStorage.removeItem(KEY);
-    else window.localStorage.setItem(KEY, choice);
+    window.localStorage.setItem(KEY, choice);
   } catch { /* storage blocked: the choice lasts until the page closes */ }
   applyTheme(choice);
 }

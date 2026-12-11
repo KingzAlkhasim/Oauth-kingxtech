@@ -1859,7 +1859,7 @@ export default function ProjectWorkspace() {
                   </div>
                 </div>
               ) : (
-                <div className="flex-1 min-h-0 overflow-hidden rounded-lg border border-kxfg/10">
+                <div className="flex-1 min-h-0 overflow-hidden rounded-lg border border-kxfg/10 kx-dark">
                   <CodeMirror value={content} height="100%" theme={vscodeDark} readOnly={aiTyping} onCreateEditor={(view) => { editorViewRef.current = view; }} extensions={languageForPath(selectedPath) ? [languageForPath(selectedPath)] : []} onChange={(value) => { if (aiTypingRef.current) return; setContent(value); setDirty(true); }} basicSetup={{ foldGutter: true, highlightActiveLine: true }} style={{ height: '100%', fontSize: '13px' }} />
                 </div>
               )}

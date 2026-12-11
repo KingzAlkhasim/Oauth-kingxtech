@@ -70,7 +70,7 @@ function groupByDay(items) {
 export function Button({ children, variant = 'primary', className = '', loading = false, ...props }) {
   const base = 'inline-flex items-center justify-center gap-2 rounded-full font-semibold text-sm px-5 py-2.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed';
   const variants = {
-    primary: 'bg-kxfg text-[#0a0a0c] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-8px_rgba(0,163,255,.55)]',
+    primary: 'bg-kxfg text-kxbg hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-8px_rgba(0,163,255,.55)]',
     glow: 'bg-kx-gradient bg-[length:160%_160%] text-kxon hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-6px_rgba(139,92,246,.55)]',
     ghost: 'bg-transparent border border-kxfg/15 text-kxfg hover:border-kxfg/35 hover:bg-kxfg/5',
     subtle: 'bg-kxfg/5 border border-kxfg/10 text-kxfg hover:bg-kxfg/10',

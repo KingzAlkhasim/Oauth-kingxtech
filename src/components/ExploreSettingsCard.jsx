@@ -39,7 +39,7 @@ export default function ExploreSettingsCard({ projectId, published }) {
           </p>
           {isPublic && (
             <label className="flex items-start gap-3 mt-3 cursor-pointer">
-              <input type="checkbox" checked={codePublic} onChange={toggleCode} disabled={busy} className="mt-1 w-4 h-4 accent-[#7f74ff]" />
+              <input type="checkbox" checked={codePublic} onChange={toggleCode} disabled={busy} className="mt-1 w-4 h-4 accent-kxpurple" />
               <span className="text-[12px] text-kxmist leading-relaxed"><span className="text-kxfg">Also let people read my code.</span> They can view and copy your source files to learn from them. They cannot change anything. Environment variables and secrets are never shown, and files like .env are skipped.</span>
             </label>
           )}
