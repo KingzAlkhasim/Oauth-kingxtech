@@ -29,8 +29,8 @@ export default function Landing() {
         </header>
 
         <main className="max-w-3xl mx-auto px-4 sm:px-6 pt-14 sm:pt-24 pb-20 text-center">
-          <h1 className="font-display text-5xl sm:text-7xl font-bold tracking-tight leading-[1.05]" style={{ textWrap: 'balance' }}>
-            Describe it. Build it. Ship it.
+          <h1 className="font-display text-5xl sm:text-7xl font-bold tracking-tight leading-[1.05]">
+            <span className="inline-block">Describe it.</span> <span className="inline-block">Build it.</span> <span className="inline-block">Ship it.</span>
           </h1>
           <p className="text-kxmist text-lg sm:text-xl mt-6 max-w-xl mx-auto leading-relaxed">
             One KingxTech account gets you into <span className="whitespace-nowrap">K-XpertAI</span>, an AI that builds your web app inside a real project. Publish it to a live address, connect your own domain and keep the code on GitHub.
