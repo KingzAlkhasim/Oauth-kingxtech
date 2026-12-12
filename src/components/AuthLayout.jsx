@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
+import ThemeSwitch from './ThemeSwitch';
 
 export default function AuthLayout({ children, side }) {
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-kxbg text-kxfg">
       <div className="kx-aura flex flex-col justify-between px-6 py-8 sm:px-10 lg:px-14 lg:py-12">
-        <Link to="/" className="self-start"><Logo /></Link>
+        <div className="flex items-center justify-between gap-3">
+          <Link to="/"><Logo /></Link>
+          <ThemeSwitch />
+        </div>
 
         <div className="w-full max-w-sm mx-auto py-10">
           {children}

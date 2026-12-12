@@ -5,9 +5,18 @@ import { initTheme } from './lib/theme.js'
 initTheme()
 import './lib/webmcp.js'
 import App from './App.jsx'
+import { AUTH_HOST, dashboardEnabled } from './lib/hosts.js'
 
 // KingxTech PWA + legacy API bridge. One service worker owns the root scope.
-if ('serviceWorker' in navigator) {
+// The sign-in address (auth.) is not an app to install, so it gets no manifest and no new service worker.
+const onSignInHost = dashboardEnabled && window.location.hostname === AUTH_HOST
+if (!onSignInHost) {
+  const link = document.createElement('link')
+  link.rel = 'manifest'
+  link.href = '/manifest.webmanifest'
+  document.head.appendChild(link)
+}
+if ('serviceWorker' in navigator && !onSignInHost) {
   const api = encodeURIComponent(import.meta.env.VITE_API_BASE_URL || '')
   navigator.serviceWorker.register(`/sw.js?api=${api}`, { updateViaCache: 'none' }).catch(() => {})
 }

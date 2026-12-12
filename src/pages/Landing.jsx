@@ -3,6 +3,7 @@ import Logo from '../components/Logo';
 import { Button } from '../components/ui';
 import { ShieldCheck, KeyRound, Sparkles, Cloud, Cpu, GitBranch, Bot, Code2, MoreHorizontal, ArrowRight } from 'lucide-react';
 import useSeo from '../lib/useSeo';
+import ThemeSwitch from '../components/ThemeSwitch';
 
 const PRODUCTS = [
   { icon: Sparkles, name: 'K-XpertAI', sub: 'AI that builds your project', tag: 'Live' },
@@ -22,6 +23,7 @@ export default function Landing() {
         <header className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-6">
           <Logo />
           <div className="flex items-center gap-3">
+            <ThemeSwitch />
             <Link to="/docs" className="min-h-11 inline-flex items-center px-2 text-[14px] text-kxmist hover:text-kxfg">Docs</Link>
             <Link to="/login"><Button variant="ghost">Sign in</Button></Link>
             <Link to="/signup"><Button variant="glow">Create account</Button></Link>
@@ -44,14 +46,16 @@ export default function Landing() {
       </div>
 
       <section aria-label="KingxTech products" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {PRODUCTS.map(({ icon: Icon, name, sub, tag }) => (
-            <div key={name} className="rounded-2xl border border-kxfg/10 bg-kxsurface flex items-center gap-3 pl-3 pr-4 py-3">
-              <span className="w-10 h-10 rounded-xl bg-kxpurple/12 text-kxpurple grid place-items-center shrink-0"><Icon size={20} /></span>
-              <span className="min-w-0 flex-1"><b className="block text-[15px] font-semibold truncate">{name}</b><small className="block text-[13px] text-kxmist truncate">{sub}</small></span>
-              <em className="not-italic text-[12px] text-kxmist border border-kxfg/12 rounded-full px-2.5 py-0.5">{tag}</em>
-            </div>
-          ))}
+        <div className="kx-marquee" aria-label="Our products">
+          <ul className="kx-marquee-track">
+            {[...PRODUCTS, ...PRODUCTS].map(({ icon: Icon, name, sub, tag }, i) => (
+              <li key={name + i} aria-hidden={i >= PRODUCTS.length ? 'true' : undefined} className="rounded-2xl border border-kxfg/10 bg-kxsurface flex items-center gap-3 pl-3 pr-4 py-3 w-[290px] shrink-0">
+                <span className="w-10 h-10 rounded-xl bg-kxpurple/12 text-kxpurple grid place-items-center shrink-0"><Icon size={20} /></span>
+                <span className="min-w-0 flex-1"><b className="block text-[15px] font-semibold truncate">{name}</b><small className="block text-[13px] text-kxmist truncate">{sub}</small></span>
+                <em className="not-italic text-[12px] text-kxmist border border-kxfg/12 rounded-full px-2.5 py-0.5">{tag}</em>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="grid sm:grid-cols-3 gap-4 mt-10 text-left">

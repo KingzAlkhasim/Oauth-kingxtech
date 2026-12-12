@@ -87,7 +87,7 @@ export default function DashboardShell({ children, fullWidth = false, bare = fal
             <p className="text-[11.5px] text-kxmistdim truncate">{user?.email}</p>
           </div>
         </div>
-        <ThemeSwitch className="mt-2 mb-1" />
+        <ThemeSwitch className="mt-2 mb-1 self-start" />
         <button
           onClick={signOut}
           className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] text-kxmist hover:text-kxfg hover:bg-kxfg/[0.03] transition-colors mt-1"

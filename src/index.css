@@ -273,3 +273,14 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
 :root[data-theme="light"] .hover\:border-kxfg\/25:hover { border-color: rgb(var(--kx-fg) / 0.38); }
 :root[data-theme="light"] .hover\:border-kxfg\/30:hover { border-color: rgb(var(--kx-fg) / 0.38); }
 :root[data-theme="light"] .hover\:border-kxfg\/35:hover { border-color: rgb(var(--kx-fg) / 0.38); }
+
+/* Products marquee: moves with transform only, stops on hover/touch, and is a plain scroll row for people who prefer less motion */
+.kx-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.kx-marquee-track { display: flex; gap: 12px; width: max-content; animation: kx-marquee 46s linear infinite; will-change: transform; list-style: none; margin: 0; padding: 0; }
+.kx-marquee:hover .kx-marquee-track, .kx-marquee:active .kx-marquee-track { animation-play-state: paused; }
+@keyframes kx-marquee { to { transform: translateX(calc(-50% - 6px)); } }
+@media (prefers-reduced-motion: reduce) {
+  .kx-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .kx-marquee-track { animation: none; }
+  .kx-marquee-track li[aria-hidden="true"] { display: none; }
+}
