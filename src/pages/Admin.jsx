@@ -181,7 +181,7 @@ function AccountRow({ account, onChanged }) {
       <button type="button" onClick={() => setOpen(!open)} className="w-full text-left flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-medium break-words">{account.full_name || account.email}</p>
-          {account.product_use && <p className="text-[12px] text-kxpurple">{PRODUCT_TEXT[account.product_use]}{account.altrobots_plan ? ` · AltroBots ${account.altrobots_plan}` : ''}</p>}
+          {account.product_use && <p className="text-[12px] text-kxpurple">{PRODUCT_TEXT[account.product_use]}{account.altrobots_plan ? ` · AltroBots ${account.altrobots_plan}` : ''}{account.signup_origin ? ` · signed up on ${account.signup_origin === 'altrobots' ? 'AltroBots' : 'KingxTech'}` : ''}</p>}
           <p className="text-[12px] text-kxmist break-words">{account.email} · {account.plan} · {account.project_count} project{Number(account.project_count) === 1 ? '' : 's'} · {account.ai_requests_30d} AI requests (30d)</p>
         </div>
         <Badge tone={account.suspended ? 'beta' : 'default'}>{account.suspended ? 'suspended' : 'active'}</Badge>

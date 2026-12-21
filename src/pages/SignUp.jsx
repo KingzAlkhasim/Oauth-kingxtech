@@ -96,6 +96,7 @@ export default function SignUp() {
       options: {
         emailRedirectTo: `https://auth.kingxtech.name.ng/confirmed${redirectTarget ? `?redirect=${encodeURIComponent(redirectTarget)}` : ''}`,
         data: {
+          signup_origin: 'kingxtech',
           full_name: form.fullName,
           username: form.username,
           developer_role: form.role,
