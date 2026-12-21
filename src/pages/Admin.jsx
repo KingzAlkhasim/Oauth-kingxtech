@@ -10,6 +10,7 @@ import useSeo from '../lib/useSeo';
 import useRequireAuth from '../lib/useRequireAuth';
 import useIsAdmin, {
   TICKET_STATUSES, adminListTickets, adminListReplies, adminReply, adminSetStatus, adminAuditLog,
+  FORM_TYPES, FORM_STATUSES, adminListForms, adminSetFormStatus,
 } from '../lib/admin';
 import { friendlyError } from '../lib/errors';
 
@@ -156,6 +157,9 @@ function ServerAllowance({ userId }) {
   );
 }
 
+const PRODUCT_TEXT = { kingxtech: 'KingxTech user', altrobots: 'AltroBots user only', both: 'KingxTech and AltroBots' };
+const PRODUCT_FILTERS = [['all', 'All'], ['kingxtech', 'KingxTech'], ['altrobots', 'AltroBots only'], ['both', 'Both']];
+
 function AccountRow({ account, onChanged }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
@@ -177,6 +181,7 @@ function AccountRow({ account, onChanged }) {
       <button type="button" onClick={() => setOpen(!open)} className="w-full text-left flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-medium break-words">{account.full_name || account.email}</p>
+          {account.product_use && <p className="text-[12px] text-kxpurple">{PRODUCT_TEXT[account.product_use]}{account.altrobots_plan ? ` · AltroBots ${account.altrobots_plan}` : ''}</p>}
           <p className="text-[12px] text-kxmist break-words">{account.email} · {account.plan} · {account.project_count} project{Number(account.project_count) === 1 ? '' : 's'} · {account.ai_requests_30d} AI requests (30d)</p>
         </div>
         <Badge tone={account.suspended ? 'beta' : 'default'}>{account.suspended ? 'suspended' : 'active'}</Badge>
@@ -207,6 +212,7 @@ function Accounts() {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
+  const [product, setProduct] = useState('all');
   const refresh = useCallback(async () => {
     const { data, error: e } = await adminListAccounts();
     if (e) setError(friendlyError(e)); else setRows(data || []);
@@ -214,11 +220,20 @@ function Accounts() {
   useEffect(() => { refresh(); }, [refresh]);
 
   const q = query.trim().toLowerCase();
-  const visible = (rows || []).filter((r) => !q || `${r.email} ${r.full_name || ''}`.toLowerCase().includes(q));
+  const visible = (rows || []).filter((r) => (!q || `${r.email} ${r.full_name || ''}`.toLowerCase().includes(q))
+    && (product === 'all' || r.product_use === product));
+  const counts = (rows || []).reduce((m, r) => { if (r.product_use) m[r.product_use] = (m[r.product_use] || 0) + 1; return m; }, {});
 
   return (
     <div className="flex flex-col gap-3">
       <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or email" className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue" />
+      {rows?.[0]?.product_use !== undefined && (
+        <div className="flex flex-wrap gap-2">
+          {PRODUCT_FILTERS.map(([key, text]) => (
+            <button key={key} type="button" onClick={() => setProduct(key)} className={`min-h-11 px-4 rounded-full text-[12.5px] border ${product === key ? 'border-kxblue text-kxfg bg-kxfg/5' : 'border-kxfg/10 text-kxmist'}`}>{text}{key !== 'all' ? ` (${counts[key] || 0})` : ''}</button>
+          ))}
+        </div>
+      )}
       {error && <p className="text-[12.5px] text-red-400">{error}</p>}
       {rows === null && !error && <SkeletonRows rows={5} avatar label="Loading accounts" />}
       {rows && visible.length === 0 && <p className="text-[13px] text-kxmist">No accounts match.</p>}
@@ -343,6 +358,67 @@ function Flags() {
   );
 }
 
+const FORM_FIELDS = [['message', 'Message'], ['product', 'Product'], ['issue', 'Issue'], ['company', 'Company'], ['proposal', 'Proposal']];
+
+function FormCard({ form, onChanged }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const setStatus = async (status) => {
+    setBusy(true); setError('');
+    const { error: e } = await adminSetFormStatus(form.id, status);
+    setBusy(false);
+    if (e) { setError(friendlyError(e)); return; }
+    onChanged();
+  };
+  return (
+    <Card className="p-4 rounded-xl flex flex-col gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge tone={form.status === 'new' ? 'beta' : 'default'}>{form.status}</Badge>
+        <span className="text-[13px] font-medium">{label(form.form_type)}</span>
+        <span className="text-[11.5px] text-kxmist">{new Date(form.created_at).toLocaleString()}</span>
+      </div>
+      <p className="text-[12.5px] text-kxmist break-words">
+        {form.name ? `${form.name} · ` : ''}{form.email ? <a href={`mailto:${form.email}`} className="text-kxblue">{form.email}</a> : 'no email'}
+      </p>
+      {FORM_FIELDS.filter(([k]) => form[k]).map(([k, text]) => (
+        <p key={k} className="text-[12.5px] break-words whitespace-pre-wrap"><span className="text-kxmist">{text}: </span>{form[k]}</p>
+      ))}
+      <div className="flex flex-wrap gap-2 pt-1">
+        {FORM_STATUSES.filter((st) => st !== form.status).map((st) => (
+          <button key={st} type="button" disabled={busy} onClick={() => setStatus(st)} className="min-h-11 px-3 text-[12.5px] rounded-lg border border-kxfg/10 text-kxmist hover:text-kxfg disabled:opacity-50">Mark {st}</button>
+        ))}
+      </div>
+      {error && <p className="text-[12.5px] text-red-400">{error}</p>}
+    </Card>
+  );
+}
+
+function Forms() {
+  const [type, setType] = useState('all');
+  const [rows, setRows] = useState(null);
+  const [error, setError] = useState('');
+  const refresh = useCallback(async () => {
+    const { data, error: e } = await adminListForms(type);
+    if (e) setError(friendlyError(e)); else { setError(''); setRows(data || []); }
+  }, [type]);
+  useEffect(() => { setRows(null); refresh(); }, [refresh]);
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        {FORM_TYPES.map(([key, text]) => (
+          <button key={key} type="button" onClick={() => setType(key)} className={`min-h-11 px-4 rounded-full text-[12.5px] border ${type === key ? 'border-kxblue text-kxfg bg-kxfg/5' : 'border-kxfg/10 text-kxmist'}`}>{text}</button>
+        ))}
+      </div>
+      <p className="text-[12px] text-kxmist leading-relaxed">Messages and waitlist sign-ups from kingxtech.name.ng. Newest first. Replies go by email.</p>
+      {error && <p className="text-[12.5px] text-red-400">{error}</p>}
+      {rows === null && !error && <SkeletonRows rows={3} label="Loading forms" />}
+      {rows?.length === 0 && <p className="text-[13px] text-kxmist">Nothing here yet.</p>}
+      {rows?.map((f) => <FormCard key={f.id} form={f} onChanged={refresh} />)}
+    </div>
+  );
+}
+
 function AuditLog() {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState('');
@@ -382,11 +458,11 @@ export default function Admin() {
         <h1 className="font-display text-2xl">Admin</h1>
       </div>
       <div className="flex flex-wrap gap-2 mb-5">
-        {[['support', 'Support inbox'], ['flags', 'Flags'], ['accounts', 'Accounts'], ['audit', 'Audit log']].map(([key, text]) => (
+        {[['support', 'Support inbox'], ['flags', 'Flags'], ['accounts', 'Accounts'], ['forms', 'Forms'], ['audit', 'Audit log']].map(([key, text]) => (
           <button key={key} type="button" onClick={() => setTab(key)} className={`min-h-11 px-4 rounded-full text-[13px] border ${tab === key ? 'border-kxblue text-kxfg bg-kxfg/5' : 'border-kxfg/10 text-kxmist'}`}>{text}</button>
         ))}
       </div>
-      {tab === 'support' ? <SupportInbox /> : tab === 'flags' ? <Flags /> : tab === 'accounts' ? <Accounts /> : <AuditLog />}
+      {tab === 'support' ? <SupportInbox /> : tab === 'flags' ? <Flags /> : tab === 'accounts' ? <Accounts /> : tab === 'forms' ? <Forms /> : <AuditLog />}
     </DashboardShell>
   );
 }

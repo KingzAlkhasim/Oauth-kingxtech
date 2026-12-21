@@ -34,3 +34,9 @@ export const adminSetStatus = (ticketId, status) =>
 
 export const adminAuditLog = () =>
   supabase.from('admin_audit_log').select('*').order('created_at', { ascending: false }).limit(100);
+
+export const FORM_TYPES = [['all', 'All'], ['waitlist', 'Waitlist'], ['general', 'General'], ['support', 'Support'], ['feedback', 'Feedback'], ['partnership', 'Partnership']];
+export const FORM_STATUSES = ['new', 'read', 'replied', 'done'];
+
+export const adminListForms = (type = 'all') => supabase.rpc('admin_list_forms', { p_type: type });
+export const adminSetFormStatus = (id, status) => supabase.rpc('admin_set_form_status', { p_id: id, p_status: status });
