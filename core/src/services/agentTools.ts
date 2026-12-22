@@ -146,6 +146,19 @@ export function buildAgentTimeoutSummary(steps: ToolStep[]): string {
 
 export const TOOL_DEFS: ToolDef[] = [
   {
+    name: 'proposeProject',
+    description:
+      'Ask the user for permission to create a new project. This does NOT create anything: the chat shows a card with Allow and Deny buttons. Use it only when the user asks for a new project, or asks you to build a website or app while no project is open. Call it once, then end your turn.',
+    parameters: {
+      type: 'object',
+      properties: {
+        name: { type: 'string', description: 'A short project name, at most 60 characters.' },
+        description: { type: 'string', description: 'One short sentence saying what the project is.' },
+      },
+      required: ['name'],
+    },
+  },
+  {
     name: 'checkLiveSite',
     description:
       "Open this project's published website like a visitor and report what loads: the page status, title, a preview of the visible text, and whether the scripts, stylesheets, icons and images it points to really exist and have the right type. Use it after the user publishes, or when they say the live site is blank or broken. It cannot run JavaScript, so it cannot see content that a script draws, and it only checks this project's own site. Takes no arguments.",
@@ -235,16 +248,32 @@ export const TOOL_DEFS: ToolDef[] = [
   },
 ];
 
+export function cleanProjectProposal(args: Record<string, unknown>): { name: string; description: string } | null {
+  const text = (value: unknown, max: number) =>
+    typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max).trim() : '';
+  const name = text(args?.name, 60);
+  return name ? { name, description: text(args?.description, 200) } : null;
+}
+
+/** The proposal to show as an Allow / Deny card: the last successful one of this turn. */
+export function projectProposalFrom(steps: ToolStep[]): { name: string; description: string } | null {
+  const step = [...(steps || [])].reverse().find((s) => s.tool === 'proposeProject' && s.status === 'ok');
+  return step ? cleanProjectProposal(step.args) : null;
+}
+
 export function toolsForContext(ctx: ProjectContext): ToolDef[] {
   // Web search is offered only when it is configured, and never on the public API.
   const searchOk = webSearchAvailable() && !ctx.publicApi;
+  // Proposing a project is only for the signed-in chat (it needs the Allow/Deny card) and never in Plan mode.
+  const canPropose = !ctx.publicApi && !ctx.readOnly;
   const base = (() => {
     if (!ctx.projectId) return TOOL_DEFS.filter((t) => t.name === 'executeTerminalCommand');
     if (ctx.readOnly) return TOOL_DEFS.filter((t) => !MUTATING_TOOLS.includes(t.name));
     return TOOL_DEFS;
   })();
-  const withoutSearch = base.filter((t) => t.name !== 'webSearch' && t.name !== 'checkLiveSite');
+  const withoutSearch = base.filter((t) => !['webSearch', 'checkLiveSite', 'proposeProject'].includes(t.name));
   const extras: ToolDef[] = [];
+  if (canPropose) extras.push(TOOL_DEFS.find((t) => t.name === 'proposeProject')!);
   if (ctx.projectId && !ctx.publicApi) extras.push(TOOL_DEFS.find((t) => t.name === 'checkLiveSite')!);
   if (searchOk) extras.push(TOOL_DEFS.find((t) => t.name === 'webSearch')!);
   return [...withoutSearch, ...extras];
@@ -267,6 +296,8 @@ never on any other user's data or the underlying server. Every change you make
 is versioned and can be undone by the user, and the user reviews a summary of
 everything you changed after each turn — so make deliberate, well-explained
 changes rather than speculative ones.
+
+You may have a proposeProject tool. When the user asks for a new project, or asks you to build a website or app and no project is open, call it with a short name and one-sentence description, then tell them in one or two simple sentences to press Allow on the card. You have not created anything until they allow it, so never say the project exists, and do not paste the code in chat while you wait. If you do not have this tool and no project is open, tell them to create one in Projects, or to switch to Build mode.
 
 IMPORTANT: after using any tools, you MUST always end your turn with a short
 natural-language message to the user explaining what you did and why, in
@@ -376,6 +407,15 @@ async function runToolInner(
     }
 
     switch (name) {
+      case 'proposeProject': {
+        const proposal = cleanProjectProposal(args);
+        if (!proposal || ctx.publicApi || ctx.readOnly) {
+          const error = proposal ? 'A new project cannot be proposed here.' : 'Give the project a short name.';
+          return { result: { ok: false, error }, step: { tool: name, args, status: 'error', summary: error } };
+        }
+        result = { ok: true, created: false, message: 'The user now sees an Allow / Deny card. Nothing is created yet. End your turn and ask them to press Allow.' };
+        return { result, step: { tool: name, args: { ...proposal }, status: 'ok', summary: `Asked permission to create "${proposal.name}".` } };
+      }
       case 'checkLiveSite': {
         const outcome = await checkLiveSite(ctx.userId, ctx.projectId);
         if (!outcome.ok) {
