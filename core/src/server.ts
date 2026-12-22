@@ -955,7 +955,8 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
       try{
         const estimated=!usageSeen||(usageTotals.inputTokens+usageTotals.outputTokens===0);
         if(estimated){usageTotals.inputTokens=Math.max(1,Math.ceil(cleanPrompt.length/2));usageTotals.outputTokens=model.minTier==='free'?Math.ceil(finalAiText.length/2):Math.max(512,Math.ceil(finalAiText.length/2));usageTotals.cachedInputTokens=0;usageTotals.cacheCreationInputTokens=0;}
-        const costUsd=computeCostUsd(model.code,usageTotals),limits=usageTier==='free'?{sessionHours:5,weekDays:7}:PLAN_LIMITS[usageTier];
+        // The Free plan has its own message credits, so free models add nothing to its dollar windows.
+        const costUsd=usageTier==='free'&&model.minTier==='free'?0:computeCostUsd(model.code,usageTotals),limits=usageTier==='free'?{sessionHours:5,weekDays:7}:PLAN_LIMITS[usageTier];
         await recordAiUsage({userId,projectId:activeProjectId,source:activeProjectId?'agent':'chat',provider:model.provider,modelCode:model.code,inputTokens:usageTotals.inputTokens,outputTokens:usageTotals.outputTokens,cachedInputTokens:usageTotals.cachedInputTokens,cacheCreationInputTokens:usageTotals.cacheCreationInputTokens,costUsd,tier:usageTier,estimated,sessionHours:limits.sessionHours,weekDays:limits.weekDays});
       }catch(ledgerError){console.error('[ai-usage-ledger] Failed to record usage; request response is preserved:',ledgerError)}
     }

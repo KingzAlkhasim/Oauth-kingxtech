@@ -40,6 +40,7 @@ export const REGISTRY: ModelOption[] = [
   { code: 'flash', provider: 'gemini', modelId: 'gemini-3.8-flash', tier: 'limited', creditCost: 5, requestCap: 5, minTier: 'pro', requiresPaidPlan: true, label: 'Gemini 3.8 Flash' },
   { code: 'flash37', provider: 'gemini', modelId: 'gemini-3.7-flash', tier: 'limited', creditCost: 5, requestCap: 5, minTier: 'pro', requiresPaidPlan: true, label: 'Gemini 3.7 Flash' },
   { code: 'flashlite', provider: 'gemini', modelId: 'gemini-3.5-flash-lite', tier: 'limited', creditCost: 3, requestCap: 10, minTier: 'pro', requiresPaidPlan: true, label: 'Gemini 3.5 Flash-Lite' },
+  { code: 'helium', provider: 'gemini', modelId: 'gemini-helium', tier: 'premium', creditCost: 10, minTier: 'pro', requiresPaidPlan: true, label: 'Gemini Helium' },
   { code: 'hydrogen', provider: 'gemini', modelId: 'gemini-4-hydrogen', tier: 'premium', creditCost: 10, minTier: 'pro', requiresPaidPlan: true, label: 'Gemini 4 Hydrogen' },
   { code: 'neon', provider: 'gemini', modelId: 'gemini-4-neon', tier: 'premium', creditCost: 19, minTier: 'pro', requiresPaidPlan: true, label: 'Gemini 4 Neon' },
   { code: 'carbon', provider: 'gemini', modelId: 'gemini-4-carbon', tier: 'premium', creditCost: 25, minTier: 'pro', requiresPaidPlan: true, label: 'Gemini 4 Carbon' },

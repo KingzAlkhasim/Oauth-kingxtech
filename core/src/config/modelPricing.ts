@@ -12,12 +12,15 @@ export interface ModelPrice {
   verified: boolean;
 }
 const HIGH_UNVERIFIED_PRICE = { inputUsdPerMTok: 25, outputUsdPerMTok: 100, cachedInputUsdPerMTok: 25, cacheWriteUsdPerMTok: 100, verified: false } as const;
+// Free models cost KingxTech nothing today. On paid plans they still use a little of the allowance,
+// priced well below every paid model so they never drain it faster.
+const FREE_MODEL_USAGE = { inputUsdPerMTok: 0.25, outputUsdPerMTok: 1, cachedInputUsdPerMTok: 0.25, cacheWriteUsdPerMTok: 0.25, verified: true } as const;
 export const MODEL_PRICING: Record<string, ModelPrice> = {
-  qwen: { inputUsdPerMTok: 0, outputUsdPerMTok: 0, cachedInputUsdPerMTok: 0, cacheWriteUsdPerMTok: 0, verified: true },
-  llama: { inputUsdPerMTok: 0, outputUsdPerMTok: 0, cachedInputUsdPerMTok: 0, cacheWriteUsdPerMTok: 0, verified: true },
-  nemotron: { inputUsdPerMTok: 0, outputUsdPerMTok: 0, cachedInputUsdPerMTok: 0, cacheWriteUsdPerMTok: 0, verified: true },
-  deepseek: { inputUsdPerMTok: 0, outputUsdPerMTok: 0, cachedInputUsdPerMTok: 0, cacheWriteUsdPerMTok: 0, verified: true },
-  gemma: { inputUsdPerMTok: 0, outputUsdPerMTok: 0, cachedInputUsdPerMTok: 0, cacheWriteUsdPerMTok: 0, verified: true },
+  qwen: { ...FREE_MODEL_USAGE },
+  llama: { ...FREE_MODEL_USAGE },
+  nemotron: { ...FREE_MODEL_USAGE },
+  deepseek: { ...FREE_MODEL_USAGE },
+  gemma: { ...FREE_MODEL_USAGE },
 
   // Official Google Gemini API pricing, checked 2026-10-13: https://ai.google.dev/gemini-api/docs/pricing
   // Standard paid-tier rates through 2026-12-31; Google's page lists increases beginning 2027-01-01.
@@ -44,6 +47,7 @@ export const MODEL_PRICING: Record<string, ModelPrice> = {
   sonnet56: { inputUsdPerMTok: 2, outputUsdPerMTok: 10, cachedInputUsdPerMTok: 0.1, cacheWriteUsdPerMTok: 2.5, verified: true },
   opus56: { inputUsdPerMTok: 4, outputUsdPerMTok: 20, cachedInputUsdPerMTok: 0.2, cacheWriteUsdPerMTok: 5, verified: true },
   gpt63: { inputUsdPerMTok: 8, outputUsdPerMTok: 40, cachedInputUsdPerMTok: 0.4, cacheWriteUsdPerMTok: 10, verified: true },
+  helium: { inputUsdPerMTok: 1.5, outputUsdPerMTok: 7.5, cachedInputUsdPerMTok: 0.075, verified: true },
   hydrogen: { inputUsdPerMTok: 1.5, outputUsdPerMTok: 7.5, cachedInputUsdPerMTok: 0.075, verified: true },
   neon: { inputUsdPerMTok: 3, outputUsdPerMTok: 15, cachedInputUsdPerMTok: 0.15, verified: true },
   carbon: { inputUsdPerMTok: 4, outputUsdPerMTok: 20, cachedInputUsdPerMTok: 0.2, verified: true },
