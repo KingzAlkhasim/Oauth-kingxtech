@@ -240,6 +240,7 @@ export default function KXpertDrawer({ embedded = false }) {
   // Either the steps of a finished reply, or 'live' to follow the run that is in progress.
   const [stepsSheet, setStepsSheet] = useState(null);
   const liveEndRef = useRef(null);
+  const [modelQuery, setModelQuery] = useState('');
   const [pickedProjectId, setPickedProjectId] = useState(() => { try { return sessionStorage.getItem('kxpert_picked_project') || ''; } catch { return ''; } });
   const fileInputRef = useRef(null);
   const [sessionId, setSessionId] = useState(
@@ -743,7 +744,7 @@ export default function KXpertDrawer({ embedded = false }) {
             </header>
 
             <div className={`kxpert-context-row flex items-center justify-between gap-2 shrink-0 ${embedded ? "px-4 sm:px-6" : "px-3"}`}>
-              <button type="button" onClick={() => setShowModelSheet(true)} className="kxpert-chip min-w-0" aria-label="Choose AI model">
+              <button type="button" onClick={() => { setModelQuery(''); setShowModelSheet(true); }} className="kxpert-chip min-w-0" aria-label="Choose AI model">
                 <span className="truncate">{models.find((m) => m.tag === selectedTag)?.label || (activeTag ? models.find((m) => m.tag === activeTag)?.label || activeTag : 'Auto')}</span>
                 <ChevronDown size={13} className="shrink-0 opacity-70" />
               </button>
@@ -767,15 +768,17 @@ export default function KXpertDrawer({ embedded = false }) {
                 <section className="kxpert-sheet" role="dialog" aria-modal="true" aria-label="Choose model" onClick={(e) => e.stopPropagation()}>
                   <div className="kxpert-sheet-handle" />
                   <div className="flex items-center justify-between mb-2"><h2 className="text-[14px] font-semibold">Choose a model</h2><button type="button" className="kxpert-icon-btn" aria-label="Close model list" onClick={() => setShowModelSheet(false)}><X size={18}/></button></div>
+                  <input type="search" value={modelQuery} onChange={(e) => setModelQuery(e.target.value)} placeholder="Search models" aria-label="Search models" className="w-full min-h-11 mb-2 bg-kxfg/[0.02] border border-kxfg/10 rounded-lg px-3 text-[16px] outline-none focus:border-kxblue" />
                   <div className="kxpert-sheet-list">
-                    <button type="button" className={"kxpert-model-option " + (!selectedTag ? 'is-selected' : '')} onClick={() => chooseModel('')}><span><strong>Auto</strong><small>Default for your plan: {resolvedAutoModel?.label || ((usage?.tier || 'free') === 'free' ? 'Qwen3 Coder (free)' : 'Gemma 4 31B (free, Google)')}</small></span>{!selectedTag && <Check size={16}/>}</button>
-                    {models.map((m) => (
+                    {!modelQuery.trim() && <button type="button" className={"kxpert-model-option " + (!selectedTag ? 'is-selected' : '')} onClick={() => chooseModel('')}><span><strong>Auto</strong><small>Default for your plan: {resolvedAutoModel?.label || ((usage?.tier || 'free') === 'free' ? 'Qwen3 Coder (free)' : 'Gemma 4 31B (free, Google)')}</small></span>{!selectedTag && <Check size={16}/>}</button>}
+                    {models.filter((m) => m.label.toLowerCase().includes(modelQuery.trim().toLowerCase())).map((m) => (
                       <button type="button" key={m.tag} className={"kxpert-model-option " + (selectedTag === m.tag ? 'is-selected' : '')} onClick={() => chooseModel(m.tag)}>
                         <span className="min-w-0"><strong className="block truncate">{m.label}</strong><small>{m.tag}</small></span>
                         <span className="kxpert-model-tier">{modelLocked(m) ? (m.minTier === 'pro_plus' ? '🔒 Pro+' : '🔒 Pro') : (m.minTier === 'pro_plus' ? 'Pro+' : m.minTier === 'pro' ? 'Pro' : 'Free')}</span>
                       </button>
                     ))}
                     {!models.length && <p className="text-[12px] text-kxmist px-3 py-4">Loading models…</p>}
+                    {!!models.length && !!modelQuery.trim() && !models.some((m) => m.label.toLowerCase().includes(modelQuery.trim().toLowerCase())) && <p className="text-[12px] text-kxmist px-3 py-4">No model has that name.</p>}
                   </div>
                 </section>
               </div>

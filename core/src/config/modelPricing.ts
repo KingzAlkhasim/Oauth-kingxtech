@@ -40,6 +40,14 @@ export const MODEL_PRICING: Record<string, ModelPrice> = {
   terra: { inputUsdPerMTok: 2, outputUsdPerMTok: 12, cachedInputUsdPerMTok: 0.2, verified: true },
   luna: { inputUsdPerMTok: 0.2, outputUsdPerMTok: 1.2, cachedInputUsdPerMTok: 0.02, verified: true },
 
+  // Added 2026-12-22 from the providers' published list prices (standard tier).
+  sonnet56: { inputUsdPerMTok: 2, outputUsdPerMTok: 10, cachedInputUsdPerMTok: 0.1, cacheWriteUsdPerMTok: 2.5, verified: true },
+  opus56: { inputUsdPerMTok: 4, outputUsdPerMTok: 20, cachedInputUsdPerMTok: 0.2, cacheWriteUsdPerMTok: 5, verified: true },
+  gpt63: { inputUsdPerMTok: 8, outputUsdPerMTok: 40, cachedInputUsdPerMTok: 0.4, cacheWriteUsdPerMTok: 10, verified: true },
+  hydrogen: { inputUsdPerMTok: 1.5, outputUsdPerMTok: 7.5, cachedInputUsdPerMTok: 0.075, verified: true },
+  neon: { inputUsdPerMTok: 3, outputUsdPerMTok: 15, cachedInputUsdPerMTok: 0.15, verified: true },
+  carbon: { inputUsdPerMTok: 4, outputUsdPerMTok: 20, cachedInputUsdPerMTok: 0.2, verified: true },
+
   // No confirmed official published price for these configured model IDs as of 2026-10-13.
   gpt6sol: { ...HIGH_UNVERIFIED_PRICE },
   gpt6luna: { ...HIGH_UNVERIFIED_PRICE },

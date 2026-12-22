@@ -66,7 +66,7 @@ export function createGeminiCompatibleAgent(genAI: GoogleGenerativeAI, options: 
       throw error;
     }
 
-    const trackUsage=()=>{const u=result.response.usageMetadata;const input=u?.promptTokenCount??0,output=u?.candidatesTokenCount??0,cached=u?.cachedContentTokenCount??0;inputTokens+=input;outputTokens+=output;cachedInputTokens+=cached;return onUsage?.({inputTokens:input,outputTokens:output,cachedInputTokens:cached});};
+    const trackUsage=()=>{const u=result.response.usageMetadata;const input=u?.promptTokenCount??0,output=(u?.candidatesTokenCount??0)+(modelId.startsWith('gemini-4-')?((u as any)?.thoughtsTokenCount??0):0),cached=u?.cachedContentTokenCount??0;inputTokens+=input;outputTokens+=output;cachedInputTokens+=cached;return onUsage?.({inputTokens:input,outputTokens:output,cachedInputTokens:cached});};
     if(trackUsage()===false)return {text:((result.response.candidates?.[0]?.content?.parts?.map((part)=>('text' in part ? part.text : '')??'').filter(Boolean).join('\n'))||buildAgentTimeoutSummary(steps))+stoppedNote,steps,...usageTotals()};
     let call = result.response.functionCalls()?.[0];
     let iterations = 0;
@@ -80,22 +80,25 @@ export function createGeminiCompatibleAgent(genAI: GoogleGenerativeAI, options: 
       }
       contents.push(modelContent);
 
-      const { result: toolResult, step } = await runTool(
-        call.name,
-        (call.args ?? {}) as Record<string, unknown>,
-        ctx
-      );
-      steps.push(step);
-      onStep?.(step);
-
-      const userParts: Content['parts'] = [
-        {
+      // A model may ask for several tools in one turn, and each one needs its own answer.
+      const userParts: Content['parts'] = [];
+      for (const requested of result.response.functionCalls() ?? [call]) {
+        const { result: toolResult, step } = await runTool(
+          requested.name,
+          (requested.args ?? {}) as Record<string, unknown>,
+          ctx
+        );
+        steps.push(step);
+        onStep?.(step);
+        const id = (requested as { id?: string }).id;
+        userParts.push({
           functionResponse: {
-            name: call.name,
+            ...(id ? { id } : {}),
+            name: requested.name,
             response: { result: serializeToolResult(toolResult) },
           },
-        },
-      ];
+        } as Content['parts'][number]);
+      }
 
       iterations += 1;
       if (iterations === AGENT_MAX_TOOL_STEPS - 2) {
