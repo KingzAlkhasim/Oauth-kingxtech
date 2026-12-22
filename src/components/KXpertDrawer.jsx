@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { Plus as PlusIcon, ArrowUp as ArrowUpIcon, FolderOpen as FolderIcon, FileText as FileIcon } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getBillingProfile } from '../lib/billing';
@@ -9,6 +9,9 @@ import { supabase } from '../lib/supabase';
 import { friendlyError } from '../lib/errors';
 import { copyText } from '../lib/copyText';
 import { Skeleton } from './ui';
+import ProjectProposalCard from './ProjectProposalCard';
+import { createProject } from '../lib/projects';
+import { logActivity } from '../lib/activity';
 import { looksLikeCode, fencePastedCode } from '../lib/codePaste';
 import {
   Sparkles, X, Send, Wallet, RotateCcw, Trash2, Terminal, FilePlus,
@@ -33,6 +36,7 @@ const VIEW_TIPS = {
 };
 
 const STEP_ICONS = {
+  proposeProject: FolderPlus,
   webSearch: Globe,
   checkLiveSite: Globe,
   executeTerminalCommand: Terminal,
@@ -44,6 +48,7 @@ const STEP_ICONS = {
 };
 
 const PHASE_LABELS = {
+  proposeProject: 'Asking permission',
   webSearch: 'Searching the web',
   checkLiveSite: 'Checking the live site',
   executeTerminalCommand: 'Running command',
@@ -243,6 +248,7 @@ export default function KXpertDrawer({ embedded = false }) {
   // (silently re-attached under the hood) until they type a different tag.
   const [activeTag, setActiveTag] = useState(() => sessionStorage.getItem(`kxpert_active_tag_${sessionId}`) || null);
   const location = useLocation();
+  const navigate = useNavigate();
 
   // Tracks which session we've already hydrated from the server, so
   // closing/reopening the drawer doesn't re-fetch and clobber local state
@@ -378,9 +384,11 @@ export default function KXpertDrawer({ embedded = false }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const send = async (e, override) => {
+  // forProjectId is used right after a project is created, before the screen has caught up.
+  const send = async (e, override, forProjectId) => {
     e?.preventDefault?.();
     const typed = typeof override === 'string' ? override : message;
+    const targetProjectId = forProjectId || activeProjectId;
     if (!typed.trim() || isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100))) return;
     const userText = typed;
     const filesBlock = attachments.length ? '\n\n' + attachments.map((a) => `Attached file: ${a.name}\n\`\`\`\n${a.text}\n\`\`\``).join('\n\n') : '';
@@ -412,7 +420,7 @@ export default function KXpertDrawer({ embedded = false }) {
         body: JSON.stringify({
           prompt: promptToSend,
           sessionId,
-          projectId: activeProjectId,
+          projectId: targetProjectId,
         }),
       });
 
@@ -454,7 +462,7 @@ export default function KXpertDrawer({ embedded = false }) {
             setLiveSteps((s) => [...s, { tool: 'status', status: 'ok', summary: payload.label }]);
           } else if (payload.type === 'step') {
             setLiveSteps((s) => [...s, payload.step]);
-            announceStep(payload.step);
+            announceStep(payload.step, targetProjectId);
           } else if (payload.type === 'done') {
             finalPayload = payload;
           } else if (payload.type === 'error') {
@@ -476,15 +484,17 @@ export default function KXpertDrawer({ embedded = false }) {
           turnId: finalPayload.turnId,
           model: finalPayload.model,
           reviewState: finalPayload.changes?.length ? 'pending' : null,
+          proposal: finalPayload.projectProposal || null,
+          proposalState: finalPayload.projectProposal ? 'pending' : null,
         },
       ]);
       if (finalPayload.model?.tag) {
         setActiveTag(finalPayload.model.tag);
         sessionStorage.setItem(`kxpert_active_tag_${sessionId}`, finalPayload.model.tag);
       }
-      if (activeProjectId && finalPayload.changes?.length) {
+      if (targetProjectId && finalPayload.changes?.length) {
         window.dispatchEvent(
-          new CustomEvent('kxpert:files-changed', { detail: { projectId: activeProjectId } })
+          new CustomEvent('kxpert:files-changed', { detail: { projectId: targetProjectId } })
         );
       }
     } catch (err) {
@@ -498,15 +508,46 @@ export default function KXpertDrawer({ embedded = false }) {
 
   // Tell the workspace what the AI just did, so it can open the file and show
   // the code being written instead of waiting for the whole turn to finish.
-  const announceStep = (step) => {
-    if (!activeProjectId || step?.status !== 'ok') return;
+  const announceStep = (step, projectId) => {
+    if (!projectId || step?.status !== 'ok') return;
     if (step.tool === 'writeProjectFile' && typeof step.args?.path === 'string' && typeof step.args?.content === 'string') {
       window.dispatchEvent(new CustomEvent('kxpert:file-written', {
-        detail: { projectId: activeProjectId, path: step.args.path, content: step.args.content },
+        detail: { projectId, path: step.args.path, content: step.args.content },
       }));
     } else if (step.tool === 'createProjectFolder' || step.tool === 'deleteProjectFile') {
-      window.dispatchEvent(new CustomEvent('kxpert:files-changed', { detail: { projectId: activeProjectId, live: true } }));
+      window.dispatchEvent(new CustomEvent('kxpert:files-changed', { detail: { projectId, live: true } }));
     }
+  };
+
+  const patchMessage = (index, patch) => setHistory((h) => h.map((m, i) => (i === index ? { ...m, ...patch } : m)));
+
+  const allowProject = async (index, proposal) => {
+    if (isLoading) return;
+    patchMessage(index, { proposalState: 'creating', proposalError: '' });
+    let project;
+    try {
+      const { data, error } = await createProject({
+        name: proposal.name,
+        product: 'K-XpertAI',
+        status: 'active',
+        description: proposal.description || null,
+        external_url: null,
+      });
+      if (error) throw error;
+      project = data;
+    } catch (err) {
+      patchMessage(index, { proposalState: 'pending', proposalError: friendlyError(err, 'The project could not be created.') });
+      return;
+    }
+    patchMessage(index, { proposalState: 'allowed' });
+    logActivity('Project created', proposal.name);
+    if (embedded) {
+      setProjects((list) => [{ id: project.id, name: project.name }, ...list]);
+      chooseProject(project.id);
+    } else {
+      navigate(`/projects/${project.id}/workspace`);
+    }
+    send(null, `I allowed it. The project "${project.name}" is created. Please build it now.`, project.id);
   };
 
   const rejectTurn = async (index, turnId) => {
@@ -839,6 +880,17 @@ export default function KXpertDrawer({ embedded = false }) {
                       <MarkdownMessage text={m.text} />
                       {m.text && m.role !== 'user' && <div className="mt-1 -ml-2"><CopyButton text={m.text} label="Copy reply" /></div>}
                     </>
+                  )}
+
+                  {m.proposal && (
+                    <ProjectProposalCard
+                      proposal={m.proposal}
+                      state={m.proposalState}
+                      error={m.proposalError}
+                      busy={inputBlocked}
+                      onAllow={() => allowProject(i, m.proposal)}
+                      onDeny={() => patchMessage(i, { proposalState: 'denied' })}
+                    />
                   )}
 
                   {m.model && <div className="mt-1.5 text-[10px] opacity-40">{m.model.label}</div>}

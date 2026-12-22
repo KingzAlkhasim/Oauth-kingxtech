@@ -9,6 +9,7 @@ import { env } from './config/env';
 import { supabaseAdmin } from './lib/supabaseAdmin';
 import { generateContent } from './services/aiRouter';
 import type { AgentTurn } from './services/agentTools';
+import { projectProposalFrom } from './services/agentTools';
 import { getHistoryFromDb, saveMessageToDb, deleteSessionHistory } from './services/chatHistory';
 import { touchSession, listSessions, deleteSession } from './services/sessions';
 import { parseModelTag, listModelsForClient, tagForModel, findModelForApi, listModelsForApi, REGISTRY } from './services/modelRegistry';
@@ -908,6 +909,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
       type: 'done',
       output,
       steps: aiResponse.steps,
+      projectProposal: projectProposalFrom(aiResponse.steps),
       model: { label: model.label, tier: model.tier, creditCost: model.creditCost, tag: tagForModel(model) },
       creditsRemaining: credit.remaining,
       turnId,
