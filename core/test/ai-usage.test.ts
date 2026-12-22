@@ -9,7 +9,9 @@ const assertClose = (actual: number, expected: number) => assert.ok(Math.abs(act
 test('computeCostUsd applies per-million input/output and cached pricing',()=>{
  assertClose(computeCostUsd('pro',{inputTokens:1_000_000,outputTokens:1_000_000}),22);
  assertClose(computeCostUsd('pro',{inputTokens:1_000_000,outputTokens:0,cachedInputTokens:500_000}),2.2);
- assert.equal(computeCostUsd('qwen',{inputTokens:100_000,outputTokens:100_000}),0);
+ // Free models count a little on paid plans, and always less than a paid model.
+ assert.equal(computeCostUsd('qwen',{inputTokens:100_000,outputTokens:100_000}),0.125);
+ assert.ok(computeCostUsd('qwen',{inputTokens:100_000,outputTokens:100_000})<computeCostUsd('flashlite',{inputTokens:100_000,outputTokens:100_000}));
  assertClose(computeCostUsd('sonnet',{inputTokens:1_000_000,outputTokens:1_000_000}),12);
  assertClose(computeCostUsd('haiku',{inputTokens:1_000_000,outputTokens:1_000_000}),6);
  assertClose(computeCostUsd('luna',{inputTokens:1_000_000,outputTokens:1_000_000}),1.4);
