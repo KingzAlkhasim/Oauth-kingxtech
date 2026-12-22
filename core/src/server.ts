@@ -9,7 +9,9 @@ import { env } from './config/env';
 import { supabaseAdmin } from './lib/supabaseAdmin';
 import { generateContent } from './services/aiRouter';
 import type { AgentTurn } from './services/agentTools';
-import { projectProposalFrom } from './services/agentTools';
+import { projectProposalFrom, buildAgentTimeoutSummary } from './services/agentTools';
+import type { ToolStep } from './services/agentTools';
+import { RUN_HARD_LIMIT_MS, isUnfinishedReply, withProgressNote, splitProgressNote, raceTimeLimit } from './services/agentProgress';
 import { getHistoryFromDb, saveMessageToDb, deleteSessionHistory } from './services/chatHistory';
 import { touchSession, listSessions, deleteSession } from './services/sessions';
 import { parseModelTag, listModelsForClient, tagForModel, findModelForApi, listModelsForApi, REGISTRY } from './services/modelRegistry';
@@ -679,6 +681,7 @@ app.all(
 // as it happens (so the UI can show "Building…", "Running command…" live),
 // then one final "done" event with the complete result.
 app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, res) => {
+  const requestStartedAt = Date.now();
   const { prompt: rawPrompt, sessionId, projectId } = req.body;
   const userId = req.user!.id;
 
@@ -850,8 +853,12 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
   const usageTotals = { inputTokens: 0, outputTokens: 0, cachedInputTokens: 0, cacheCreationInputTokens: 0 };
   let usageSeen = false;
   let finalAiText = '';
+  const run = { stopped: false };
+  const doneSteps: ToolStep[] = [];
+  let turnSaved = false;
   const onProviderUsage = (usage: {inputTokens:number;outputTokens:number;cachedInputTokens:number;cacheCreationInputTokens?:number}) => {
     usageSeen=true; usageTotals.inputTokens+=usage.inputTokens; usageTotals.outputTokens+=usage.outputTokens; usageTotals.cachedInputTokens+=usage.cachedInputTokens; usageTotals.cacheCreationInputTokens+=usage.cacheCreationInputTokens??0;
+    if(run.stopped)return false;
     if(!shouldEnforcePaidUsage(env.AI_USAGE_MODE,usageTier)||usageTier==='free')return;
     return computeCostUsd(model.code,usageTotals)<=PLAN_LIMITS[usageTier].maxRunCostUsd;
   };
@@ -878,14 +885,21 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
         },
       },
       () =>
-        generateContent(
-          cleanPrompt,
-          model.provider,
-          model.modelId,
-          history,
-          { userId, projectId: activeProjectId, turnId, readOnly: isPlanningMode },
-          (step) => sendEvent({ type: 'step', step }),
-          onProviderUsage
+        raceTimeLimit(
+          generateContent(
+            cleanPrompt,
+            model.provider,
+            model.modelId,
+            history,
+            { userId, projectId: activeProjectId, turnId, readOnly: isPlanningMode, run },
+            (step) => { if (run.stopped) return; doneSteps.push(step); sendEvent({ type: 'step', step }); },
+            onProviderUsage
+          ),
+          RUN_HARD_LIMIT_MS - (Date.now() - requestStartedAt),
+          () => {
+            run.stopped = true;
+            return { text: buildAgentTimeoutSummary(doneSteps), steps: [...doneSteps], inputTokens: 0, outputTokens: 0, cachedInputTokens: 0 };
+          }
         )
     );
 
@@ -893,7 +907,9 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
     sendEvent({ type: 'status', label: isPlanningMode ? 'Writing the final plan…' : 'Finalizing changes…' });
     await touchSession(userId, sessionId, activeProjectId, cleanPrompt);
     await saveMessageToDb(userId, sessionId, { role: 'user', text: cleanPrompt });
-    await saveMessageToDb(userId, sessionId, { role: 'model', text: aiResponse.text });
+    const unfinished = isUnfinishedReply(aiResponse.text);
+    await saveMessageToDb(userId, sessionId, { role: 'model', text: unfinished ? withProgressNote(aiResponse.text, aiResponse.steps) : aiResponse.text });
+    turnSaved = true;
     if (req.authMethod !== 'api_key') {
       await logUsage(userId, model.provider, model.code, model.creditCost, activeProjectId);
     }
@@ -914,13 +930,25 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
       creditsRemaining: credit.remaining,
       turnId,
       changes,
+      unfinished,
     });
   } catch (error: any) {
     console.error('Agent Error:', error, 'user:', userId);
     Sentry.captureException(error, { tags: { route: 'api.ai.generate', model_code: model.code } });
+    const failure = formatAgentError(error);
+    // Keep the request and the work done, so "Continue" has something to carry on from.
+    if (!turnSaved) {
+      try {
+        await touchSession(userId, sessionId, activeProjectId, cleanPrompt);
+        await saveMessageToDb(userId, sessionId, { role: 'user', text: cleanPrompt });
+        await saveMessageToDb(userId, sessionId, { role: 'model', text: withProgressNote(failure, doneSteps) });
+      } catch (saveError) {
+        console.error('[agent] Could not save the unfinished turn:', saveError);
+      }
+    }
     sendEvent({
       type: 'error',
-      error: formatAgentError(error),
+      error: failure,
     });
   } finally {
     if(req.authMethod!=='api_key'){
@@ -1254,10 +1282,10 @@ app.get('/api/ai/history', requireAuth, async (req: AuthedRequest, res) => {
   }
   try {
     const history = await getHistoryFromDb(userId, sessionId);
-    const messages = history.map((turn) => ({
-      role: turn.role === 'model' ? 'system' : 'user',
-      text: turn.text,
-    }));
+    const messages = history.map((turn) => {
+      const { text, unfinished } = splitProgressNote(turn.text);
+      return { role: turn.role === 'model' ? 'system' : 'user', text, unfinished };
+    });
     res.json({ success: true, messages });
   } catch (error) {
     await reportError(res, 500, 'Failed to fetch history', error, `History fetch error (user: ${userId}):`);
