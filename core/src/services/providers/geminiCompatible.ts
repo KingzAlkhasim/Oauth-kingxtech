@@ -38,11 +38,11 @@ export function createGeminiCompatibleAgent(genAI: GoogleGenerativeAI, options: 
     let inputTokens=0, outputTokens=0, cachedInputTokens=0;
     const usageTotals=()=>({inputTokens,outputTokens,cachedInputTokens});
     const stoppedNote='\n\nStopped to protect your usage. You can continue after your usage window resets.';
-    const geminiTools: GeminiTool[] = chatOnly ? [] : [{ functionDeclarations: tools.map(toGeminiTool) }];
+    const geminiTools: GeminiTool[] = chatOnly || !tools.length ? [] : [{ functionDeclarations: tools.map(toGeminiTool) }];
 
     const model = genAI.getGenerativeModel({
       model: modelId,
-      ...(chatOnly ? {} : { tools: geminiTools, systemInstruction: buildSystemInstruction(ctx.readOnly) }),
+      ...(chatOnly ? {} : { ...(geminiTools.length ? { tools: geminiTools } : {}), systemInstruction: buildSystemInstruction(ctx.readOnly) }),
     });
     const geminiHistory: Content[] = history.map((h) => ({ role: h.role, parts: [{ text: h.text }] }));
     const chatOnlyText = [

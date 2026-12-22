@@ -44,7 +44,6 @@ const envSchema = z.object({
   PROJECT_SERVER_GATEWAY_SECRET: z.string().min(32).optional(),
 
   // --- Agentic tool sandboxing ---
-  AGENT_PROJECT_ROOT: z.string().min(1).optional(),
 
   // --- Subdomain-per-project hosting (optional) ---
   PUBLIC_SITE_BASE_DOMAIN: z.string().min(1).optional(),
