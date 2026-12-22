@@ -237,7 +237,9 @@ export default function KXpertDrawer({ embedded = false }) {
   const [attachError, setAttachError] = useState('');
   const [projects, setProjects] = useState([]);
   const [showProjectSheet, setShowProjectSheet] = useState(false);
+  // Either the steps of a finished reply, or 'live' to follow the run that is in progress.
   const [stepsSheet, setStepsSheet] = useState(null);
+  const liveEndRef = useRef(null);
   const [pickedProjectId, setPickedProjectId] = useState(() => { try { return sessionStorage.getItem('kxpert_picked_project') || ''; } catch { return ''; } });
   const fileInputRef = useRef(null);
   const [sessionId, setSessionId] = useState(
@@ -385,6 +387,11 @@ export default function KXpertDrawer({ embedded = false }) {
   }, []);
 
   // forProjectId is used right after a project is created, before the screen has caught up.
+  // Keep the newest step in view while the list is open during a run.
+  useEffect(() => {
+    if (stepsSheet === 'live') liveEndRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [stepsSheet, liveSteps.length]);
+
   const send = async (e, override, forProjectId) => {
     e?.preventDefault?.();
     const typed = typeof override === 'string' ? override : message;
@@ -474,6 +481,7 @@ export default function KXpertDrawer({ embedded = false }) {
       }
 
       if (!finalPayload) throw new Error('No response received.');
+      setStepsSheet((open) => (open === 'live' ? finalPayload.steps || [] : open));
 
       setHistory((h) => [
         ...h,
@@ -505,6 +513,7 @@ export default function KXpertDrawer({ embedded = false }) {
     } finally {
       refreshUsage();
       setIsLoading(false);
+      setStepsSheet((open) => (open === 'live' ? null : open));
       setLiveSteps([]);
     }
   };
@@ -791,7 +800,14 @@ export default function KXpertDrawer({ embedded = false }) {
                 <section className="kxpert-sheet" role="dialog" aria-modal="true" aria-label="Commands and steps" onClick={(e) => e.stopPropagation()}>
                   <div className="kxpert-sheet-handle" />
                   <div className="flex items-center justify-between mb-3"><h2 className="text-[14px] font-semibold">Commands and steps</h2><button type="button" className="kxpert-icon-btn" aria-label="Close" onClick={() => setStepsSheet(null)}><X size={18}/></button></div>
-                  <div className="space-y-2">{stepsSheet.map((st, i) => <StepLine key={i} step={st} wrap />)}</div>
+                  <div className="space-y-2">
+                    {(stepsSheet === 'live' ? liveSteps : stepsSheet).map((st, i) => <StepLine key={i} step={st} wrap />)}
+                    {stepsSheet === 'live' && (
+                      <p ref={liveEndRef} className="flex items-center gap-1.5 text-[11.5px] text-kxpurple" role="status">
+                        <span className="w-2 h-2 shrink-0 rounded-full bg-kxpurple animate-pulse" /> Working on the next step…
+                      </p>
+                    )}
+                  </div>
                 </section>
               </div>
             )}
@@ -937,7 +953,7 @@ export default function KXpertDrawer({ embedded = false }) {
               {isLoading && (
                 <div className={`self-start max-w-[90%] rounded-xl py-2.5 text-[13px] text-kxmist ${embedded ? 'px-0' : 'px-3.5 border border-kxfg/10 bg-kxfg/[0.02]'}`}>
                   <p className="text-[11px] font-mono uppercase tracking-wider mb-1.5 bg-gradient-to-r from-kxpurple via-kxfg to-kxpurple bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer">{currentPhase}</p>
-                  {liveSteps.length > 0 && <StepsToggle steps={liveSteps} onOpen={setStepsSheet} />}
+                  {liveSteps.length > 0 && <StepsToggle steps={liveSteps} onOpen={() => setStepsSheet('live')} />}
                 </div>
               )}
             </div>
