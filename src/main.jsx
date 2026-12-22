@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import { API_BASE } from './lib/apiBase'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { initTheme } from './lib/theme.js'
@@ -17,7 +18,7 @@ if (!onSignInHost) {
   document.head.appendChild(link)
 }
 if ('serviceWorker' in navigator && !onSignInHost) {
-  const api = encodeURIComponent(import.meta.env.VITE_API_BASE_URL || '')
+  const api = encodeURIComponent(API_BASE)
   navigator.serviceWorker.register(`/sw.js?api=${api}`, { updateViaCache: 'none' }).catch(() => {})
 }
 
