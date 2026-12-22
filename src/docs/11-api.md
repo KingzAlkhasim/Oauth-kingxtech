@@ -5,7 +5,7 @@
 
 ## What is this for?
 
-K-XpertAI is the AI inside your KingxTech account. The **API** lets your **own** app talk to the same kind of AI. For example, a chatbot on your website, a WhatsApp bot, or a script that writes product descriptions. Your app sends a question to KingxTech and gets the answer back.
+Kai is the AI inside your KingxTech account. The **API** lets your **own** app talk to the same kind of AI. For example, a chatbot on your website, a WhatsApp bot, or a script that writes product descriptions. Your app sends a question to KingxTech and gets the answer back.
 
 A few words you will see on this page:
 
@@ -23,9 +23,9 @@ A few words you will see on this page:
 4. Send a request from your server.
 5. Read the answer.
 
-## Building with K-XpertAI
+## Building with Kai
 
-When you ask K-XpertAI to build something that uses this API, it already knows the address, the two endpoints, how the key works and what the errors mean, so you do not need to explain them. Tell it what you want the app to do. It will also warn you if a plan would expose your key. Other AI assistants can read the same facts at [kingxtech llms.txt](https://auth.kingxtech.name.ng/llms.txt).
+When you ask Kai to build something that uses this API, it already knows the address, the two endpoints, how the key works and what the errors mean, so you do not need to explain them. Tell it what you want the app to do. It will also warn you if a plan would expose your key. Other AI assistants can read the same facts at [kingxtech llms.txt](https://auth.kingxtech.name.ng/llms.txt).
 
 ## 1. Create a key
 

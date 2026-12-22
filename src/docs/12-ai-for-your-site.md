@@ -33,7 +33,7 @@ Paste this into your site's JavaScript. The page needs no key. Your project's ow
 
 Send the conversation so far as `messages`. Each message has a `role` (`user` or `assistant`) and `content`. The answer comes back as `reply`. The AI does not remember earlier messages by itself, so send them again each time.
 
-You can also ask [K-XpertAI](/docs/kxpertai) to do it: "Add a chatbot to my site using AI for your site." It knows how.
+You can also ask [Kai](/docs/kxpertai) to do it: "Add a chatbot to my site using AI for your site." It knows how.
 
 ## Costs and limits
 

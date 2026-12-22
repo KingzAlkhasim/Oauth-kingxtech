@@ -64,7 +64,7 @@ input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px rgb(var(--kx-surface))
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 
-/* K-XpertAI compact, mobile-first drawer */
+/* Kai compact, mobile-first drawer */
 .kxpert-drawer { overflow: hidden; padding-bottom: env(safe-area-inset-bottom); }
 .kxpert-header { height: 48px; min-height: 48px; position: relative; padding-top: env(safe-area-inset-top); box-sizing: content-box; }
 .kxpert-icon-btn { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; min-width:44px; border-radius:10px; color:rgb(var(--kx-text2)); }
@@ -122,12 +122,12 @@ input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px rgb(var(--kx-surface))
   .kxpert-composer { padding-left:8px; padding-right:8px; }
 }
 
-/* K-XpertAI docked beside the page on wide screens: the page makes room and stays usable. */
+/* Kai docked beside the page on wide screens: the page makes room and stays usable. */
 body { transition: padding-right .2s ease; }
 html.kxpert-docked body { padding-right: 24rem; }
 
 /*
- * Workspace beside the docked K-XpertAI drawer (desktop). The drawer takes 24rem off the right, so without these rules the
+ * Workspace beside the docked Kai drawer (desktop). The drawer takes 24rem off the right, so without these rules the
  * file tree (260px) + page padding left the editor ~270px wide at 1280px, and full screen sat on top of the drawer.
  *  - page padding shrinks so the workspace gets the room
  *  - the file tree narrows to 200px
@@ -152,7 +152,7 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
 @media (min-width: 768px) { .kx-ws-fill { height: calc(100dvh - 150px); min-height: 440px; } }
 @media (max-width: 767px) { html.kx-ws-mobilenav .kxpert-fab { display: none; } html.kx-ws-mobilenav .kx-page-main { padding-bottom: 5rem; } }
 
-/* Dashboard K-XpertAI card: drifting orbs and ripple rings */
+/* Dashboard Kai card: drifting orbs and ripple rings */
 .xo-card{background:linear-gradient(135deg,rgba(60,50,150,.28),rgba(15,16,40,.6) 60%)}
 .xo-orb{position:absolute;border-radius:9999px;filter:blur(22px);pointer-events:none;opacity:.55;transition:opacity .4s}
 .xo-orb-a{width:110px;height:110px;right:-24px;top:-34px;background:radial-gradient(circle,#8b5cf6,transparent 70%)}
@@ -172,7 +172,7 @@ html.kxpert-docked .kx-ws-full { right: 24rem; }
   @keyframes xoripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.1);opacity:0}}
 }
 
-/* K-XpertAI full-page chat: centered hero composer */
+/* Kai full-page chat: centered hero composer */
 .kxpert-hero { display:flex; flex-direction:column; align-items:center; justify-content:center; margin:auto; width:100%; max-width:680px; padding:24px 0 8vh; }
 .kxpert-hero-title { font-size:clamp(22px,4vw,30px); font-weight:600; color:rgb(var(--kx-fg)); text-align:center; margin-bottom:22px; letter-spacing:-.01em; }
 .kxpert-hero-composer { width:100%; display:flex; flex-direction:column; gap:8px; }

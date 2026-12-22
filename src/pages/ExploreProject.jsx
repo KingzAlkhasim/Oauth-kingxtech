@@ -8,6 +8,7 @@ import useRequireAuth from '../lib/useRequireAuth';
 import { supabase } from '../lib/supabase';
 import { publishedSiteUrl } from '../lib/apiBase';
 import { copyText } from '../lib/copyText';
+import { productLabel } from '../lib/projects';
 
 /** Read-only view of a project its owner chose to share. The database only returns what the owner allowed. */
 export default function ExploreProject() {
@@ -63,7 +64,7 @@ export default function ExploreProject() {
         <>
           <div className="flex items-start justify-between gap-4 mt-2">
             <div className="min-w-0">
-              <p className="font-mono text-[11px] text-kxmist">{head.product}</p>
+              <p className="font-mono text-[11px] text-kxmist">{productLabel(head.product)}</p>
               <h1 className="font-display text-2xl font-semibold truncate">{head.name}</h1>
               {head.description && <p className="text-[13.5px] text-kxmist mt-1 leading-relaxed">{head.description}</p>}
             </div>

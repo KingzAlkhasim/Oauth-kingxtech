@@ -1,7 +1,7 @@
-# Using K-XpertAI
+# Using Kai
 > Ask the AI to build, change and check your project.
 
-K-XpertAI is the AI assistant inside KingxTech. Open it with the sparkle button at the bottom right of any page inside your account.
+Kai is the AI assistant inside KingxTech. Open it with the sparkle button at the bottom right of any page inside your account.
 
 {{video: PASTE_YOUTUBE_LINK_HERE}}
 
@@ -25,13 +25,13 @@ You can choose between models. Stronger models use more of your allowance. Your 
 
 ## Rules
 
-You may not use K-XpertAI to build malware, phishing pages, scams or anything else listed in the [Terms of Service](/terms). Requests that look like this are flagged for review, and accounts that keep doing it can be suspended.
+You may not use Kai to build malware, phishing pages, scams or anything else listed in the [Terms of Service](/terms). Requests that look like this are flagged for review, and accounts that keep doing it can be suspended.
 
 ## Which AI model is used
 
 You can leave this to KingxTech. Open [Console](/console), go to **AI Lab** and find **Model Router**:
 
-- **Auto-Route:** on Pro and Pro+, K-XpertAI starts with a strong model. As your session or weekly allowance fills up it switches to cheaper models, and finally to a free one, so you can keep working instead of being stopped. The Free plan always uses the free model.
+- **Auto-Route:** on Pro and Pro+, Kai starts with a strong model. As your session or weekly allowance fills up it switches to cheaper models, and finally to a free one, so you can keep working instead of being stopped. The Free plan always uses the free model.
 - **Best quality:** keeps the strongest model your plan allows for longer. Your allowance runs out faster.
 - **Free models only:** always uses free open-source models and never touches your paid allowance.
 

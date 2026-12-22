@@ -1,6 +1,8 @@
 import { supabase } from './supabase';
 
 export const PRODUCTS = ['K-XpertAI', 'SynthCode IDE', 'KX Cloud', 'Other'];
+// 'K-XpertAI' is the value saved in the database. People see the assistant's new name.
+export const productLabel = (p) => (p === 'K-XpertAI' ? 'Kai' : p);
 export const STATUSES = ['active', 'paused', 'archived'];
 
 export async function listProjects() {

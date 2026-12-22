@@ -13,7 +13,7 @@ export default function CommandPalette() {
     { id: 'welcome', label: 'Go to dashboard', icon: LayoutDashboard, run: () => navigate('/welcome') },
     { id: 'projects', label: 'Go to projects', icon: FolderKanban, run: () => navigate('/projects') },
     { id: 'new-project', label: 'New project', icon: Plus, run: () => navigate('/projects?new=1') },
-    { id: 'kxpert', label: 'Go to K-XpertAI', icon: Sparkles, run: () => navigate('/kxpert') },
+    { id: 'kxpert', label: 'Go to Kai', icon: Sparkles, run: () => navigate('/kxpert') },
     { id: 'console', label: 'Go to console', icon: TerminalSquare, run: () => navigate('/console') },
     { id: 'domains', label: 'Go to domains', icon: Globe, run: () => navigate('/domains') },
     { id: 'billing', label: 'Go to billing', icon: Wallet, run: () => navigate('/billing') },

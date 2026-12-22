@@ -248,7 +248,7 @@ function formatAgentError(error: any): string {
 }
 
 // --- Public OpenAI-compatible API ---------------------------------------
-// These routes are deliberately separate from the internal K-XpertAI workspace
+// These routes are deliberately separate from the internal Kai workspace
 // endpoint above. API-key callers cannot access project files or terminal tools.
 app.get('/api/v1/models', requireAuth, (_req, res) => {
   res.json({ object: 'list', data: listModelsForApi() });
@@ -704,7 +704,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
       if (!projectRole) throw new ProjectAccessError('Project not found.');
       const aiAccess = authorizeProjectAi(projectRole, cleanPrompt.startsWith('PLANNING MODE:') ? 'plan' : 'build');
       if (!aiAccess.allowed) {
-        res.status(aiAccess.status).json({ success: false, code: aiAccess.code, error: 'View-only members can use K-XpertAI in Plan mode only.' });
+        res.status(aiAccess.status).json({ success: false, code: aiAccess.code, error: 'View-only members can use Kai in Plan mode only.' });
         return;
       }
       activeProjectId = projectId;
@@ -788,7 +788,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
   // are still plain JSON responses with normal status codes.
   //
   // Direct API key usage (req.authMethod === 'api_key') is billed differently
-  // from the in-app K-XpertAI chat: it charges the wallet directly in real
+  // from the in-app Kai chat: it charges the wallet directly in real
   // dollars via chargeUserByApiKey, logged in usage_log (Console → AI Lab →
   // "API key usage") — completely separate from the free monthly credit pool
   // a logged-in session draws from. USD_PER_CREDIT keeps the two systems
@@ -833,7 +833,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
       return;
     }
     if (!aiRunSlot) {
-      res.status(429).json({ success: false, code: 'too_many_runs', error: 'You already have 2 K-XpertAI runs going. Wait for one to finish, then try again.' });
+      res.status(429).json({ success: false, code: 'too_many_runs', error: 'You already have 2 Kai runs going. Wait for one to finish, then try again.' });
       return;
     }
   }
@@ -1786,7 +1786,7 @@ async function servePreview(res: express.Response, projectId: string, requestedP
     file = await readProjectFilePublic(projectId, 'index.html');
   }
   if (!file || file.is_folder) {
-    res.status(404).type('text/plain').send('Not found. Ask K-XpertAI to create an index.html to get started.');
+    res.status(404).type('text/plain').send('Not found. Ask Kai to create an index.html to get started.');
     return;
   }
   const servedPath = file ? (filePath.includes('.') || filePath === 'index.html' ? filePath : 'index.html') : filePath;

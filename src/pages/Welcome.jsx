@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import DashboardShell from '../components/DashboardShell';
 import useSeo from '../lib/useSeo';
 import useRequireAuth from '../lib/useRequireAuth';
-import { listProjects } from '../lib/projects';
+import { listProjects, productLabel } from '../lib/projects';
 import { supabase } from '../lib/supabase';
 import { Card, Badge, Button } from '../components/ui';
 import XpertOrbCard from '../components/XpertOrbCard';
@@ -35,7 +35,7 @@ export default function Welcome() {
       void redirectWithSession(safeSso);
       return;
     }
-    // A visitor who typed an idea on the home page: open K-XpertAI with it ready to send.
+    // A visitor who typed an idea on the home page: open Kai with it ready to send.
     const idea = takeIdea();
     if (idea) {
       try { sessionStorage.setItem('kxpert_prefill', idea); } catch { /* storage blocked: the chat still opens */ }
@@ -91,7 +91,7 @@ export default function Welcome() {
       <div className="grid sm:grid-cols-2 gap-5 mt-7 lg:mt-10">
         <Card className="p-6 flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-lg">K-XpertAI</h3>
+            <h3 className="font-display text-lg">Kai</h3>
             <Badge tone="live">Live</Badge>
           </div>
           <p className="text-[13.5px] text-kxmist leading-relaxed">Chat-first AI assistant with code generation and live artifacts.</p>
@@ -99,7 +99,7 @@ export default function Welcome() {
             onClick={() => redirectWithSession('kxpertai.kingxtech.name.ng')}
             className="inline-flex items-center gap-1.5 text-[13px] text-kxblue mt-1"
           >
-            Open K-XpertAI <ArrowUpRight size={13} />
+            Open Kai <ArrowUpRight size={13} />
           </button>
         </Card>
         <Card className="p-6 flex flex-col gap-3">
@@ -163,7 +163,7 @@ export default function Welcome() {
             <Link to="/projects" key={p.id}>
               <Card className="p-5 flex flex-col gap-2 hover:border-kxfg/25 transition-colors">
                 <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-mono text-kxmist">{p.product}</span>
+                  <span className="text-[12px] font-mono text-kxmist">{productLabel(p.product)}</span>
                   <Badge tone={p.status === 'active' ? 'live' : p.status === 'paused' ? 'beta' : 'default'}>{p.status}</Badge>
                 </div>
                 <p className="text-sm font-medium">{p.name}</p>
@@ -186,7 +186,7 @@ export default function Welcome() {
             <Link key={p.id} to={`/explore/${p.id}`}>
               <Card className="p-5 h-full flex flex-col gap-2 hover:border-kxfg/25 transition-colors">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] text-kxmist truncate">{p.product}</span>
+                  <span className="font-mono text-[11px] text-kxmist truncate">{productLabel(p.product)}</span>
                   <Badge tone="live">Live</Badge>
                 </div>
                 <p className="text-[15px] font-medium truncate">{p.name}</p>

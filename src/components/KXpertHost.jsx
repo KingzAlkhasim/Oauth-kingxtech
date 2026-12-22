@@ -2,7 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import KXpertDrawer from './KXpertDrawer';
 
 /**
- * K-XpertAI lives here, once, above the routes, so it survives navigation:
+ * Kai lives here, once, above the routes, so it survives navigation:
  * you can open the drawer, click around the site, and the chat (and any run in
  * progress) stays open. Pages that use DashboardShell call useKXpertShell() to
  * say "show the drawer on this page"; other pages (login, landing) don't.
@@ -31,7 +31,7 @@ export function useKXpertShell() {
   }, []);
 }
 
-/** An inline chat (the Console K-XpertAI tab) is on screen, so the floating one steps aside. */
+/** An inline chat (the Console Kai tab) is on screen, so the floating one steps aside. */
 export function useHideGlobalKXpert(active) {
   useEffect(() => {
     if (!active) return undefined;

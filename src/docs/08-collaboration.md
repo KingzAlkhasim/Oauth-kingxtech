@@ -9,7 +9,7 @@ Open the project and use the share option to invite a person by email, or create
 
 ## Roles
 
-- **Editor:** can change files, use K-XpertAI on the project, publish, and manage restore points.
+- **Editor:** can change files, use Kai on the project, publish, and manage restore points.
 - **Viewer:** can look at the project and see its visits, but cannot change anything.
 
 The owner keeps full control, including billing, environment variables, domains and deleting the project.

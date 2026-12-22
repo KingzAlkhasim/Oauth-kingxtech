@@ -6,7 +6,7 @@ import useSeo from '../lib/useSeo';
 import ThemeSwitch from '../components/ThemeSwitch';
 
 const PRODUCTS = [
-  { icon: Sparkles, name: 'K-XpertAI', sub: 'AI that builds your project', tag: 'Live' },
+  { icon: Sparkles, name: 'Kai', sub: 'AI that builds your project', tag: 'Live' },
   { icon: Cloud, name: 'KX Cloud', sub: 'Hosting and custom domains', tag: 'Live' },
   { icon: Cpu, name: 'NeuroCore', sub: 'Private offline AI for Android', tag: 'Android' },
   { icon: GitBranch, name: 'GitHub sync', sub: 'Your code, your repo', tag: 'Live' },
@@ -35,7 +35,7 @@ export default function Landing() {
             <span className="inline-block">Describe it.</span> <span className="inline-block">Build it.</span> <span className="inline-block">Ship it.</span>
           </h1>
           <p className="text-kxmist text-lg sm:text-xl mt-6 max-w-xl mx-auto leading-relaxed">
-            One KingxTech account gets you into <span className="whitespace-nowrap">K-XpertAI</span>, an AI that builds your web app inside a real project. Publish it to a live address, connect your own domain and keep the code on GitHub.
+            One KingxTech account gets you into <span className="whitespace-nowrap">Kai</span>, an AI that builds your web app inside a real project. Publish it to a live address, connect your own domain and keep the code on GitHub.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
             <Link to="/signup"><Button variant="glow">Start building free <ArrowRight size={16} className="ml-2 inline" /></Button></Link>
@@ -60,7 +60,7 @@ export default function Landing() {
 
         <div className="grid sm:grid-cols-3 gap-4 mt-10 text-left">
           {[
-            { icon: ShieldCheck, title: 'One sign-in', desc: 'Sign in once and move between K-XpertAI, SynthCode and KX Cloud without signing in again.' },
+            { icon: ShieldCheck, title: 'One sign-in', desc: 'Sign in once and move between Kai, SynthCode and KX Cloud without signing in again.' },
             { icon: KeyRound, title: 'Modern security', desc: 'OAuth2, OpenID Connect and two-factor authentication protect every account.' },
             { icon: ShieldCheck, title: 'Your way in', desc: 'Sign in with Google, GitHub or email. Add two-factor authentication whenever you want.' },
           ].map(({ icon: Icon, title, desc }) => (
