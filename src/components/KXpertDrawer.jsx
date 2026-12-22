@@ -410,6 +410,7 @@ export default function KXpertDrawer({ embedded = false }) {
     // Planning/Build is encoded in the request prompt, while Build keeps the
     // current project context and Planning intentionally omits it.
 
+    let streamStarted = false;
     try {
       const headers = await getAuthHeaders();
       if (!headers) throw new Error('You must be signed in to use K-XpertAI.');
@@ -437,6 +438,7 @@ export default function KXpertDrawer({ embedded = false }) {
 
       // Read the SSE stream: "step" events update the live progress list,
       // the final "done" event carries the complete result.
+      streamStarted = true;
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = '';
@@ -484,6 +486,7 @@ export default function KXpertDrawer({ embedded = false }) {
           turnId: finalPayload.turnId,
           model: finalPayload.model,
           reviewState: finalPayload.changes?.length ? 'pending' : null,
+          unfinished: Boolean(finalPayload.unfinished),
           proposal: finalPayload.projectProposal || null,
           proposalState: finalPayload.projectProposal ? 'pending' : null,
         },
@@ -498,7 +501,7 @@ export default function KXpertDrawer({ embedded = false }) {
         );
       }
     } catch (err) {
-      setHistory((h) => [...h, { role: 'system', text: friendlyError(err, 'K-XpertAI could not finish that request.'), type: 'text' }]);
+      setHistory((h) => [...h, { role: 'system', text: friendlyError(err, 'K-XpertAI could not finish that request.'), type: 'text', unfinished: streamStarted }]);
     } finally {
       refreshUsage();
       setIsLoading(false);
@@ -880,6 +883,12 @@ export default function KXpertDrawer({ embedded = false }) {
                       <MarkdownMessage text={m.text} />
                       {m.text && m.role !== 'user' && <div className="mt-1 -ml-2"><CopyButton text={m.text} label="Copy reply" /></div>}
                     </>
+                  )}
+
+                  {m.unfinished && i === history.length - 1 && !isLoading && (
+                    <button type="button" onClick={() => send(null, 'Continue')} disabled={inputBlocked} className="mt-3 w-full min-h-11 rounded-lg bg-kx-gradient text-kxon text-[13px] font-medium disabled:opacity-50">
+                      Continue
+                    </button>
                   )}
 
                   {m.proposal && (

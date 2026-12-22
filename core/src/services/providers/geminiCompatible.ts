@@ -118,7 +118,8 @@ export function createGeminiCompatibleAgent(genAI: GoogleGenerativeAI, options: 
       call = result.response.functionCalls()?.[0];
     }
 
-    if (Date.now() >= deadlineAt) return { text: buildAgentTimeoutSummary(steps), steps, ...usageTotals() };
+    // `call` still set here means the tool step limit was reached with work left.
+    if (call || Date.now() >= deadlineAt) return { text: buildAgentTimeoutSummary(steps), steps, ...usageTotals() };
     return { text: result.response.text() || 'No response generated.', steps, ...usageTotals() };
   };
 }

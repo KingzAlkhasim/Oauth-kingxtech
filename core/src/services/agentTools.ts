@@ -12,6 +12,7 @@ import { BINARY_PREFIX, extensionOf } from './binaryFiles';
 import { Sentry } from '../lib/sentry';
 import { searchWeb, webSearchAvailable } from './webSearch';
 import { checkLiveSite } from './liveSite';
+import { UNFINISHED_SENTENCE } from './agentProgress';
 
 // --- Generic (provider-agnostic) tool schema --------------------------------
 // Plain JSON Schema shapes. Gemini needs a small conversion (SchemaType enum);
@@ -42,6 +43,8 @@ export interface ProjectContext {
   readOnly?: boolean;
   /** Public API calls must never expose workspace/terminal tools. */
   publicApi?: boolean;
+  /** Set when the request ran out of time: late tool calls must not change anything. */
+  run?: { stopped: boolean };
 }
 
 export interface AgentTurn {
@@ -139,8 +142,8 @@ export async function runProviderCall<T>(
 }
 
 export function buildAgentTimeoutSummary(steps: ToolStep[]): string {
-  const summary = synthesizeFallbackText(steps);
-  return summary + '\n\nI stopped the agent after 240 seconds to avoid the platform timeout.';
+  const done = steps.filter((s) => s.status === 'ok').map((s) => `- ${s.summary}`);
+  return (done.length ? `So far:\n${done.join('\n')}\n\n` : '') + UNFINISHED_SENTENCE;
 }
 
 export const TOOL_DEFS: ToolDef[] = [
@@ -325,12 +328,12 @@ export function synthesizeFallbackText(steps: ToolStep[]): string {
   const summary = steps
     .filter((s) => s.status === 'ok')
     .map((s) => `- ${s.summary}`)
-    .join('\\n');
+    .join('\n');
   const errors = steps.filter((s) => s.status === 'error');
 
-  let text = summary ? `Done. Here's what I did:\\n${summary}` : "I ran some tools but didn't produce a final summary — here's what happened:";
+  let text = summary ? `Done. Here's what I did:\n${summary}` : "I ran some tools but didn't produce a final summary — here's what happened:";
   if (errors.length > 0) {
-    text += `\\n\\nSome steps had issues:\\n${errors.map((s) => `- ${s.summary}`).join('\\n')}`;
+    text += `\n\nSome steps had issues:\n${errors.map((s) => `- ${s.summary}`).join('\n')}`;
   }
   return text;
 }
@@ -355,6 +358,10 @@ async function runToolInner(
   args: Record<string, unknown>,
   ctx: ProjectContext
 ): Promise<{ result: unknown; step: ToolStep }> {
+  if (ctx.run?.stopped) {
+    return { result: { ok: false, error: 'Time is up. Stop now.' }, step: { tool: name, args, status: 'error', summary: 'Stopped: time is up.' } };
+  }
+
   if (FILE_TOOLS.includes(name) && !ctx.projectId) {
     const result = { ok: false, error: 'No project is open — file tools are unavailable outside a project workspace.' };
     return { result, step: { tool: name, args, status: 'error', summary: 'No project open.' } };
