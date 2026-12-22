@@ -41,7 +41,8 @@ export function createOpenAICompatibleAgent(client: OpenAI) {
           () => client.chat.completions.create({
             model: modelId,
             messages,
-            tools: openaiTools,
+            // The API rejects an empty tool list, so leave it out when there are none.
+            ...(openaiTools.length ? { tools: openaiTools } : {}),
             ...(modelId === 'gpt-6-sol' || modelId === 'gpt-6-luna' ? { reasoning_effort: 'none' as any } : {}),
           }),
           deadlineAt

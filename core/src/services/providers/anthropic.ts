@@ -34,7 +34,7 @@ export async function runAnthropicAgent(opts: AgentOpts): Promise<AgentResult> {
           max_tokens: 4096,
           system: buildSystemInstruction(ctx.readOnly),
           messages,
-          tools: anthropicTools,
+          ...(anthropicTools.length ? { tools: anthropicTools } : {}),
         }),
         deadlineAt
       );
