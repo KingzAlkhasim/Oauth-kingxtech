@@ -12,7 +12,7 @@ This means your device could not connect. Check your internet connection and try
 ## My site is blank after publishing
 
 - Open the browser console for errors about files not found.
-- In a Vite project, make sure `vite.config` sets `base: './'`. Without it, files are looked up in the wrong place on your published address. Ask Kole to "check my live site", and it will look for this.
+- In a Vite project, make sure `vite.config` sets `base: './'`. Without it, files are looked up in the wrong place on your published address. Ask Kai to "check my live site", and it will look for this.
 - Make sure `index.html` is in the project's main folder.
 
 ## "Storage is full"
@@ -29,7 +29,7 @@ Your DNS records are not pointing to KingxTech yet. Compare them with the record
 - In the browser, only Public variables are available, as `window.KX_ENV.NAME`, and only if `index.html` includes `<script src="./kx-env.js"></script>`.
 - In a Vite project, browser code only sees names that start with `VITE_`.
 
-## Kole says my usage is full
+## Kai says my usage is full
 
 Your session or weekly allowance is used up. See the meters on the [Usage page](/usage) for when they reset.
 

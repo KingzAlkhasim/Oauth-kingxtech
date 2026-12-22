@@ -26,4 +26,4 @@ A progress bar shows which file is being imported. When it finishes you see how 
 
 ## Undo and restore
 
-Kole shows its changes so you can accept or reject them. Each changed file can also be undone. For whole-project safety, see [Restore points](/docs/publishing#restore-points).
+Kai shows its changes so you can accept or reject them. Each changed file can also be undone. For whole-project safety, see [Restore points](/docs/publishing#restore-points).

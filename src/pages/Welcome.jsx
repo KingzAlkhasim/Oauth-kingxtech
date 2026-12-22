@@ -35,7 +35,7 @@ export default function Welcome() {
       void redirectWithSession(safeSso);
       return;
     }
-    // A visitor who typed an idea on the home page: open Kole with it ready to send.
+    // A visitor who typed an idea on the home page: open Kai with it ready to send.
     const idea = takeIdea();
     if (idea) {
       try { sessionStorage.setItem('kxpert_prefill', idea); } catch { /* storage blocked: the chat still opens */ }
@@ -91,7 +91,7 @@ export default function Welcome() {
       <div className="grid sm:grid-cols-2 gap-5 mt-7 lg:mt-10">
         <Card className="p-6 flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-lg">Kole</h3>
+            <h3 className="font-display text-lg">Kai</h3>
             <Badge tone="live">Live</Badge>
           </div>
           <p className="text-[13.5px] text-kxmist leading-relaxed">Chat-first AI assistant with code generation and live artifacts.</p>
@@ -99,7 +99,7 @@ export default function Welcome() {
             onClick={() => redirectWithSession('kxpertai.kingxtech.name.ng')}
             className="inline-flex items-center gap-1.5 text-[13px] text-kxblue mt-1"
           >
-            Open Kole <ArrowUpRight size={13} />
+            Open Kai <ArrowUpRight size={13} />
           </button>
         </Card>
         <Card className="p-6 flex flex-col gap-3">

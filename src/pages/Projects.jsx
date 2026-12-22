@@ -266,7 +266,7 @@ function ProjectFormModal({ initial, onClose, onSaved }) {
     } catch (err) {
       // The project exists; only the starter files failed. Say so instead of pretending it worked.
       setSaving(false);
-      setError(`Your project was created, but the starter files could not be added: ${friendlyError(err)} Open the project and try again, or ask Kole to build it.`);
+      setError(`Your project was created, but the starter files could not be added: ${friendlyError(err)} Open the project and try again, or ask Kai to build it.`);
       return;
     }
     setSaving(false);

@@ -1,6 +1,6 @@
 // "Describe your website" on kingxtech.name.ng sends visitors to sign-up with ?idea=...
 // We keep the idea for a short while, carry it across the sign-up / sign-in hosts,
-// and finally drop it into the Kole box so the visitor does not type it twice.
+// and finally drop it into the Kai box so the visitor does not type it twice.
 // It is only ever prefilled, never sent automatically: anyone can craft a link with ?idea=.
 
 const KEY = 'kx_pending_idea';

@@ -17,7 +17,7 @@ export default function AutoDeployCard({ enabled, onToggle, state, busy }) {
         <div className="min-w-0">
           <h3 className="text-[14px] font-semibold">Auto deploy</h3>
           <p className="text-[11.5px] text-kxmist mt-0.5 leading-relaxed">
-            When you save a change, edit with Kole, or upload a file, KingxTech re-publishes your live site and restarts your project server with the new code. It waits a few seconds after your last change.
+            When you save a change, edit with Kai, or upload a file, KingxTech re-publishes your live site and restarts your project server with the new code. It waits a few seconds after your last change.
           </p>
           {status && (
             <p role="status" className={`text-[12px] mt-2 ${phase === 'error' ? 'text-red-300' : 'text-kxmist'}`}>{status}</p>

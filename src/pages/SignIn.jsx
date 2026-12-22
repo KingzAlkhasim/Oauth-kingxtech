@@ -63,7 +63,7 @@ export default function SignIn() {
   return (
     <AuthLayout side={<SidePanelDefault />}>
       <h1 className="font-display text-2xl font-semibold mb-1.5">Sign in to KingxTech</h1>
-      <p className="text-kxmist text-sm mb-7">Access Kole, SynthCode, and the future of developer tools.</p>
+      <p className="text-kxmist text-sm mb-7">Access Kai, SynthCode, and the future of developer tools.</p>
 
       {redirect && (
         <p className="text-[12px] font-mono text-kxblue/90 bg-kxblue/10 border border-kxblue/20 rounded-lg px-3 py-2 mb-6">

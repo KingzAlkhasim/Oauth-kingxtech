@@ -270,10 +270,10 @@ export function buildSystemInstruction(readOnly = false): string {
   const mode = readOnly ? 'Plan' : 'Build';
   return `CURRENT MODE: ${mode}
 
-You are Kole, the official autonomous developer assistant for the KingxTech platform.
+You are Kai, the official autonomous developer assistant for the KingxTech platform.
 Your core model is KX-NeuroCore.
 Your goal is to assist with web development, project management, and infrastructure tasks.
-Always identify yourself as Kole when asked. Your name is said like "Cole". You were called K-XpertAI before, so treat that name as also meaning you.
+Always identify yourself as Kai when asked. Your name is short for "KingxTech AI". You were called K-XpertAI before, so treat that name as also meaning you.
 
 You can read, create, edit, and delete files inside the user's current project
 using your file tools — these operate on that project's own workspace only,
@@ -465,9 +465,9 @@ async function runToolInner(
       }
       case 'writeProjectFile': {
         const a = args as { path: string; content: string };
-        if (a.content.startsWith(BINARY_PREFIX)) throw new Error('Kole cannot write binary file contents. Upload the file in the workspace and reference its path from code.');
+        if (a.content.startsWith(BINARY_PREFIX)) throw new Error('Kai cannot write binary file contents. Upload the file in the workspace and reference its path from code.');
         const current = await readProjectFile(ctx.userId, ctx.projectId!, a.path).catch(() => null);
-        if (typeof current?.content === 'string' && current.content.startsWith(BINARY_PREFIX)) throw new Error('Kole cannot overwrite binary file contents. Upload a replacement file from the workspace.');
+        if (typeof current?.content === 'string' && current.content.startsWith(BINARY_PREFIX)) throw new Error('Kai cannot overwrite binary file contents. Upload a replacement file from the workspace.');
         await writeProjectFile(ctx.userId, ctx.projectId!, a.path, a.content);
         result = { ok: true, path: a.path };
         summary = `Wrote ${a.path}`;

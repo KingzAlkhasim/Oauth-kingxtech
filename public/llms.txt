@@ -1,6 +1,6 @@
 # KingxTech
 
-> KingxTech lets people build, host and ship web apps with an AI assistant (Kole). It also offers an OpenAI-compatible text API.
+> KingxTech lets people build, host and ship web apps with an AI assistant (Kai). It also offers an OpenAI-compatible text API.
 
 Docs: https://auth.kingxtech.name.ng/docs
 API guide: https://auth.kingxtech.name.ng/docs/api

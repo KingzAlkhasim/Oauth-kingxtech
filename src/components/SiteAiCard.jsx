@@ -123,7 +123,7 @@ export default function SiteAiCard({ projectId }) {
             </div>
             <pre className="px-3 py-2 overflow-x-auto text-[11.5px] leading-relaxed text-green-400 font-mono">{snippetFor(projectId)}</pre>
           </div>
-          <p className="text-[11.5px] text-kxmist">No key goes in your code. You can also just ask Kole: "add a chatbot to my site using AI for your site".</p>
+          <p className="text-[11.5px] text-kxmist">No key goes in your code. You can also just ask Kai: "add a chatbot to my site using AI for your site".</p>
         </div>
       )}
     </Card>
