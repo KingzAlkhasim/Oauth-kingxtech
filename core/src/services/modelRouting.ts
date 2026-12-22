@@ -1,4 +1,4 @@
-// Decides which model K-XpertAI uses when the person did not pick one with a :tag/.
+// Decides which model Kole uses when the person did not pick one with a :tag/.
 //
 // Money safety rules (do not loosen without checking the numbers):
 //  1. Free plan always gets the free model.

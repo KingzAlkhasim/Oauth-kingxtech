@@ -21,7 +21,7 @@ const VIEW_LABELS = {
   '/welcome': 'Dashboard',
   '/projects': 'Projects',
   '/console': 'Console',
-  '/kxpert': 'K-XpertAI',
+  '/kxpert': 'Kole',
   '/activity': 'Activity',
   '/settings': 'Settings',
   '/sessions': 'Sessions',
@@ -420,7 +420,7 @@ export default function KXpertDrawer({ embedded = false }) {
     let streamStarted = false;
     try {
       const headers = await getAuthHeaders();
-      if (!headers) throw new Error('You must be signed in to use K-XpertAI.');
+      if (!headers) throw new Error('You must be signed in to use Kole.');
 
       const response = await fetch(`${API_BASE}/api/ai/generate`, {
         method: 'POST',
@@ -509,7 +509,7 @@ export default function KXpertDrawer({ embedded = false }) {
         );
       }
     } catch (err) {
-      setHistory((h) => [...h, { role: 'system', text: friendlyError(err, 'K-XpertAI could not finish that request.'), type: 'text', unfinished: streamStarted }]);
+      setHistory((h) => [...h, { role: 'system', text: friendlyError(err, 'Kole could not finish that request.'), type: 'text', unfinished: streamStarted }]);
     } finally {
       refreshUsage();
       setIsLoading(false);
@@ -679,7 +679,7 @@ export default function KXpertDrawer({ embedded = false }) {
             const phone = window.matchMedia?.('(pointer: coarse)').matches;
             if (e.key === 'Enter' && !e.shiftKey && !phone) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); }
           }}
-          placeholder={isLoading ? 'Working...' : mode === 'plan' ? 'Describe what you want to plan…' : (embedded && pickedProject) ? `Ask K-XpertAI to build in ${pickedProject.name}…` : 'Ask K-XpertAI to build…'}
+          placeholder={isLoading ? 'Working...' : mode === 'plan' ? 'Describe what you want to plan…' : (embedded && pickedProject) ? `Ask Kole to build in ${pickedProject.name}…` : 'Ask Kole to build…'}
           disabled={inputBlocked}
           className={embedded ? 'kxpert-pill-input' : 'kxpert-message-input flex-1 min-w-0 resize-none max-h-40 bg-kxfg/[0.02] border border-kxfg/10 rounded-lg px-3 py-2.5 text-[13px] outline-none focus:border-kxblue'}
         />
@@ -708,7 +708,7 @@ export default function KXpertDrawer({ embedded = false }) {
       {!embedded && <button
         onClick={() => setOpen(true)}
         className={`kxpert-fab fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-kx-gradient items-center justify-center shadow-lg hover:scale-105 transition-transform ${open && docked ? 'hidden' : 'flex'}`}
-        aria-label="Open K-XpertAI"
+        aria-label="Open Kole"
       >
         <Sparkles size={18} />
       </button>}
@@ -716,11 +716,11 @@ export default function KXpertDrawer({ embedded = false }) {
       {open && (
         <div className={embedded ? 'kxpert-embedded' : `kxpert-overlay fixed z-40 flex justify-end ${docked ? 'top-0 right-0 bottom-0' : 'inset-0'}`}>
           {!docked && !embedded && <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />}
-          <section className={embedded ? 'kxpert-drawer relative w-full h-[calc(100dvh-3.5rem)] lg:h-[100dvh] overflow-hidden flex flex-col min-w-0' : 'kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-kxfg/10 flex flex-col min-w-0'} aria-label="K-XpertAI chat">
+          <section className={embedded ? 'kxpert-drawer relative w-full h-[calc(100dvh-3.5rem)] lg:h-[100dvh] overflow-hidden flex flex-col min-w-0' : 'kxpert-drawer relative w-full max-w-sm h-[100dvh] bg-kxsurface border-l border-kxfg/10 flex flex-col min-w-0'} aria-label="Kole chat">
             <header className={`kxpert-header flex items-center justify-between gap-2 border-b border-kxfg/10 shrink-0 ${embedded ? "px-4 sm:px-6" : "px-3"}`}>
               <div className="flex items-center gap-1.5 min-w-0">
                 <Sparkles size={16} className="text-kxpurple shrink-0" />
-                <span className="font-display font-medium text-[14px] whitespace-nowrap">K-XpertAI</span>
+                <span className="font-display font-medium text-[14px] whitespace-nowrap">Kole</span>
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 <div className="flex items-center rounded-lg bg-kxfg/[0.03] border border-kxfg/10 p-0.5" role="group" aria-label="Chat mode">
@@ -728,7 +728,7 @@ export default function KXpertDrawer({ embedded = false }) {
                   <button type="button" onClick={() => setMode('build')} className={"kxpert-mode-btn " + (mode === 'build' ? 'is-build' : '')}>Build</button>
                 </div>
                 <button type="button" onClick={() => setShowOverflow((s) => !s)} className="kxpert-icon-btn" aria-label="More chat options" aria-expanded={showOverflow}><MoreHorizontal size={19} /></button>
-                {!embedded && <button type="button" onClick={() => setOpen(false)} className="kxpert-icon-btn" aria-label="Close K-XpertAI"><X size={18} /></button>}
+                {!embedded && <button type="button" onClick={() => setOpen(false)} className="kxpert-icon-btn" aria-label="Close Kole"><X size={18} /></button>}
               </div>
               {showOverflow && (
                 <div className="kxpert-overflow absolute right-3 top-12 z-50 rounded-xl border border-kxfg/10 bg-kxsurface2 shadow-xl p-1.5 min-w-[210px]">
@@ -788,7 +788,7 @@ export default function KXpertDrawer({ embedded = false }) {
                   <div className="flex items-center justify-between mb-3"><h2 className="text-[14px] font-semibold">Work on a project</h2><button type="button" className="kxpert-icon-btn" aria-label="Close" onClick={() => setShowProjectSheet(false)}><X size={18}/></button></div>
                   <div className="kxpert-sheet-list">
                     <button type="button" className={"kxpert-model-option " + (!pickedProjectId ? 'is-selected' : '')} onClick={() => chooseProject('')}><span><strong>No project</strong><small>General chat</small></span></button>
-                    {projects.map((pr) => <button key={pr.id} type="button" className={"kxpert-model-option " + (pr.id === pickedProjectId ? 'is-selected' : '')} onClick={() => chooseProject(pr.id)}><span><strong>{pr.name}</strong><small>K-XpertAI can read and edit its files</small></span></button>)}
+                    {projects.map((pr) => <button key={pr.id} type="button" className={"kxpert-model-option " + (pr.id === pickedProjectId ? 'is-selected' : '')} onClick={() => chooseProject(pr.id)}><span><strong>{pr.name}</strong><small>Kole can read and edit its files</small></span></button>)}
                     {projects.length === 0 && <p className="text-[12px] text-kxmist px-2 py-3">You have no projects yet. Create one in Projects.</p>}
                   </div>
                 </section>

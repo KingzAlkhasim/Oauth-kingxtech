@@ -1,4 +1,4 @@
-// What K-XpertAI remembers about a job it did not finish, so that "Continue"
+// What Kole remembers about a job it did not finish, so that "Continue"
 // carries on instead of starting again. Kept free of server imports so it can be tested.
 import type { ToolStep } from './agentTools';
 

@@ -37,7 +37,7 @@ export default function ProjectCollaborationOverlay() {
       {viewOnly && (
         <div className="fixed left-3 right-3 top-[calc(12px+env(safe-area-inset-top))] z-40 rounded-2xl border border-kxfg/10 bg-kxbg/95 px-4 py-3 shadow-xl backdrop-blur md:left-6 md:right-auto md:max-w-md">
           <div className="text-sm font-semibold text-kxfg">View only</div>
-          <div className="text-xs text-kxmist mt-1">You can read this shared project and ask K-XpertAI questions in Plan mode. Editing, publishing and project management are disabled.</div>
+          <div className="text-xs text-kxmist mt-1">You can read this shared project and ask Kole questions in Plan mode. Editing, publishing and project management are disabled.</div>
         </div>
       )}
       <style>{viewOnly ? `

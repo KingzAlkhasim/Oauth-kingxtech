@@ -1,4 +1,4 @@
-// What K-XpertAI knows about KingxTech's own public API, so that when a user is building
+// What Kole knows about KingxTech's own public API, so that when a user is building
 // an app that calls it, the AI gives exact, correct steps instead of guessing.
 // Keep this in step with src/docs/11-api.md and public/llms.txt.
 export const KINGXTECH_API_KNOWLEDGE = `KingxTech public API (use these facts exactly; never invent endpoints or features):

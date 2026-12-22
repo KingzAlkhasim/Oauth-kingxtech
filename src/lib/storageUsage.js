@@ -3,7 +3,7 @@ import { apiUrl } from './apiBase';
 
 export const getStorageUsage = () => supabase.rpc('my_storage_usage');
 
-// Same numbers the K-XpertAI drawer shows. Advisory: returns null when unavailable.
+// Same numbers the Kole drawer shows. Advisory: returns null when unavailable.
 export async function getAiUsageMeter() {
   try {
     const { data: { session } } = await supabase.auth.getSession();

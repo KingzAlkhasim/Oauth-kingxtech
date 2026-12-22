@@ -35,7 +35,7 @@ const TEMPLATES = [
   {
     id: 'blank',
     name: 'Blank',
-    description: 'Start from nothing and build it with K-XpertAI.',
+    description: 'Start from nothing and build it with Kole.',
     files: () => [],
   },
   {

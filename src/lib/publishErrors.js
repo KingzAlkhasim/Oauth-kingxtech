@@ -27,7 +27,7 @@ export function friendlyPublishError({ message = '', status = 0, network = false
     return out('Installing your packages failed.', 'Check package.json for a wrong package name or version, then try again.', true);
   }
   if (/build failed|vite build|rollup|error during build/i.test(raw)) {
-    return out('Your project failed to build.', 'Fix the error below (or ask K-XpertAI to fix it), then publish again.', true);
+    return out('Your project failed to build.', 'Fix the error below (or ask Kole to fix it), then publish again.', true);
   }
-  return out('Publishing did not finish.', 'Try again. If it keeps failing, ask K-XpertAI to check the project or contact support from Help.', true);
+  return out('Publishing did not finish.', 'Try again. If it keeps failing, ask Kole to check the project or contact support from Help.', true);
 }

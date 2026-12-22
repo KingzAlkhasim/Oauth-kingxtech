@@ -1,13 +1,13 @@
 import { Check, FolderPlus } from 'lucide-react';
 
-// K-XpertAI never creates a project by itself: it asks here, and the person decides.
+// Kole never creates a project by itself: it asks here, and the person decides.
 export default function ProjectProposalCard({ proposal, state, error, busy, onAllow, onDeny }) {
   const waiting = state === 'pending' || state === 'creating';
   return (
     <div className="mt-3 rounded-xl border border-kxpurple/40 bg-kxpurple/[0.06] p-3">
       <p className="flex items-center gap-2 text-[12.5px] font-medium text-kxfg">
         <FolderPlus size={14} className="shrink-0 text-kxpurple" />
-        K-XpertAI wants to create a project
+        Kole wants to create a project
       </p>
       <p className="mt-1.5 text-[14px] font-semibold text-kxfg break-words">{proposal.name}</p>
       {proposal.description && <p className="mt-0.5 text-[12px] text-kxmist">{proposal.description}</p>}

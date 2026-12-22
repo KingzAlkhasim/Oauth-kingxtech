@@ -5,7 +5,7 @@ import ClampedText from '../components/ClampedText';
 import useSeo from '../lib/useSeo';
 import useRequireAuth from '../lib/useRequireAuth';
 import { Card, Button, Input, Badge, SkeletonCards } from '../components/ui';
-import { listProjects, createProject, updateProject, deleteProject, PRODUCTS, STATUSES } from '../lib/projects';
+import { listProjects, createProject, updateProject, deleteProject, PRODUCTS, STATUSES, productLabel } from '../lib/projects';
 import { logActivity } from '../lib/activity';
 import { writeFile } from '../lib/projectFiles';
 import { TEMPLATE_LIST, renderTemplate } from '../lib/templates';
@@ -150,7 +150,7 @@ export default function Projects() {
               filter === p ? 'border-kxblue bg-kxblue/10 text-kxfg' : 'border-kxfg/12 text-kxmist hover:border-kxfg/25'
             }`}
           >
-            {p}
+            {productLabel(p)}
           </button>
         ))}
       </div>
@@ -169,7 +169,7 @@ export default function Projects() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h3 className="font-display text-lg leading-tight truncate">{p.name}</h3>
-                    <span className="text-[12px] font-mono text-kxmist">{p.product}</span>
+                    <span className="text-[12px] font-mono text-kxmist">{productLabel(p.product)}</span>
                   </div>
                   <Badge tone="default">{p.role}</Badge>
                 </div>
@@ -198,7 +198,7 @@ export default function Projects() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="font-display text-lg leading-tight">{p.name}</h3>
-                <span className="text-[12px] font-mono text-kxmist">{p.product}</span>
+                <span className="text-[12px] font-mono text-kxmist">{productLabel(p.product)}</span>
               </div>
               <Badge tone={p.status === 'active' ? 'live' : p.status === 'paused' ? 'beta' : 'default'}>{p.status}</Badge>
             </div>
@@ -266,7 +266,7 @@ function ProjectFormModal({ initial, onClose, onSaved }) {
     } catch (err) {
       // The project exists; only the starter files failed. Say so instead of pretending it worked.
       setSaving(false);
-      setError(`Your project was created, but the starter files could not be added: ${friendlyError(err)} Open the project and try again, or ask K-XpertAI to build it.`);
+      setError(`Your project was created, but the starter files could not be added: ${friendlyError(err)} Open the project and try again, or ask Kole to build it.`);
       return;
     }
     setSaving(false);
@@ -305,7 +305,7 @@ function ProjectFormModal({ initial, onClose, onSaved }) {
             <label className="block">
               <span className="block text-[13px] font-medium text-kxfg/85 mb-1.5">Product</span>
               <select value={form.product} onChange={(e) => set('product', e.target.value)} className="w-full rounded-lg border border-kxfg/12 bg-kxfg/[0.02] px-3.5 py-2.5 text-sm outline-none focus:border-kxblue">
-                {PRODUCTS.map((p) => <option key={p} value={p} className="bg-kxsurface">{p}</option>)}
+                {PRODUCTS.map((p) => <option key={p} value={p} className="bg-kxsurface">{productLabel(p)}</option>)}
               </select>
             </label>
             <label className="block">

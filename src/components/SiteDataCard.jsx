@@ -135,7 +135,7 @@ export default function SiteDataCard({ projectId }) {
               </div>
             </>
           )}
-          <p className="text-[11.5px] text-kxmist">Or ask K-XpertAI: "add a contact form that saves to my site's data". Works on your published site and custom domains, not in the in-app preview.</p>
+          <p className="text-[11.5px] text-kxmist">Or ask Kole: "add a contact form that saves to my site's data". Works on your published site and custom domains, not in the in-app preview.</p>
         </div>
       )}
     </Card>

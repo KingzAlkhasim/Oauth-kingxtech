@@ -34,10 +34,10 @@ export function SidePanelDefault() {
         One account for everything we build.
       </h2>
       <p className="text-kxmist text-[16px] leading-relaxed mb-8">
-        Sign in once to use K-XpertAI, KX Cloud and SynthCode IDE. No separate accounts, no repeated sign-ins.
+        Sign in once to use Kole, KX Cloud and SynthCode IDE. No separate accounts, no repeated sign-ins.
       </p>
       <div className="flex flex-col gap-3">
-        {['K-XpertAI', 'KX Cloud', 'SynthCode IDE'].map((p) => (
+        {['Kole', 'KX Cloud', 'SynthCode IDE'].map((p) => (
           <div key={p} className="flex items-center gap-3 rounded-2xl border border-kxfg/10 bg-kxsurface/70 px-4 py-3.5">
             <span className="w-2 h-2 rounded-full bg-kx-gradient" />
             <span className="text-[15px] font-medium">{p}</span>

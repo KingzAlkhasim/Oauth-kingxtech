@@ -5,7 +5,7 @@ import { TERMS_VERSION } from '../lib/terms';
 
 const SECTIONS = [
   ['1. Agreement', [
-    'These Terms govern your use of KingxTech, including K-XpertAI, SynthCode IDE, KX Cloud Console, project hosting and related services. By creating an account or using the service you agree to them.',
+    'These Terms govern your use of KingxTech, including Kole, SynthCode IDE, KX Cloud Console, project hosting and related services. By creating an account or using the service you agree to them.',
   ]],
   ['2. Your account', [
     'You are responsible for your account, your password and everything done through it, including API keys you create. Give accurate information and keep it up to date. You must be old enough to form a binding contract where you live.',

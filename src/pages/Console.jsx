@@ -286,7 +286,7 @@ function AiUsageCard() {
   ] : [];
   const tierLabel = usage?.tier === 'pro_plus' ? 'Pro+' : usage?.tier === 'pro' ? 'Pro' : 'Free';
   return (
-    <Section title="K-XpertAI usage" desc="Your session and weekly usage windows, including their reset times.">
+    <Section title="Kole usage" desc="Your session and weekly usage windows, including their reset times.">
       <div className="flex items-center justify-between gap-3 mb-4">
         <Badge tone={tierLabel === 'Free' ? 'default' : 'live'}>{tierLabel}</Badge>
         {tierLabel === 'Free' && <a href="/billing" className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 text-[12.5px] font-medium bg-kx-gradient text-kxon">Upgrade to Pro</a>}
@@ -487,7 +487,7 @@ function ModelRouter() {
   };
 
   return (
-    <Section title="Model Router" desc="Chooses which model K-XpertAI uses when you do not pick one yourself. If you pick a model in a message, that choice always wins.">
+    <Section title="Model Router" desc="Chooses which model Kole uses when you do not pick one yourself. If you pick a model in a message, that choice always wins.">
       <Notice notice={notice} />
       <div className="grid sm:grid-cols-3 gap-3">
         {options.map((o) => (

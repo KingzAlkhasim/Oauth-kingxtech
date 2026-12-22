@@ -26,7 +26,7 @@ You will see a plain message and a **Try again** button. Common causes:
 
 - **"Your project has no index.html":** add an `index.html` file in the project's main folder.
 - **"Installing your packages failed":** check `package.json` for a wrong package name or version.
-- **"Your project failed to build":** open Technical details to see the error, or ask K-XpertAI to fix it.
+- **"Your project failed to build":** open Technical details to see the error, or ask Kole to fix it.
 
 If the connection drops while publishing, KingxTech checks whether the publish actually finished before showing an error.
 

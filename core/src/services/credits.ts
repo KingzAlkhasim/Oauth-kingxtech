@@ -181,7 +181,7 @@ export async function convertWalletToCredits(
 /**
  * Charges the wallet directly for a request authenticated via a kx_live_/
  * kx_test_ API key — deliberately separate from consumeCredits above, which
- * only ever applies to K-XpertAI's in-app chat credit pool. Direct API key
+ * only ever applies to Kole's in-app chat credit pool. Direct API key
  * usage is real, metered spend against the wallet, logged in usage_log
  * (shown in Console → AI Lab → "API key usage"), not the free credit pool.
  */

@@ -989,7 +989,7 @@ export default function ProjectWorkspace() {
   const [pendingUpload, setPendingUpload] = useState(null); // files waiting for a destination folder
   const [moveTarget, setMoveTarget] = useState(null); // { path, isFolder } waiting for a destination folder
 
-  // Live "AI is writing" view: K-XpertAI announces each file it writes and the
+  // Live "AI is writing" view: Kole announces each file it writes and the
   // editor opens it and types the code in, like watching an agent in VS Code.
   const [aiTyping, setAiTyping] = useState(false);
   const [followAi, setFollowAi] = useState(() => {
@@ -1066,7 +1066,7 @@ export default function ProjectWorkspace() {
   }, [projectId]);
 
 
-  // The K-XpertAI drawer broadcasts this after it edits files in this
+  // The Kole drawer broadcasts this after it edits files in this
   // project, so the tree/editor/preview here stay in sync automatically.
   useEffect(() => {
     const handler = (e) => {
@@ -1571,7 +1571,7 @@ export default function ProjectWorkspace() {
       <div className="kx-ws-bar flex flex-wrap items-center gap-x-2 gap-y-1 mb-3">
         <h1 className="font-display text-[17px] sm:text-xl font-semibold min-w-0 flex-1">Workspace</h1>
         <button type="button" onClick={askAi} className="hidden md:flex items-center gap-1.5 min-h-11 px-3 rounded-xl border border-kxfg/10 text-[13px] text-kxmist hover:text-kxfg hover:border-kxfg/25">
-          <Sparkles size={14} className="text-kxpurple" /> Ask K-XpertAI
+          <Sparkles size={14} className="text-kxpurple" /> Ask Kole
         </button>
         <button
           type="button"
@@ -1743,7 +1743,7 @@ export default function ProjectWorkspace() {
           )}
           {files.length === 0 && !isLoadingFiles && !isImporting && (
             <p className="text-[12.5px] text-kxmist px-1">
-              No files yet — create one, import from GitHub/a local folder, or ask K-XpertAI to scaffold something.
+              No files yet — create one, import from GitHub/a local folder, or ask Kole to scaffold something.
             </p>
           )}
           <div className="flex-1 min-h-0 overflow-y-auto">
@@ -1816,7 +1816,7 @@ export default function ProjectWorkspace() {
               <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
                 <div className="min-w-0">
                   <span className="block text-[12.5px] md:text-[13px] font-mono text-kxmist truncate">{selectedPath}</span>
-                  {aiTyping && <span role="status" className="block text-[11px] text-kxpurple animate-pulse">K-XpertAI is writing…</span>}
+                  {aiTyping && <span role="status" className="block text-[11px] text-kxpurple animate-pulse">Kole is writing…</span>}
                   {selectedIsAssetPreview && <span className="text-[11px] text-kxmist">{mimeForPath(selectedPath)} · {formatFileSize(selectedSize)}</span>}
                 </div>
                 {!selectedIsAssetPreview && (
@@ -1825,7 +1825,7 @@ export default function ProjectWorkspace() {
                       type="button"
                       onClick={toggleFollowAi}
                       aria-pressed={followAi}
-                      title="When on, the editor opens each file K-XpertAI writes and shows the code as it is typed"
+                      title="When on, the editor opens each file Kole writes and shows the code as it is typed"
                       className={`min-h-9 px-2.5 rounded-lg border text-[12px] ${followAi ? 'border-kxpurple/40 text-kxpurple bg-kxpurple/10' : 'border-kxfg/10 text-kxmist'}`}
                     >
                       Follow AI: {followAi ? 'on' : 'off'}
@@ -1866,10 +1866,10 @@ export default function ProjectWorkspace() {
             </>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center px-6">
-              <p className="text-[14px] text-kxfg">Pick a file to edit, or ask K-XpertAI to build something.</p>
+              <p className="text-[14px] text-kxfg">Pick a file to edit, or ask Kole to build something.</p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <button type="button" onClick={() => setMobileView('files')} className="md:hidden flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-kxfg/15 text-[13px] text-kxmist hover:text-kxfg"><FolderTree size={14} /> Open files</button>
-                <button type="button" onClick={askAi} className="flex items-center gap-1.5 min-h-11 px-4 rounded-xl bg-kx-gradient text-[13px] font-medium text-kxon"><Sparkles size={14} /> Ask K-XpertAI</button>
+                <button type="button" onClick={askAi} className="flex items-center gap-1.5 min-h-11 px-4 rounded-xl bg-kx-gradient text-[13px] font-medium text-kxon"><Sparkles size={14} /> Ask Kole</button>
               </div>
             </div>
           ))}
