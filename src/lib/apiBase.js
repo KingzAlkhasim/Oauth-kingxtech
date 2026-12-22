@@ -1,7 +1,10 @@
 // Single API origin for the KingxTech frontend.
 // Production should point this at the Vercel-hosted KX-NeuroCore service.
 // Keep this as a Vite public value only: it must NEVER contain API secrets.
-export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+// Some Nigerian networks time out on *.vercel.app, so the backend is always reached on our own
+// domain, even if the build setting still holds the old Vercel address.
+const configured = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+export const API_BASE = configured === 'https://neurocore-rouge.vercel.app' ? 'https://site.kingxtech.name.ng' : configured;
 
 // Public site origin for browser-facing previews and published sites.
 export const PUBLIC_SITE_BASE = (
