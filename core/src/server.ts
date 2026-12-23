@@ -771,6 +771,9 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
     }
   }
 
+  // Free models keep working after a paid plan reaches its limit, and add nothing once past it.
+  const freeModel = model.minTier === 'free';
+  let pastLimit = false;
   if (env.AI_USAGE_MODE === 'enforce' && usageTier !== 'free') {
     try {
       const limits=PLAN_LIMITS[usageTier],state=await getAiUsageState(userId),now=Date.now();
@@ -779,8 +782,14 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
       const sessionSpent=se?0:state.sessionSpentUsd,weekSpent=we?0:state.weekSpentUsd;
       const sessionReset=new Date(se?now+limits.sessionHours*3600000:ss+limits.sessionHours*3600000).toISOString();
       const weekReset=new Date(we?now+limits.weekDays*86400000:ws+limits.weekDays*86400000).toISOString();
-      if(usageBudgetReached(sessionSpent,limits.sessionBudgetUsd)){res.status(429).json(usageLimitResponse('session',clampPercent(sessionSpent,limits.sessionBudgetUsd),sessionReset));return}
-      if(usageBudgetReached(weekSpent,limits.weekBudgetUsd)){res.status(429).json(usageLimitResponse('week',clampPercent(weekSpent,limits.weekBudgetUsd),weekReset));return}
+      if(usageBudgetReached(sessionSpent,limits.sessionBudgetUsd)){
+        if(!freeModel){const limit=usageLimitResponse('session',clampPercent(sessionSpent,limits.sessionBudgetUsd),sessionReset);res.status(429).json({...limit,error:limit.message+' Free models still work: pick one in the model list.'});return}
+        pastLimit=true;
+      }
+      if(usageBudgetReached(weekSpent,limits.weekBudgetUsd)){
+        if(!freeModel){const limit=usageLimitResponse('week',clampPercent(weekSpent,limits.weekBudgetUsd),weekReset);res.status(429).json({...limit,error:limit.message+' Free models still work: pick one in the model list.'});return}
+        pastLimit=true;
+      }
     }catch(error){await reportError(res,500,'Failed to check usage limit',error,'AI usage pre-check error:');return}
   }
 
@@ -824,7 +833,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
   // Concurrency guard: spend is recorded after a run, so parallel runs could each pass the
   // cap check above. Paid users in enforce mode may have a couple going at once, not ten.
   let aiRunSlot: string | null = null;
-  if (req.authMethod !== 'api_key' && shouldEnforcePaidUsage(env.AI_USAGE_MODE, usageTier)) {
+  if (!freeModel && req.authMethod !== 'api_key' && shouldEnforcePaidUsage(env.AI_USAGE_MODE, usageTier)) {
     try {
       const planLimits = PLAN_LIMITS[usageTier as 'pro' | 'pro_plus'];
       aiRunSlot = await acquireAiRunSlot(userId, { reservedUsd: planLimits.maxRunCostUsd, sessionHours: planLimits.sessionHours, weekDays: planLimits.weekDays, tier: usageTier });
@@ -956,7 +965,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
         const estimated=!usageSeen||(usageTotals.inputTokens+usageTotals.outputTokens===0);
         if(estimated){usageTotals.inputTokens=Math.max(1,Math.ceil(cleanPrompt.length/2));usageTotals.outputTokens=model.minTier==='free'?Math.ceil(finalAiText.length/2):Math.max(512,Math.ceil(finalAiText.length/2));usageTotals.cachedInputTokens=0;usageTotals.cacheCreationInputTokens=0;}
         // The Free plan has its own message credits, so free models add nothing to its dollar windows.
-        const costUsd=usageTier==='free'&&model.minTier==='free'?0:computeCostUsd(model.code,usageTotals),limits=usageTier==='free'?{sessionHours:5,weekDays:7}:PLAN_LIMITS[usageTier];
+        const costUsd=pastLimit||(usageTier==='free'&&freeModel)?0:computeCostUsd(model.code,usageTotals),limits=usageTier==='free'?{sessionHours:5,weekDays:7}:PLAN_LIMITS[usageTier];
         await recordAiUsage({userId,projectId:activeProjectId,source:activeProjectId?'agent':'chat',provider:model.provider,modelCode:model.code,inputTokens:usageTotals.inputTokens,outputTokens:usageTotals.outputTokens,cachedInputTokens:usageTotals.cachedInputTokens,cacheCreationInputTokens:usageTotals.cacheCreationInputTokens,costUsd,tier:usageTier,estimated,sessionHours:limits.sessionHours,weekDays:limits.weekDays});
       }catch(ledgerError){console.error('[ai-usage-ledger] Failed to record usage; request response is preserved:',ledgerError)}
     }
