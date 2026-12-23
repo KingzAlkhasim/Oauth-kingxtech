@@ -54,7 +54,7 @@ A model is the AI brain that answers. To see all the models you can use:
 
 - Use any model's `id` as the `model` in your request. Its short name, such as `gemma`, also works.
 - The free models (`qwen`, `llama`, `nemotron`, `deepseek`, `gemma`) work on every plan and cost the least. Start with one of them.
-- Stronger models need a paid plan, and a few need Pro+. If your plan does not include a model, the error tells you which plan it needs.
+- Stronger models need a paid plan, and a few need Prime. If your plan does not include a model, the error tells you which plan it needs.
 - Some models also have a monthly request limit.
 
 ## What each request costs
@@ -149,7 +149,7 @@ Errors come back as JSON with a readable `message`. The number tells you the kin
 - **400:** something is missing or wrong in your request, such as an unknown model name or empty `messages`. Read the message.
 - **401:** the key is missing, wrong or revoked. Check you wrote `Bearer`, then a space, then the key.
 - **402:** your wallet balance is too low, the model needs a paid plan, or its monthly limit was reached. Top up in [Billing](/billing) or choose another model.
-- **403:** the model needs Pro+, or the account is suspended.
+- **403:** the model needs Prime, or the account is suspended.
 - **429:** too many requests this minute. Wait and retry.
 - **502:** the AI provider had a problem. Try again shortly.
 

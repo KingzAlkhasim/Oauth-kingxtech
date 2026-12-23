@@ -92,7 +92,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'set_app_icon', title: 'Set generated app icon',
-    description: 'Design the Install-as-App icon by sending SVG code; KingxTech turns it into a square PNG and sets it. Owner and Pro plan only. Use viewBox="0 0 512 512" with a solid background. No images, links, scripts or filters. Replaces any current custom icon.',
+    description: 'Design the Install-as-App icon by sending SVG code; KingxTech turns it into a square PNG and sets it. Owner and Plus plan only. Use viewBox="0 0 512 512" with a solid background. No images, links, scripts or filters. Replaces any current custom icon.',
     inputSchema: { type: 'object', properties: { projectId, svg: { type: 'string', description: 'Complete SVG markup for a square icon.' } }, required: ['projectId', 'svg'], additionalProperties: false },
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
   },

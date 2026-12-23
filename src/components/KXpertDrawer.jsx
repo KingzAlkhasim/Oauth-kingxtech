@@ -701,7 +701,7 @@ export default function KXpertDrawer({ embedded = false }) {
   const chooseModel = (tag) => {
     const next = models.find((m) => m.tag === tag);
     if (next && modelLocked(next)) {
-      setUpgradePrompt(next.minTier === 'pro_plus' ? 'Pro+ is required for this model.' : 'Pro is required for this model.');
+      setUpgradePrompt(next.minTier === 'pro_plus' ? 'Prime is required for this model.' : 'Plus is required for this model.');
       setShowModelSheet(false);
       return;
     }
@@ -855,7 +855,7 @@ export default function KXpertDrawer({ embedded = false }) {
                     {models.filter((m) => m.label.toLowerCase().includes(modelQuery.trim().toLowerCase())).map((m) => (
                       <button type="button" key={m.tag} className={"kxpert-model-option " + (selectedTag === m.tag ? 'is-selected' : '')} onClick={() => chooseModel(m.tag)}>
                         <span className="min-w-0"><strong className="block truncate">{m.label}</strong><small>{m.tag}</small></span>
-                        <span className="kxpert-model-tier">{modelLocked(m) ? (m.minTier === 'pro_plus' ? '🔒 Pro+' : '🔒 Pro') : (m.minTier === 'pro_plus' ? 'Pro+' : m.minTier === 'pro' ? 'Pro' : 'Free')}</span>
+                        <span className="kxpert-model-tier">{modelLocked(m) ? (m.minTier === 'pro_plus' ? '🔒 Prime' : '🔒 Plus') : (m.minTier === 'pro_plus' ? 'Prime' : m.minTier === 'pro' ? 'Plus' : 'Free')}</span>
                       </button>
                     ))}
                     {!models.length && <p className="text-[12px] text-kxmist px-3 py-4">Loading models…</p>}
@@ -901,7 +901,7 @@ export default function KXpertDrawer({ embedded = false }) {
                 <section className="kxpert-sheet" role="dialog" aria-modal="true" aria-label="Usage details" onClick={(e) => e.stopPropagation()}>
                   <div className="kxpert-sheet-handle" />
                   <div className="flex items-center justify-between mb-4"><h2 className="text-[14px] font-semibold">Usage</h2><button type="button" className="kxpert-icon-btn" aria-label="Close usage details" onClick={() => setShowUsageSheet(false)}><X size={18}/></button></div>
-                  {usage ? <div className="space-y-5"><UsageBar label="Session usage" percent={usage.sessionPercent} resetsAt={usage.sessionResetsAt}/><UsageBar label="Weekly usage" percent={usage.weekPercent} resetsAt={usage.weekResetsAt}/>{usage.tier === 'free' && <a href="/billing" className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-[12.5px] font-medium bg-kx-gradient text-kxon">Upgrade to Pro</a>}</div> : <p className="text-[12px] text-kxmist">Usage details are loading.</p>}
+                  {usage ? <div className="space-y-5"><UsageBar label="Session usage" percent={usage.sessionPercent} resetsAt={usage.sessionResetsAt}/><UsageBar label="Weekly usage" percent={usage.weekPercent} resetsAt={usage.weekResetsAt}/>{usage.tier === 'free' && <a href="/billing" className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-[12.5px] font-medium bg-kx-gradient text-kxon">Upgrade to Plus</a>}</div> : <p className="text-[12px] text-kxmist">Usage details are loading.</p>}
                 </section>
               </div>
             )}

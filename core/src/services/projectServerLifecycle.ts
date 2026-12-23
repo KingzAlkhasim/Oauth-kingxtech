@@ -52,7 +52,7 @@ export const setOwnerControls = (ownerId: string, suspended: boolean | null, rea
 /** What a visitor or owner is told for each denial reason. Wording never reveals plan internals beyond what the owner needs. */
 export function denialResponse(reason: string, retryAfter?: number): { status: number; message: string; retryAfter?: number; code?: string } {
   switch (reason) {
-    case 'no_plan': return { status: 402, message: 'Project servers are part of the Pro plan.' };
+    case 'no_plan': return { status: 402, message: 'Project servers are part of the Plus plan.' };
     case 'disabled': return { status: 404, message: 'Not found.' };
     case 'not_owner': return { status: 403, message: 'Not allowed.' };
     case 'quota_owner_hours': case 'quota_project_hours': case 'quota_cpu': case 'quota_egress':

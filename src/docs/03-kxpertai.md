@@ -31,7 +31,7 @@ You may not use Kai to build malware, phishing pages, scams or anything else lis
 
 You can leave this to KingxTech. Open [Console](/console), go to **AI Lab** and find **Model Router**:
 
-- **Auto-Route:** on Pro and Pro+, Kai starts with a strong model. As your session or weekly allowance fills up it switches to cheaper models, and finally to a free one, so you can keep working instead of being stopped. The Free plan always uses the free model.
+- **Auto-Route:** on Plus and Prime, Kai starts with a strong model. As your session or weekly allowance fills up it switches to cheaper models, and finally to a free one, so you can keep working instead of being stopped. The Free plan always uses the free model.
 - **Best quality:** keeps the strongest model your plan allows for longer. Your allowance runs out faster.
 - **Free models only:** always uses free open-source models and never touches your paid allowance.
 

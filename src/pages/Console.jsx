@@ -284,12 +284,12 @@ function AiUsageCard() {
     { label: 'Session usage', percent: usage.sessionPercent, reset: usage.sessionResetsAt },
     { label: 'Weekly usage', percent: usage.weekPercent, reset: usage.weekResetsAt },
   ] : [];
-  const tierLabel = usage?.tier === 'pro_plus' ? 'Pro+' : usage?.tier === 'pro' ? 'Pro' : 'Free';
+  const tierLabel = usage?.tier === 'pro_plus' ? 'Prime' : usage?.tier === 'pro' ? 'Plus' : 'Free';
   return (
     <Section title="Kai usage" desc="Your session and weekly usage windows, including their reset times.">
       <div className="flex items-center justify-between gap-3 mb-4">
         <Badge tone={tierLabel === 'Free' ? 'default' : 'live'}>{tierLabel}</Badge>
-        {tierLabel === 'Free' && <a href="/billing" className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 text-[12.5px] font-medium bg-kx-gradient text-kxon">Upgrade to Pro</a>}
+        {tierLabel === 'Free' && <a href="/billing" className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 text-[12.5px] font-medium bg-kx-gradient text-kxon">Upgrade to Plus</a>}
       </div>
       {error && <p className="text-[12px] text-kxmist mb-3">{error}</p>}
       {!usage && !error && <SkeletonLines lines={3} label="Loading usage" />}

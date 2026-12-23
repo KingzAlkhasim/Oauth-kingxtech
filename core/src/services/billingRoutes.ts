@@ -34,7 +34,7 @@ billingRouter.post('/api/billing/cancel', requireAuth, rateLimit, async (req: Au
     });
   } catch (error) {
     console.error('[billing] cancel error:', error);
-    res.status(500).json({ success: false, error: 'Failed to cancel Pro plan.' });
+    res.status(500).json({ success: false, error: 'Failed to cancel Plus plan.' });
   }
 });
 
@@ -65,7 +65,7 @@ billingRouter.post('/api/billing/resume', requireAuth, rateLimit, async (req: Au
     });
   } catch (error) {
     console.error('[billing] resume error:', error);
-    res.status(500).json({ success: false, error: 'Failed to resume Pro plan.' });
+    res.status(500).json({ success: false, error: 'Failed to resume Plus plan.' });
   }
 });
 
@@ -88,7 +88,7 @@ billingRouter.post('/api/billing/pay-pro-with-wallet', requireAuth, rateLimit, a
 
     if (error) {
       if (/insufficient wallet balance/i.test(error.message)) {
-        res.status(402).json({ success: false, error: 'Insufficient wallet balance. Add funds to renew Pro.' });
+        res.status(402).json({ success: false, error: 'Insufficient wallet balance. Add funds to renew Plus.' });
         return;
       }
       throw error;

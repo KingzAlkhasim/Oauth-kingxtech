@@ -28,7 +28,7 @@ export function formatMb(bytes: number): string {
   return `${mb >= 100 || Number.isInteger(mb) ? Math.round(mb) : mb.toFixed(1)} MB`;
 }
 
-const TIER_NAME: Record<StorageTier, string> = { free: 'Free', pro: 'Pro', pro_plus: 'Pro+' };
+const TIER_NAME: Record<StorageTier, string> = { free: 'Free', pro: 'Plus', pro_plus: 'Prime' };
 
 export interface WriteCheck {
   limit: number;

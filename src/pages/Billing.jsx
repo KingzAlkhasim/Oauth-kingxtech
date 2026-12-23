@@ -98,7 +98,7 @@ export default function Billing() {
     const daysLeft = getDaysLeft(expiry);
     const expired = Boolean(expiry && new Date(expiry).getTime() < Date.now());
     const active = Boolean(profile && (profile.plan === 'pro' || profile.plan === 'pro_plus' || profile.plan === 'paid' || profile.is_pro_member) && !expired);
-    const planName = active && profile?.plan === 'pro_plus' ? 'Pro+' : active ? 'Pro' : 'Free';
+    const planName = active && profile?.plan === 'pro_plus' ? 'Prime' : active ? 'Plus' : 'Free';
     return { expiry, daysLeft, expired, active, planName };
   }, [profile]);
 
@@ -132,7 +132,7 @@ export default function Billing() {
 
   const payFromWallet = async () => {
     if (!canRenewFromWallet) return;
-    if (!window.confirm('Renew Pro for $20.00 from your wallet? This will debit your wallet immediately.')) return;
+    if (!window.confirm('Renew Plus for $20.00 from your wallet? This will debit your wallet immediately.')) return;
 
     setWalletLoading(true);
     setWalletError('');
@@ -148,7 +148,7 @@ export default function Billing() {
   };
 
   const cancelPlan = async () => {
-    if (!window.confirm('Cancel Pro at the end of the current paid period? You will keep Pro until the active expiry date.')) return;
+    if (!window.confirm('Cancel Plus at the end of the current paid period? You will keep Plus until the active expiry date.')) return;
     setPlanLoading(true);
     setPlanError('');
     try {
@@ -208,14 +208,14 @@ export default function Billing() {
           <span className="w-12 h-12 rounded-full bg-kx-gradient flex items-center justify-center shrink-0"><Wallet size={20} /></span>
           <div className="min-w-0">
             <p className="text-[12px] font-mono uppercase tracking-wider text-kxmist">Wallet balance</p>
-            <p className="text-[12.5px] text-kxmist mb-1">Wallet balance. For compute and storage. You can also use it to renew Pro.</p>
+            <p className="text-[12.5px] text-kxmist mb-1">Wallet balance. For compute and storage. You can also use it to renew Plus.</p>
             {profile ? <p className="font-display text-2xl font-semibold truncate">${walletBalance.toFixed(2)}</p> : <Skeleton className="h-7 w-28 mt-1" />}
           </div>
         </div>
         {profile && <div className="mt-4"><Badge tone={planInfo.active ? 'live' : 'default'}>{planInfo.planName} plan</Badge></div>}
       </Card>
 
-      {/* Pro plan */}
+      {/* Plus plan */}
       {profile && (
         <Card className="p-5 sm:p-6 rounded-[20px] mb-5">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
@@ -231,18 +231,18 @@ export default function Billing() {
                   )}
                 </>
               )}
-              {planInfo.expired && <p className="text-[13px] text-red-400">Expired. Renew to get Pro back.</p>}
-              {!planInfo.active && !planInfo.expired && <p className="text-[13px] text-kxmist">Upgrade to Pro for $20/month.</p>}
+              {planInfo.expired && <p className="text-[13px] text-red-400">Expired. Renew to get Plus back.</p>}
+              {!planInfo.active && !planInfo.expired && <p className="text-[13px] text-kxmist">Upgrade to Plus for $20/month.</p>}
               {profile.plan_cancel_at_period_end && planInfo.active && (
                 <p className="text-[12px] text-amber-300 mt-1">Cancellation scheduled for the active expiry date.</p>
               )}
             </div>
             <span className="px-4 py-2 rounded-lg text-[13.5px] border border-kxblue bg-kxblue/10 text-kxblue font-medium shrink-0">
-              $20/mo — Pro
+              $20/mo — Plus
             </span>
           </div>
 
-          <p className="text-[12px] text-kxmist mt-4 leading-relaxed">Project servers on Pro run on 1 vCPU with 2 GB of memory each. Your server hours and usage are on the Usage page.</p>
+          <p className="text-[12px] text-kxmist mt-4 leading-relaxed">Project servers on Plus run on 1 vCPU with 2 GB of memory each. Your server hours and usage are on the Usage page.</p>
 
           <div className="flex flex-col sm:flex-row gap-2 mt-5">
             <Button variant="glow" className="min-h-[44px]" onClick={payWithPaystack} loading={proLoading}>
@@ -255,7 +255,7 @@ export default function Billing() {
               loading={walletLoading}
               disabled={!canRenewFromWallet}
             >
-              {canRenewFromWallet ? 'Pay $20 from wallet' : 'Add funds to renew Pro'}
+              {canRenewFromWallet ? 'Pay $20 from wallet' : 'Add funds to renew Plus'}
             </Button>
           </div>
 

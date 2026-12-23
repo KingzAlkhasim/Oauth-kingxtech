@@ -46,7 +46,7 @@ export async function getServerSettings(projectId: string): Promise<{ enabled: b
 export async function saveServerSettings(userId: string, projectId: string, input: any): Promise<{ enabled: boolean }> {
   await assertProjectRole(userId, projectId, 'owner');
   const enabled = input?.enabled === true;
-  if (enabled && !planAllowsServer(await getUserTier(userId))) throw new ProjectServerError('Project servers are part of the Pro plan. Upgrade in Billing to turn this on.', 402);
+  if (enabled && !planAllowsServer(await getUserTier(userId))) throw new ProjectServerError('Project servers are part of the Plus plan. Upgrade in Billing to turn this on.', 402);
   const { data, error } = await supabaseAdmin.rpc('ps_set_enabled', { p_project: projectId, p_owner: userId, p_tier: await getUserTier(userId), p_enabled: enabled });
   if (error) throw new Error(`Server settings save failed: ${error.message}`);
   if (!(data as { ok?: boolean })?.ok) { const r = denialResponse(String((data as { reason?: string })?.reason ?? 'disabled')); throw new ProjectServerError(r.message, r.status, '', r.code ?? ''); }

@@ -50,7 +50,7 @@ export default function SiteServerCard({ projectId }) {
     <Card className="p-4 rounded-xl">
       <div className="flex items-center gap-2 mb-1">
         <Server size={15} className="text-kxpink" />
-        <h3 className="text-[14px] font-semibold">Server for your site <span className="ml-1 text-[10px] font-mono uppercase text-kxmist border border-kxfg/15 rounded px-1.5 py-0.5">Pro</span></h3>
+        <h3 className="text-[14px] font-semibold">Server for your site <span className="ml-1 text-[10px] font-mono uppercase text-kxmist border border-kxfg/15 rounded px-1.5 py-0.5">Plus</span></h3>
       </div>
       <p className="text-[11.5px] text-kxmist leading-relaxed">
         Run your own Node server (an API) for things the browser can't do, like private keys, payments and custom logic. It goes to sleep when nobody is using it and wakes up in a few seconds on the next request.
@@ -62,7 +62,7 @@ export default function SiteServerCard({ projectId }) {
       {info && (
         <div className="mt-3 flex flex-col gap-3">
           {!info.planAllowed && (
-            <p className="text-[12px] text-amber-300">Project servers are part of the Pro plan. <Link to="/billing" className="underline">Upgrade in Billing</Link> to turn this on.</p>
+            <p className="text-[12px] text-amber-300">Project servers are part of the Plus plan. <Link to="/billing" className="underline">Upgrade in Billing</Link> to turn this on.</p>
           )}
           <label className="flex items-center gap-2 min-h-11 text-[13px]">
             <input type="checkbox" checked={info.settings.enabled} disabled={busy || (!info.planAllowed && !info.settings.enabled)} onChange={(e) => toggle(e.target.checked)} />

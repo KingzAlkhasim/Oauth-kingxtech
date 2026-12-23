@@ -27,7 +27,7 @@ Typical flow: list_projects -> list_files -> read_file -> edit_file (small chang
 - get_site_settings shows whether it is on, the theme colors and whether a custom icon is set.
 - update_site_settings turns it on or off (owner only).
 - Theme color comes from <meta name="theme-color" content="#RRGGBB"> in index.html; background color from <meta name="pwa-background-color" content="#RRGGBB">. Edit those with edit_file.
-- Icon: with no custom icon, KingxTech makes one from the first letter of the project name. set_app_icon lets you design a custom icon by sending SVG code; KingxTech renders it to a square PNG. Custom icons are a Pro feature and owner only. Design tips: viewBox="0 0 512 512", a solid background rect filling the square, a simple bold shape or letters, keep important content in the middle 80%. No <image>, no external links, no scripts.
+- Icon: with no custom icon, KingxTech makes one from the first letter of the project name. set_app_icon lets you design a custom icon by sending SVG code; KingxTech renders it to a square PNG. Custom icons are a Plus feature and owner only. Design tips: viewBox="0 0 512 512", a solid background rect filling the square, a simple bold shape or letters, keep important content in the middle 80%. No <image>, no external links, no scripts.
 - The site must be published for people to install it.`,
 
   data: `Data for your site: a built-in database for static sites, no server needed. A "collection" is a named list of records (like "contacts" or "orders"). Names: lowercase letters, digits, - or _, starting with a letter, up to 40 characters.
@@ -38,10 +38,10 @@ Typical flow: list_projects -> list_files -> read_file -> edit_file (small chang
 - When you build a form, use <projectId> from list_projects and tell the owner which rules you recommend.`,
 
   ai_and_servers: `AI for your site: the owner can turn on a chat assistant for visitors at POST /api/public/ai/<projectId>/chat (no key in the page; it uses the owner's AI allowance).
-Project servers (Pro only): a Node server for custom routes, reached at /api/public/server/<projectId>/<route>. You cannot start or stop servers or read environment variables here.
+Project servers (Plus only): a Node server for custom routes, reached at /api/public/server/<projectId>/<route>. You cannot start or stop servers or read environment variables here.
 Environment variables are private (server only) or public; you cannot see or change them. Never hardcode API keys in site files.`,
 
-  plans: `Plans: Free, Pro and Pro+. Storage is 25 MB on Free, 250 MB on Pro, 1 GB on Pro+. Restore points: 3, 5, 10. Custom app icons, project servers and bigger limits need Pro. get_account_usage shows the plan and storage used. If a write fails with "storage full", tell the owner instead of retrying.`,
+  plans: `Plans: Free, Plus and Prime. Storage is 25 MB on Free, 250 MB on Plus, 1 GB on Prime. Restore points: 3, 5, 10. Custom app icons, project servers and bigger limits need Plus. get_account_usage shows the plan and storage used. If a write fails with "storage full", tell the owner instead of retrying.`,
 };
 
 export function getGuide(topic?: string): string {
