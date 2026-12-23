@@ -410,13 +410,14 @@ export default function KXpertDrawer({ embedded = false }) {
     e?.preventDefault?.();
     const typed = typeof override === 'string' ? override : message;
     const targetProjectId = forProjectId || activeProjectId;
-    if (!typed.trim() || isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100))) return;
+    if (!typed.trim() || inputBlocked) return;
     const userText = typed;
     const filesBlock = attachments.length ? '\n\n' + attachments.map((a) => `Attached file: ${a.name}\n\`\`\`\n${a.text}\n\`\`\``).join('\n\n') : '';
     setHasSentFirstMessage(true);
     sessionStorage.setItem('kxpert_tip_seen', '1');
     const explicitTag = userText.match(/^:([A-Za-z]+)-([^/]+)\/\s*/);
-    const tagToUse = explicitTag ? '' : (selectedTag || activeTag || '');
+    // Past the limit, Auto sends no tag so the server picks a free model.
+    const tagToUse = explicitTag ? '' : (selectedTag || (freeStillWorks ? '' : activeTag) || '');
     const modePrefix = mode === 'plan'
       ? 'PLANNING MODE: Analyze the request and inspect only what is available read-only. Do NOT create, edit, delete, or modify any project file. Return a concrete implementation plan with goals, evidence, files to change, ordered steps, risks, and validation. End with "Ready to build when approved."\\n\\n'
       : '';
@@ -447,7 +448,10 @@ export default function KXpertDrawer({ embedded = false }) {
       });
 
       if (response.status === 401) throw new Error('Your session expired — please sign in again.');
-      if (response.status === 429) throw new Error("You're sending messages too fast — give it a minute and try again.");
+      if (response.status === 429) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.code === 'usage_limit' ? 'You have reached your usage limit. Free models still work: pick one in the model list.' : "You're sending messages too fast — give it a minute and try again.");
+      }
       if (response.status === 402) {
         // Keep legacy backend credit-limit wording out of the UI until the later enforcement migration.
         throw new Error('This AI request is unavailable right now. Please try again later or check your plan.');
@@ -513,7 +517,8 @@ export default function KXpertDrawer({ embedded = false }) {
           proposalState: finalPayload.projectProposal ? 'pending' : null,
         },
       ]);
-      if (finalPayload.model?.tag) {
+      // A free stand-in used past the limit is not remembered as this chat's model.
+      if (finalPayload.model?.tag && !(freeStillWorks && !selectedTag)) {
         setActiveTag(finalPayload.model.tag);
         sessionStorage.setItem(`kxpert_active_tag_${sessionId}`, finalPayload.model.tag);
       }
@@ -651,7 +656,10 @@ export default function KXpertDrawer({ embedded = false }) {
   };
 
   const heroMode = embedded && !isHistoryLoading && history.length === 0 && !isLoading;
-  const inputBlocked = isLoading || ((usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100));
+  const atLimit = (usage?.tier === 'free' || usage?.enforced) && (usage?.sessionPercent >= 100 || usage?.weekPercent >= 100);
+  // Paid plans can carry on with a free model: the one they picked, or Auto.
+  const freeStillWorks = atLimit && usage?.tier !== 'free' && (!selectedTag || models.find((m) => m.tag === selectedTag)?.minTier === 'free');
+  const inputBlocked = isLoading || (atLimit && !freeStillWorks);
   const composerEl = (
     <form onSubmit={send} className={heroMode
       ? 'kxpert-hero-composer'
@@ -768,7 +776,7 @@ export default function KXpertDrawer({ embedded = false }) {
             </div>
 
             {usageAtLimit && (
-              <p className="kxpert-limit-notice shrink-0" role="status">Usage limit reached · resets {resetLabel(usageResetAt)}</p>
+              <p className="kxpert-limit-notice shrink-0" role="status">Usage limit reached · {resetLabel(usageResetAt)}{usage?.tier !== 'free' && ' · free models still work'}</p>
             )}
             {upgradePrompt && (
               <div className="mx-3 mt-1 rounded-lg border border-amber-400/20 bg-amber-400/5 p-2.5 text-[12px] text-amber-200 flex items-center justify-between gap-2 shrink-0">
