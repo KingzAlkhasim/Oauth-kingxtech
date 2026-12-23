@@ -2039,6 +2039,8 @@ app.use(async (req, res, next) => {
 // are never interpreted as site slugs.
 app.get(/^\/([^/]+)\/?(.*)$/, async (req, res, next) => {
   if (req.hostname !== 'site.kingxtech.name.ng') return next();
+  // API routes mounted after this one (api/index.ts) must not be read as a site called "api".
+  if (req.params[0] === 'api') return next();
   applyPublishedSiteSecurity(req, res);
   try {
     const slug = req.params[0];
