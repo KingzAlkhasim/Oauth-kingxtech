@@ -32,6 +32,7 @@ export const MODEL_PRICING: Record<string, ModelPrice> = {
   // Official Anthropic Claude API pricing, checked 2026-10-13: https://platform.claude.com/docs/en/about-claude/pricing
   // Cache-write rates use the requested standard 5-minute cache-write prices (1.25x input except where noted by Anthropic).
   fable: { inputUsdPerMTok: 10, outputUsdPerMTok: 50, cachedInputUsdPerMTok: 0.25, cacheWriteUsdPerMTok: 12.5, verified: true },
+  fable52: { inputUsdPerMTok: 8, outputUsdPerMTok: 40, cachedInputUsdPerMTok: 0.2, cacheWriteUsdPerMTok: 10, verified: true },
   opus: { inputUsdPerMTok: 4, outputUsdPerMTok: 20, cachedInputUsdPerMTok: 0.2, cacheWriteUsdPerMTok: 5, verified: true },
   opus5: { inputUsdPerMTok: 5, outputUsdPerMTok: 25, cachedInputUsdPerMTok: 0.5, cacheWriteUsdPerMTok: 6.25, verified: true },
   sonnet: { inputUsdPerMTok: 2, outputUsdPerMTok: 10, cachedInputUsdPerMTok: 0.1, cacheWriteUsdPerMTok: 2.5, verified: true },
