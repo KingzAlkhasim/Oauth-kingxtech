@@ -1297,7 +1297,7 @@ app.get('/api/ai/history', requireAuth, async (req: AuthedRequest, res) => {
     const history = await getHistoryFromDb(userId, sessionId);
     const messages = history.map((turn) => {
       const { text, unfinished } = splitProgressNote(turn.text);
-      return { role: turn.role === 'model' ? 'system' : 'user', text, unfinished };
+      return { role: turn.role === 'model' ? 'system' : 'user', text, unfinished, createdAt: turn.createdAt };
     });
     res.json({ success: true, messages });
   } catch (error) {

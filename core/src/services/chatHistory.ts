@@ -32,7 +32,7 @@ export async function getHistoryFromDb(userId: string, sessionId: string): Promi
   }
 
   const rows = (data as KxpertMessageRow[]).slice().reverse();
-  const turns: AgentTurn[] = rows.map((row) => ({ role: row.role, text: row.content }));
+  const turns: AgentTurn[] = rows.map((row) => ({ role: row.role, text: row.content, createdAt: row.created_at }));
 
   // Character-budget guard: even within the message cap, a handful of very
   // large messages (e.g. the AI pasting a big file back) could still blow

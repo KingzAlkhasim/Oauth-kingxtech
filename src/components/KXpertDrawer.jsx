@@ -186,6 +186,15 @@ function MarkdownMessage({ text }) {
   );
 }
 
+// A run in progress is noted here, so its reply can be picked up after the screen
+// is left, reloaded or loses the connection. The server saves the reply when it ends.
+const RUN_KEY = (sessionId) => `kxpert_run_${sessionId}`;
+const RUN_WAIT_MS = 6 * 60 * 1000; // the server stops a run well before this
+const readRun = (sessionId) => { try { return JSON.parse(sessionStorage.getItem(RUN_KEY(sessionId))); } catch { return null; } };
+const writeRun = (sessionId, run) => { try { if (run) sessionStorage.setItem(RUN_KEY(sessionId), JSON.stringify(run)); else sessionStorage.removeItem(RUN_KEY(sessionId)); } catch { /* storage blocked */ } };
+const hasReply = (messages, run) => messages.some((m, i) => m.role === 'user' && m.text && run.prompt.endsWith(m.text.trim())
+  && new Date(m.createdAt).getTime() >= run.at - 60000 && messages[i + 1]?.role === 'system');
+
 function resetLabel(value){if(!value)return 'reset time unavailable';const ms=new Date(value).getTime()-Date.now();if(ms<=0)return 'resetting soon';if(ms<86400000){const mins=Math.floor(ms/60000);return `resets in ${Math.floor(mins/60)}h ${mins%60}m`;}return `resets ${new Date(value).toLocaleDateString()}`;}
 function UsageBar({label,percent,resetsAt}){const value=Math.max(0,Math.min(100,Number(percent)||0));return <div className="min-w-0"><div className="flex items-center justify-between gap-2 text-[11px] mb-1"><span className="text-kxmist">{label}</span><span className="text-kxfg tabular-nums">{value}%</span></div><div className="h-1.5 w-full rounded-full bg-kxfg/10 overflow-hidden"><div className={`h-full rounded-full ${value>=100?'bg-red-400':value>=80?'bg-amber-400':'bg-kxblue'}`} style={{width:`${value}%`}}/></div><p className="text-[10px] text-kxmist/80 mt-1">{resetLabel(resetsAt)}</p></div>}
 
@@ -273,6 +282,8 @@ export default function KXpertDrawer({ embedded = false }) {
   const sendRef = useRef(null);
   const sendBlockedRef = useRef(false);
   const historyDoneRef = useRef(false);
+  const mountedRef = useRef(true);
+  useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
 
   const viewLabel = VIEW_LABELS[location.pathname] || 'KingxTech';
   const tip = VIEW_TIPS[location.pathname];
@@ -362,7 +373,15 @@ export default function KXpertDrawer({ embedded = false }) {
           { headers }
         );
         const data = await response.json();
-        if (data.success) setHistory(data.messages);
+        if (data.success) {
+          setHistory(data.messages);
+          const run = readRun(sessionId);
+          if (run && hasReply(data.messages, run)) writeRun(sessionId, null);
+          else if (run && Date.now() - run.at < RUN_WAIT_MS) {
+            setHistory([...data.messages, { role: 'user', text: run.shown }]);
+            recoverRun(run);
+          }
+        }
       } catch {
         // Silently ignore — history hydration failing shouldn't block chat.
       } finally {
@@ -406,6 +425,31 @@ export default function KXpertDrawer({ embedded = false }) {
     if (stepsSheet === 'live') liveEndRef.current?.scrollIntoView({ block: 'nearest' });
   }, [stepsSheet, liveSteps.length]);
 
+  // Wait for a reply that this screen is no longer receiving directly.
+  const recoverRun = async (run) => {
+    setIsLoading(true);
+    setLiveSteps([{ tool: 'status', status: 'ok', summary: 'Kai is still working. Waiting for the reply…' }]);
+    let found = null;
+    while (mountedRef.current) {
+      try {
+        const headers = await getAuthHeaders();
+        const response = await fetch(`${API_BASE}/api/ai/history?sessionId=${encodeURIComponent(sessionId)}`, { headers });
+        const data = await response.json();
+        if (data.success && hasReply(data.messages, run)) { found = data.messages; break; }
+      } catch { /* offline for now; try again */ }
+      if (Date.now() - run.at > RUN_WAIT_MS) break;
+      await new Promise((resolve) => window.setTimeout(resolve, 5000));
+    }
+    if (!mountedRef.current) return;
+    writeRun(sessionId, null);
+    if (found) setHistory(found);
+    else setHistory((h) => [...h, { role: 'system', text: 'The connection was lost and no reply arrived. Check your files, then press Continue.', type: 'text', unfinished: true }]);
+    if (run.projectId) window.dispatchEvent(new CustomEvent('kxpert:files-changed', { detail: { projectId: run.projectId } }));
+    refreshUsage();
+    setIsLoading(false);
+    setLiveSteps([]);
+  };
+
   const send = async (e, override, forProjectId) => {
     e?.preventDefault?.();
     const typed = typeof override === 'string' ? override : message;
@@ -433,10 +477,14 @@ export default function KXpertDrawer({ embedded = false }) {
     // current project context and Planning intentionally omits it.
 
     let streamStarted = false;
+    let serverError = false;
+    let recovering = false;
+    const run = { at: Date.now(), prompt: `${modePrefix}${userText}${filesBlock}`.trim(), shown: userText, projectId: targetProjectId };
     try {
       const headers = await getAuthHeaders();
       if (!headers) throw new Error('You must be signed in to use Kai.');
 
+      writeRun(sessionId, run);
       const response = await fetch(`${API_BASE}/api/ai/generate`, {
         method: 'POST',
         headers,
@@ -493,6 +541,7 @@ export default function KXpertDrawer({ embedded = false }) {
           } else if (payload.type === 'done') {
             finalPayload = payload;
           } else if (payload.type === 'error') {
+            serverError = true;
             throw new Error(payload.error || 'Generation failed');
           }
         }
@@ -528,12 +577,22 @@ export default function KXpertDrawer({ embedded = false }) {
         );
       }
     } catch (err) {
+      // The reply stream broke, but the server keeps working: wait for the saved reply.
+      if (streamStarted && !serverError && mountedRef.current) {
+        recovering = true;
+        recoverRun(run);
+        return;
+      }
       setHistory((h) => [...h, { role: 'system', text: friendlyError(err, 'Kai could not finish that request.'), type: 'text', unfinished: streamStarted }]);
     } finally {
-      refreshUsage();
-      setIsLoading(false);
-      setStepsSheet((open) => (open === 'live' ? null : open));
-      setLiveSteps([]);
+      // A screen that was left keeps the note, so the next one can pick the reply up.
+      if (!recovering) {
+        if (mountedRef.current) writeRun(sessionId, null);
+        refreshUsage();
+        setIsLoading(false);
+        setStepsSheet((open) => (open === 'live' ? null : open));
+        setLiveSteps([]);
+      }
     }
   };
 
