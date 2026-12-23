@@ -5,7 +5,7 @@ import { MODEL_PRICING } from '../src/config/modelPricing';
 import { createOpenAIResponsesAgent } from '../src/services/providers/openaiResponses';
 
 test('new models are listed with a verified price', () => {
-  for (const code of ['sonnet56', 'opus56', 'gpt63', 'helium', 'hydrogen', 'neon', 'carbon']) {
+  for (const code of ['sonnet56', 'opus56', 'gpt63', 'helium', 'hydrogen', 'neon', 'carbon', 'fable52']) {
     assert.ok(REGISTRY.find((m) => m.code === code), code);
     assert.equal(MODEL_PRICING[code]?.verified, true, code);
   }

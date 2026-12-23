@@ -51,6 +51,7 @@ export const REGISTRY: ModelOption[] = [
   { code: 'opus', provider: 'anthropic', modelId: 'claude-opus-5-5', tier: 'premium', creditCost: 25, minTier: 'pro', requiresPaidPlan: true, label: 'Claude Opus 5.5' },
   { code: 'haiku', provider: 'anthropic', modelId: 'claude-haiku-4-5-20251001', tier: 'premium', creditCost: 3, minTier: 'pro', requiresPaidPlan: true, label: 'Claude Haiku 4.5' },
   { code: 'fable', provider: 'anthropic', modelId: 'claude-fable-5-1', tier: 'premium', creditCost: 40, minTier: 'pro_plus', requiresPaidPlan: true, label: 'Claude Fable 5.1' },
+  { code: 'fable52', provider: 'anthropic', modelId: 'claude-fable-5-2', tier: 'premium', creditCost: 40, minTier: 'pro_plus', requiresPaidPlan: true, label: 'Claude Fable 5.2' },
   { code: 'sonnet5', provider: 'anthropic', modelId: 'claude-sonnet-5', tier: 'premium', creditCost: 17, minTier: 'pro', requiresPaidPlan: true, label: 'Claude Sonnet 5' },
   { code: 'opus5', provider: 'anthropic', modelId: 'claude-opus-5', tier: 'premium', creditCost: 22, minTier: 'pro', requiresPaidPlan: true, label: 'Claude Opus 5' },
   { code: 'gpt63', provider: 'openai', modelId: 'gpt-6.3-astra', tier: 'premium', creditCost: 50, minTier: 'pro_plus', requiresPaidPlan: true, label: 'GPT-6.3 Astra' },

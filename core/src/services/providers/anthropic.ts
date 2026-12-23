@@ -32,8 +32,8 @@ export async function runAnthropicAgent(opts: AgentOpts): Promise<AgentResult> {
       response = await runProviderCall(
         () => anthropic.messages.create({
           model: modelId,
-          // 5.6 models always think, and the thinking counts inside max_tokens.
-          max_tokens: /-5-6$/.test(modelId) ? 16000 : 4096,
+          // 5.6 and Fable models always think, and the thinking counts inside max_tokens.
+          max_tokens: /-5-6$|^claude-fable-/.test(modelId) ? 16000 : 4096,
           system: buildSystemInstruction(ctx.readOnly),
           messages,
           ...(anthropicTools.length ? { tools: anthropicTools } : {}),
