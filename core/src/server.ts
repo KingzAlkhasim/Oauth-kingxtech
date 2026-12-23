@@ -9,7 +9,7 @@ import { env } from './config/env';
 import { supabaseAdmin } from './lib/supabaseAdmin';
 import { generateContent } from './services/aiRouter';
 import type { AgentTurn } from './services/agentTools';
-import { projectProposalFrom, buildAgentTimeoutSummary } from './services/agentTools';
+import { projectProposalFrom, buildAgentTimeoutSummary, AGENT_MAX_TOOL_STEPS, AGENT_MAX_TOOL_STEPS_PAID } from './services/agentTools';
 import type { ToolStep } from './services/agentTools';
 import { RUN_HARD_LIMIT_MS, isUnfinishedReply, withProgressNote, splitProgressNote, raceTimeLimit } from './services/agentProgress';
 import { getHistoryFromDb, saveMessageToDb, deleteSessionHistory } from './services/chatHistory';
@@ -771,6 +771,8 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
     }
   }
 
+  // One message may use what is left of the plan window, and never less than the plan's per-run amount.
+  let runCapUsd = usageTier === 'free' ? 0 : PLAN_LIMITS[usageTier].maxRunCostUsd;
   if (env.AI_USAGE_MODE === 'enforce' && usageTier !== 'free') {
     try {
       const limits=PLAN_LIMITS[usageTier],state=await getAiUsageState(userId),now=Date.now();
@@ -781,6 +783,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
       const weekReset=new Date(we?now+limits.weekDays*86400000:ws+limits.weekDays*86400000).toISOString();
       if(usageBudgetReached(sessionSpent,limits.sessionBudgetUsd)){res.status(429).json(usageLimitResponse('session',clampPercent(sessionSpent,limits.sessionBudgetUsd),sessionReset));return}
       if(usageBudgetReached(weekSpent,limits.weekBudgetUsd)){res.status(429).json(usageLimitResponse('week',clampPercent(weekSpent,limits.weekBudgetUsd),weekReset));return}
+      runCapUsd=Math.max(limits.maxRunCostUsd,Math.min(limits.sessionBudgetUsd-sessionSpent,limits.weekBudgetUsd-weekSpent));
     }catch(error){await reportError(res,500,'Failed to check usage limit',error,'AI usage pre-check error:');return}
   }
 
@@ -860,7 +863,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
     usageSeen=true; usageTotals.inputTokens+=usage.inputTokens; usageTotals.outputTokens+=usage.outputTokens; usageTotals.cachedInputTokens+=usage.cachedInputTokens; usageTotals.cacheCreationInputTokens+=usage.cacheCreationInputTokens??0;
     if(run.stopped)return false;
     if(!shouldEnforcePaidUsage(env.AI_USAGE_MODE,usageTier)||usageTier==='free')return;
-    return computeCostUsd(model.code,usageTotals)<=PLAN_LIMITS[usageTier].maxRunCostUsd;
+    return computeCostUsd(model.code,usageTotals)<=runCapUsd;
   };
   try {
     sendEvent({ type: 'status', label: 'Loading conversation context…' });
@@ -891,7 +894,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
             model.provider,
             model.modelId,
             history,
-            { userId, projectId: activeProjectId, turnId, readOnly: isPlanningMode, run },
+            { userId, projectId: activeProjectId, turnId, readOnly: isPlanningMode, run, maxToolSteps: usageTier === 'free' ? AGENT_MAX_TOOL_STEPS : AGENT_MAX_TOOL_STEPS_PAID },
             (step) => { if (run.stopped) return; doneSteps.push(step); sendEvent({ type: 'step', step }); },
             onProviderUsage
           ),

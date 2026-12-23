@@ -35,6 +35,8 @@ export interface ToolDef {
 }
 
 export interface ProjectContext {
+  /** Tool steps allowed in this run. Defaults to AGENT_MAX_TOOL_STEPS. */
+  maxToolSteps?: number;
   userId: string;
   projectId?: string;
   /** Groups every file mutation made in one agent turn, so it can be reviewed/reverted as a unit. */
@@ -89,6 +91,8 @@ const FILE_TOOLS = [
 const MUTATING_TOOLS = ['writeProjectFile', 'createProjectFolder', 'deleteProjectFile'];
 
 export const AGENT_MAX_TOOL_STEPS = 15;
+/** Paid plans can do more in one message; time and cost limits still apply. */
+export const AGENT_MAX_TOOL_STEPS_PAID = 40;
 export const AGENT_MAX_DURATION_MS = 240_000;
 const TOOL_RESULT_MAX_CHARS = 60_000;
 const TOOL_RESULT_TRUNCATION_MARKER = '[TRUNCATED: file continues, do not overwrite the whole file]';

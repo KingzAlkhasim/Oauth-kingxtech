@@ -208,8 +208,20 @@ export default function KXpertDrawer({ embedded = false }) {
   useEffect(() => {
     if (embedded) return undefined;
     const openFromOutside = () => setOpen(true);
+    // Same, with a message to send. If Kai is busy or at the limit, it waits in the box.
+    const askFromOutside = (event) => {
+      const text = String(event.detail?.text || '').trim();
+      if (!text) return;
+      setOpen(true);
+      if (sendBlockedRef.current) setMessage(text);
+      else sendRef.current?.(null, text);
+    };
     window.addEventListener('kx:open-kxpert', openFromOutside);
-    return () => window.removeEventListener('kx:open-kxpert', openFromOutside);
+    window.addEventListener('kx:ask-kxpert', askFromOutside);
+    return () => {
+      window.removeEventListener('kx:open-kxpert', openFromOutside);
+      window.removeEventListener('kx:ask-kxpert', askFromOutside);
+    };
   }, []);
   useEffect(() => {
     if (!open || !docked) return undefined;
@@ -259,6 +271,7 @@ export default function KXpertDrawer({ embedded = false }) {
   // the DB only stores plain text, not turn/changes metadata).
   const hydratedSessionRef = useRef(null);
   const sendRef = useRef(null);
+  const sendBlockedRef = useRef(false);
   const historyDoneRef = useRef(false);
 
   const viewLabel = VIEW_LABELS[location.pathname] || 'KingxTech';
@@ -704,6 +717,7 @@ export default function KXpertDrawer({ embedded = false }) {
     </div>
   );
 
+  sendBlockedRef.current = inputBlocked;
   return (
     <>
       {!embedded && <button

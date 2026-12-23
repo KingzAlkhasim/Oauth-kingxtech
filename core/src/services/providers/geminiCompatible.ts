@@ -56,6 +56,7 @@ export function createGeminiCompatibleAgent(genAI: GoogleGenerativeAI, options: 
 
     const steps: ToolStep[] = [];
     const deadlineAt = Date.now() + AGENT_MAX_DURATION_MS;
+    const maxSteps = opts.ctx.maxToolSteps ?? AGENT_MAX_TOOL_STEPS;
 
     const generate = () => model.generateContent({ contents });
     let result: Awaited<ReturnType<typeof model.generateContent>>;
@@ -71,7 +72,7 @@ export function createGeminiCompatibleAgent(genAI: GoogleGenerativeAI, options: 
     let call = result.response.functionCalls()?.[0];
     let iterations = 0;
 
-    while (call && iterations < AGENT_MAX_TOOL_STEPS) {
+    while (call && iterations < maxSteps) {
       if (Date.now() >= deadlineAt) return { text: buildAgentTimeoutSummary(steps), steps, ...usageTotals() };
 
       const modelContent = result.response.candidates?.[0]?.content;
@@ -101,7 +102,7 @@ export function createGeminiCompatibleAgent(genAI: GoogleGenerativeAI, options: 
       }
 
       iterations += 1;
-      if (iterations === AGENT_MAX_TOOL_STEPS - 2) {
+      if (iterations === maxSteps - 2) {
         userParts.push({
           text: 'You have only 2 tool steps remaining. Stop using tools after the next necessary step and provide a concise summary of the work completed.',
         });
