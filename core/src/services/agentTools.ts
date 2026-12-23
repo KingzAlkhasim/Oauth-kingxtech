@@ -52,6 +52,7 @@ export interface ProjectContext {
 export interface AgentTurn {
   role: 'user' | 'model';
   text: string;
+  createdAt?: string;
 }
 
 export interface ToolStep {
