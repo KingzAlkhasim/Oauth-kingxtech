@@ -9,7 +9,7 @@ export const CONNECTOR_CAN = [
   'See your project list and each project’s publish and server status',
   'Read the text files in your projects (secrets files like .env are hidden)',
   'Create, edit or replace text files in projects you can edit',
-  'Turn Install as App on or off and set a generated app icon (projects you own; the icon needs Pro)',
+  'Turn Install as App on or off and set a generated app icon (projects you own; the icon needs Plus)',
   'See your site data collections and records, and choose who can add or read them (projects you own)',
   'See your plan and how much storage you have used',
 ];

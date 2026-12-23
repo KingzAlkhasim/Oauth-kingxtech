@@ -80,7 +80,7 @@ export function realDeps(): McpDeps {
     setInstallable: (userId, projectId, enabled) => setProjectPwaEnabled(userId, projectId, enabled),
     async setAppIcon(userId, projectId, svg) {
       await assertProjectRole(userId, projectId, 'owner');
-      if (await getUserPlan(userId) !== 'paid') throw new McpToolError('Custom app icons need the Pro plan. Without one, KingxTech makes an icon from the first letter of the project name.');
+      if (await getUserPlan(userId) !== 'paid') throw new McpToolError('Custom app icons need the Plus plan. Without one, KingxTech makes an icon from the first letter of the project name.');
       const png = await renderIconPng(svg);
       return uploadProjectPwaIcon(userId, projectId, png);
     },

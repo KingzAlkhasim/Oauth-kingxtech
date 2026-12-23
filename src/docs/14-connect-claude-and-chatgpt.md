@@ -12,7 +12,7 @@ KingxTech has a connector for AI apps that support MCP, such as Claude and ChatG
 - See your project list and whether each project is published or has a server running.
 - Read the text files in your projects. Secrets files such as `.env` are hidden.
 - Create, edit or replace text files in projects you can edit. This uses your plan's storage as usual.
-- Turn **Install as App** on or off, and set an app icon the AI designs for you, in projects you own. Custom icons need Pro.
+- Turn **Install as App** on or off, and set an app icon the AI designs for you, in projects you own. Custom icons need Plus.
 - See your **Data for your site** collections and records, and choose whether visitors can add or read them, in projects you own.
 - Read a short guide that teaches the AI how KingxTech works (projects, publishing, plans), so it knows what to do before it edits.
 - See your plan and how much storage you have used.

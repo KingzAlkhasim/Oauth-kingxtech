@@ -1,5 +1,5 @@
 # Save data and run a server
-> Give your published site a backend: save form entries with no code on the server, or run your own Node server on the Pro plan.
+> Give your published site a backend: save form entries with no code on the server, or run your own Node server on the Plus plan.
 
 {{video: PASTE_YOUTUBE_LINK_HERE}}
 
@@ -8,7 +8,7 @@
 A KingxTech site is a set of static files, so the browser alone cannot keep a secret or remember what visitors send. There are two safe ways to add a backend.
 
 - **Data for your site** is the simple one. Your page saves and lists records (contact form messages, guestbook entries, scores). No server code. Free for everyone.
-- **Server for your site** runs your own Node server (for example Express) for custom logic, private keys and payments. Pro plan only.
+- **Server for your site** runs your own Node server (for example Express) for custom logic, private keys and payments. Plus plan only.
 
 ## Data for your site
 
@@ -21,7 +21,7 @@ A KingxTech site is a set of static files, so the browser alone cannot keep a se
 
 Visitors can never edit or delete records. You can see and delete them in the same card. Each record is a flat set of text, numbers and true/false values, up to 16 KB, and a project holds up to 5000 records. To catch spam bots, add a hidden form field called `_hp` that real people leave empty.
 
-## Server for your site (Pro)
+## Server for your site (Plus)
 
 1. Put a Node server in your project with a `start` script in `package.json`. It must listen on `process.env.PORT` on host `0.0.0.0`.
 2. Open **Site Settings → Server for your site** and turn it on.

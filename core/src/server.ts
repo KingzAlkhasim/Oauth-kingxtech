@@ -300,7 +300,7 @@ app.post('/api/v1/chat/completions', requireAuth, rateLimit, async (req: AuthedR
 
   const selectedTier = await getUserTier(userId);
   if (selected.minTier === 'pro_plus' && selectedTier !== 'free' && !modelTierAllowed(selectedTier, selected.minTier)) {
-    res.status(403).json({ error: { code: 'model_requires_pro_plus', message: `${selected.label} requires Pro+. Upgrade your plan to use this model.` } }); return;
+    res.status(403).json({ error: { code: 'model_requires_pro_plus', message: `${selected.label} requires Prime. Upgrade your plan to use this model.` } }); return;
   }
   if (selected.requiresPaidPlan && selectedTier === 'free') {
     res.status(402).json({ error: { message: `${selected.label} requires a paid KingxTech plan.`, type: 'billing_error' } }); return;
@@ -605,7 +605,7 @@ app.put('/api/projects/:projectId/server', requireAuth, async (req: AuthedReques
 app.post('/api/projects/:projectId/server/start', requireAuth, rateLimit, async (req: AuthedRequest, res) => {
   try {
     await assertProjectRole(req.user!.id, req.params.projectId, 'owner');
-    if (!planAllowsServer(await getUserTier(req.user!.id))) throw new ProjectServerError('Project servers are part of the Pro plan.', 402);
+    if (!planAllowsServer(await getUserTier(req.user!.id))) throw new ProjectServerError('Project servers are part of the Plus plan.', 402);
     await ensureServerRunning(req.user!.id, req.params.projectId);
     res.json({ success: true });
   } catch (e) { await serverErr(res, e); }
@@ -746,7 +746,7 @@ app.post('/api/ai/generate', requireAuth, rateLimit, async (req: AuthedRequest, 
     }
   }
   if (model.minTier === 'pro_plus' && usageTier !== 'free' && !modelTierAllowed(usageTier, model.minTier)) {
-    res.status(403).json({ success: false, code: 'model_requires_pro_plus', error: `${model.label} requires Pro+. Upgrade your plan to use this model.` }); return;
+    res.status(403).json({ success: false, code: 'model_requires_pro_plus', error: `${model.label} requires Prime. Upgrade your plan to use this model.` }); return;
   }
   if (model.requiresPaidPlan && usageTier === 'free') {
     res.status(402).json({ success: false, error: `${model.label} needs a paid plan. Try the free tier instead — no tag needed, or use :Q-qwen/ or :Q-llama/.` }); return;
@@ -1195,7 +1195,7 @@ app.post('/api/projects/:projectId/pwa/icon', requireAuth, express.raw({ type: '
   try {
     const plan = await getUserPlan(req.user!.id);
     if (plan !== 'paid') {
-      throw new PwaIconError(403, 'Custom PWA icons require the Pro plan.');
+      throw new PwaIconError(403, 'Custom PWA icons require the Plus plan.');
     }
     if (req.headers['content-type']?.split(';')[0].toLowerCase() !== 'image/png') {
       throw new PwaIconError(415, 'Icon must be uploaded as a PNG image. SVG and all other file types are not supported.');
@@ -1329,7 +1329,7 @@ app.post('/api/projects/:projectId/security-check', requireAuth, async (req: Aut
     await assertProjectOwnership(req.user!.id, req.params.projectId);
     secureTier = await getUserTier(req.user!.id);
     if (secureTier === 'free') {
-      res.status(402).json({ success: false, error: 'SecureCheck requires the Pro plan.', requiresPro: true });
+      res.status(402).json({ success: false, error: 'SecureCheck requires the Plus plan.', requiresPro: true });
       return;
     }
     if (shouldEnforcePaidUsage(env.AI_USAGE_MODE,secureTier)) {

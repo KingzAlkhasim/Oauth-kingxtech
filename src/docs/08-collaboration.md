@@ -16,7 +16,7 @@ The owner keeps full control, including billing, environment variables, domains 
 
 ## Limits
 
-Free accounts can invite up to 2 people per project, and Pro and Pro+ up to 10. Files that collaborators add count toward the owner's [storage limit](/docs/plans-and-limits).
+Free accounts can invite up to 2 people per project, and Plus and Prime up to 10. Files that collaborators add count toward the owner's [storage limit](/docs/plans-and-limits).
 
 ## Transfer a project
 

@@ -74,7 +74,7 @@ export function createProjectServerRouter(d: RouteDeps = realDeps): Router {
   router.get('/api/project-servers/usage', d.requireAuth, async (req: AuthedRequest, res: Response) => {
     try {
       const tier = await d.getUserTier(req.user!.id);
-      if (!planAllowsServer(tier)) { fail(res, 402, 'Project servers are part of the Pro plan.'); return; }
+      if (!planAllowsServer(tier)) { fail(res, 402, 'Project servers are part of the Plus plan.'); return; }
       if (req.query.month !== undefined) {
         const month = parseMonth(req.query.month);
         if (!month) { fail(res, 400, 'Use a month like 2026-10.'); return; }
@@ -93,7 +93,7 @@ export function createProjectServerRouter(d: RouteDeps = realDeps): Router {
     try {
       const ownerId = req.user!.id;
       const tier = await d.getUserTier(ownerId);
-      if (!planAllowsServer(tier)) { fail(res, 402, 'Project servers are part of the Pro plan.'); return; }
+      if (!planAllowsServer(tier)) { fail(res, 402, 'Project servers are part of the Plus plan.'); return; }
       const { data: enabled } = await d.db.from('project_server_settings').select('project_id').eq('enabled', true).limit(50);
       const ids = (enabled ?? []).map((r: { project_id: string }) => r.project_id);
       let owned: { id: string; name: string }[] = [];
@@ -118,7 +118,7 @@ export function createProjectServerRouter(d: RouteDeps = realDeps): Router {
     try {
       await d.assertProjectRole(req.user!.id, req.params.projectId, 'owner');
       const tier = await d.getUserTier(req.user!.id);
-      if (!planAllowsServer(tier)) { fail(res, 402, 'Project servers are part of the Pro plan.'); return; }
+      if (!planAllowsServer(tier)) { fail(res, 402, 'Project servers are part of the Plus plan.'); return; }
       const quota = await d.quotaRaw(req.user!.id, req.params.projectId, tier);
       const { data: rt } = await d.db.from('project_server_runtime').select('state, last_request_at, started_at, fail_count, last_error, next_attempt_at').eq('project_id', req.params.projectId).maybeSingle();
       res.json({

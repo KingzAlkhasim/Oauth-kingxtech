@@ -82,7 +82,7 @@ function ServerUsageCard({ data }) {
       {data === undefined && <SkeletonLines lines={3} className="mt-3" label="Loading server usage" />}
       {data === null && <p className="text-[13px] text-kxmist">Server usage is not available right now. Try again in a moment.</p>}
       {data && data.notAllowed && (
-        <p className="text-[13px] text-kxmist mt-1">Project servers are part of the Pro plan. <Link to="/billing" className="text-kxblue underline">See plans</Link>.</p>
+        <p className="text-[13px] text-kxmist mt-1">Project servers are part of the Plus plan. <Link to="/billing" className="text-kxblue underline">See plans</Link>.</p>
       )}
       {data && data.overview && (() => {
         const o = data.overview;

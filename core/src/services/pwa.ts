@@ -90,7 +90,7 @@ export async function validatePwaIcon(buffer: Buffer): Promise<{ width: number; 
 
 export async function uploadProjectPwaIcon(userId: string, projectId: string, buffer: Buffer): Promise<{ publicUrl: string }> {
   await assertProjectOwnership(userId, projectId);
-  if (await getUserPlan(userId) !== 'paid') throw new PwaIconError(403, 'Custom PWA icons require the Pro plan.');
+  if (await getUserPlan(userId) !== 'paid') throw new PwaIconError(403, 'Custom PWA icons require the Plus plan.');
   await validatePwaIcon(buffer);
 
   const { data: project, error: projectError } = await supabaseAdmin

@@ -771,7 +771,7 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
         <div className="flex flex-col gap-3 min-w-0">
           <div className="flex items-center gap-2 min-w-0">
             <h3 className="text-[14px] font-semibold min-w-0">Custom PWA icon</h3>
-            <span className="shrink-0 text-[10px] px-2 py-0.5 rounded-full border border-kxpurple/30 bg-kxpurple/10 text-kxpurple">Pro</span>
+            <span className="shrink-0 text-[10px] px-2 py-0.5 rounded-full border border-kxpurple/30 bg-kxpurple/10 text-kxpurple">Plus</span>
           </div>
           <p className="text-[11.5px] text-kxmist leading-relaxed w-full min-w-0">Use a square PNG from 512×512 to 1024×1024, up to 1 MB.</p>
           {isPro ? (
@@ -786,7 +786,7 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-2 min-w-0">
               <div className="flex items-center gap-2 min-w-0 text-[11.5px] text-kxmist">
                 <Lock size={13} className="text-kxpurple shrink-0" />
-                <span className="min-w-0">Custom icon is a Pro feature</span>
+                <span className="min-w-0">Custom icon is a Plus feature</span>
               </div>
               <a href="/billing" className="text-[12px] text-kxpurple hover:text-kxfg underline underline-offset-2">Upgrade in Billing</a>
             </div>
@@ -867,7 +867,7 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
         <SiteDataCard projectId={projectId} />
       </SettingsSection>
       <SettingsGroupLabel>Server</SettingsGroupLabel>
-      <SettingsSection icon={Server} title="Server for your site" summary="Your own Node API (Pro)">
+      <SettingsSection icon={Server} title="Server for your site" summary="Your own Node API (Plus)">
         <SiteServerCard projectId={projectId} />
       </SettingsSection>
 
@@ -877,12 +877,12 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
       </SettingsSection>
 
       <SettingsGroupLabel>Security</SettingsGroupLabel>
-      <SettingsSection icon={Shield} title="SecureCheck" summary="AI security review of your project (Pro)">
+      <SettingsSection icon={Shield} title="SecureCheck" summary="AI security review of your project (Plus)">
       <Card className="p-4 rounded-xl">
         <div className="flex items-center gap-2 mb-1">
           <Shield size={15} className="text-kxblue" />
           <h3 className="text-[14px] font-semibold">SecureCheck</h3>
-          <span className="text-[10px] px-1.5 py-0.5 rounded bg-kxblue/15 text-kxblue font-sans">Pro</span>
+          <span className="text-[10px] px-1.5 py-0.5 rounded bg-kxblue/15 text-kxblue font-sans">Plus</span>
         </div>
         <p className="text-[12.5px] text-kxmist mb-3 leading-relaxed">
           Dual-model security review for secrets, missing auth checks, injection risks, and similar issues.
@@ -891,7 +891,7 @@ function SiteSettingsTab({ projectId, publishedAt, autoDeploy, onAutoDeployToggl
         {isPro === false && (
           <div className="flex items-start gap-2 rounded-lg border border-kxfg/10 bg-kxfg/[0.02] px-3.5 py-3 text-[12.5px] text-kxmist">
             <Lock size={13} className="shrink-0 mt-0.5" />
-            <span>SecureCheck is available on the Pro plan. <a href="/billing" className="text-kxblue hover:underline">Upgrade to run it</a>.</span>
+            <span>SecureCheck is available on the Plus plan. <a href="/billing" className="text-kxblue hover:underline">Upgrade to run it</a>.</span>
           </div>
         )}
 

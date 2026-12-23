@@ -38,7 +38,7 @@ Every time you publish, KingxTech saves a copy of your files. Open **Site Settin
 - **Save now** to make a restore point yourself before a big change.
 - **Delete** a restore point you no longer need.
 
-Free keeps the latest 3 restore points, Pro keeps 5 and Pro+ keeps 10. They do not use your storage limit.
+Free keeps the latest 3 restore points, Plus keeps 5 and Prime keeps 10. They do not use your storage limit.
 
 ## Visits
 

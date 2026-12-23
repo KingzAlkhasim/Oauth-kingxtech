@@ -72,15 +72,15 @@ export default function Store() {
             {profile ? <p className="font-display text-2xl font-semibold">${Math.max(0, Number(profile.credit_balance) || 0).toFixed(2)}</p> : <p className="text-sm text-kxmist">Loading…</p>}
           </div>
         </div>
-        {profile && <div className="mt-4"><Badge tone={profile.is_pro_member ? 'live' : 'default'}>{profile.is_pro_member ? 'Pro member' : 'Free plan'}</Badge></div>}
+        {profile && <div className="mt-4"><Badge tone={profile.is_pro_member ? 'live' : 'default'}>{profile.is_pro_member ? 'Plus member' : 'Free plan'}</Badge></div>}
       </Card>
 
-      {/* Pro upsell */}
+      {/* Plus upsell */}
       {profile && !profile.is_pro_member && (
         <Card className="p-6 rounded-[20px] mb-5">
-          <h2 className="font-display text-[16px] font-medium mb-1">Go Pro — $20/month</h2>
-          <p className="text-[13px] text-kxmist mb-4">Unlock premium models and SecureCheck. Pro activates after Paystack confirms your payment.</p>
-          <Button variant="glow" onClick={goPro} loading={proLoading}>Upgrade to Pro <ExternalLink size={13} /></Button>
+          <h2 className="font-display text-[16px] font-medium mb-1">Go Plus — $20/month</h2>
+          <p className="text-[13px] text-kxmist mb-4">Unlock premium models and SecureCheck. Plus activates after Paystack confirms your payment.</p>
+          <Button variant="glow" onClick={goPro} loading={proLoading}>Upgrade to Plus <ExternalLink size={13} /></Button>
           {proError && <p className="text-[12.5px] text-red-400 mt-3">{proError}</p>}
         </Card>
       )}
