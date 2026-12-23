@@ -23,8 +23,9 @@ export async function runAnthropicAgent(opts: AgentOpts): Promise<AgentResult> {
   const steps: ToolStep[] = [];
   let iterations = 0;
   const deadlineAt = Date.now() + AGENT_MAX_DURATION_MS;
+  const maxSteps = opts.ctx.maxToolSteps ?? AGENT_MAX_TOOL_STEPS;
 
-  while (iterations < AGENT_MAX_TOOL_STEPS) {
+  while (iterations < maxSteps) {
     if (Date.now() >= deadlineAt) return { text: buildAgentTimeoutSummary(steps), steps, ...usageTotals() };
     let response: Anthropic.Message;
     try {
@@ -69,7 +70,7 @@ export async function runAnthropicAgent(opts: AgentOpts): Promise<AgentResult> {
     }
     messages.push({ role: 'user', content: toolResults });
     iterations += 1;
-    if (iterations === AGENT_MAX_TOOL_STEPS - 2) {
+    if (iterations === maxSteps - 2) {
       messages.push({
         role: 'user',
         content: 'You have only 2 tool steps remaining. Stop using tools after the next necessary step and provide a concise summary of the work completed.',

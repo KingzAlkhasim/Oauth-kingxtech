@@ -18,9 +18,10 @@ export function createOpenAIResponsesAgent(client: OpenAI) {
     const steps: ToolStep[] = [];
     let iterations = 0;
     const deadlineAt = Date.now() + AGENT_MAX_DURATION_MS;
+    const maxSteps = opts.ctx.maxToolSteps ?? AGENT_MAX_TOOL_STEPS;
     const timedOut = () => ({ text: buildAgentTimeoutSummary(steps), steps, ...usageTotals() });
 
-    while (iterations < AGENT_MAX_TOOL_STEPS) {
+    while (iterations < maxSteps) {
       if (Date.now() >= deadlineAt) return timedOut();
       let response: any;
       try {
@@ -73,7 +74,7 @@ export function createOpenAIResponsesAgent(client: OpenAI) {
       }
 
       iterations += 1;
-      if (iterations === AGENT_MAX_TOOL_STEPS - 2) {
+      if (iterations === maxSteps - 2) {
         input.push({ role: 'user', content: 'You have only 2 tool steps remaining. Stop using tools after the next necessary step and provide a concise summary of the work completed.' });
       }
     }

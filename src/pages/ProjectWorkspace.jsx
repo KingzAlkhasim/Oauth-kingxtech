@@ -979,6 +979,10 @@ export default function ProjectWorkspace() {
   const [mobileView, setMobileView] = useState('workspace'); // 'files' | 'workspace' — mobile only, both shown side-by-side on desktop
   const [barMenu, setBarMenu] = useState(false);
   const askAi = () => window.dispatchEvent(new Event('kx:open-kxpert'));
+  const sendErrorToAi = (notice) => {
+    const text = `Publishing my project failed: ${notice.title}\nPlease find the cause and fix it.\n\nError:\n${String(notice.details).slice(-3500)}`;
+    window.dispatchEvent(new CustomEvent('kx:ask-kxpert', { detail: { text } }));
+  };
   // Phone bottom bar: hide the floating chat button while it is showing (it has its own Ask AI tab).
   useEffect(() => {
     document.documentElement.classList.add('kx-ws-mobilenav');
@@ -1654,7 +1658,12 @@ export default function ProjectWorkspace() {
               <pre className="mt-1 whitespace-pre-wrap break-words text-[12px] text-red-200/80 font-mono">{publishNotice.details}</pre>
             </details>
           )}
-          <button type="button" onClick={publish} className="mt-3 min-h-11 px-3 rounded-lg border border-red-300/30 text-red-100 hover:text-kxfg">Try again</button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {publishNotice.details && (
+              <button type="button" onClick={() => sendErrorToAi(publishNotice)} className="flex items-center gap-1.5 min-h-11 px-4 rounded-lg bg-kx-gradient font-medium text-kxon"><Sparkles size={14} /> Send to Kai</button>
+            )}
+            <button type="button" onClick={publish} className="min-h-11 px-3 rounded-lg border border-red-300/30 text-red-100 hover:text-kxfg">Try again</button>
+          </div>
         </Card>
       )}
       {error && (
